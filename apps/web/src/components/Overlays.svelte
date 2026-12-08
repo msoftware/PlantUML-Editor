@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import type { AppState } from '../lib/state.svelte';
+  import { APP_VERSION, ENGINE_VERSION, type AppState } from '../lib/state.svelte';
   import * as act from '../lib/actions';
   import { TEMPLATES, type Draft } from '../lib/files';
   import { RemoteRenderer } from '@puml/renderer';
@@ -449,6 +449,10 @@
       {:else if d.name === 'about'}
         <h2>{t('dlg.aboutTitle')}</h2>
         <p>{t('dlg.aboutBody')}</p>
+        <p data-testid="about-version">
+          {t('dlg.aboutVersion', APP_VERSION)}<br />
+          {t('dlg.aboutEngine', ENGINE_VERSION)}
+        </p>
         <div class="row"><button class="primary" onclick={() => (app.dialog = null)}>{t('dlg.close')}</button></div>
       {/if}
     </div>

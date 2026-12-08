@@ -86,6 +86,8 @@ const REMOTE_INCLUDE = /^\s*!include(?:url|_many|_once|sub)?\s+(?:https?:)/i;
 
 declare const __ENGINE_VERSION__: string;
 export const ENGINE_VERSION = typeof __ENGINE_VERSION__ === 'string' ? __ENGINE_VERSION__ : '?';
+declare const __APP_VERSION__: string;
+export const APP_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '?';
 
 /** Zentraler Anwendungszustand. Einzige schreibbare Quelle des Textes ist der DocumentStore. */
 export class AppState {

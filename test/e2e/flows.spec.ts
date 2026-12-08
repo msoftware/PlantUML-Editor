@@ -190,3 +190,21 @@ test.describe('Datenschutz (NF-10, NF-14)', () => {
     expect(external).toEqual([]);
   });
 });
+
+test.describe('Titel', () => {
+  test('Die Version der App steht im HTML-Titel', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/^PlantUML Editor \d+\.\d+\.\d+/);
+  });
+});
+
+test.describe('Über-Dialog', () => {
+  test('zeigt Version der App und der Engine', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Hilfe' }).click();
+    await page.getByRole('menuitem', { name: 'Über' }).click();
+    const v = page.getByTestId('about-version');
+    await expect(v).toContainText(/Version \d+\.\d+\.\d+/);
+    await expect(v).toContainText(/PlantUML-Engine \d+\./);
+  });
+});

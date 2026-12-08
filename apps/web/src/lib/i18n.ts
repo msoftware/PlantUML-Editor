@@ -250,6 +250,8 @@ const de: Record<string, string> = {
   'dlg.confirmDelete': 'Vor dem Löschen mehrerer Zeilen nachfragen',
   'dlg.shortcutsTitle': 'Tastenkürzel',
   'dlg.aboutTitle': 'Über den PlantUML Editor',
+  'dlg.aboutVersion': 'Version {0}',
+  'dlg.aboutEngine': 'PlantUML-Engine {0}',
   'dlg.aboutBody':
     'Grafischer Editor für PlantUML-Diagramme. Gespeichert wird ausschließlich PlantUML-Text. Lizenz: MIT.',
   'dlg.includeMissing': 'Lokale Include-Datei nicht gefunden: {0}',
@@ -536,6 +538,8 @@ const en: Record<string, string> = {
   'dlg.confirmDelete': 'Ask before deleting multiple lines',
   'dlg.shortcutsTitle': 'Keyboard shortcuts',
   'dlg.aboutTitle': 'About PlantUML Editor',
+  'dlg.aboutVersion': 'Version {0}',
+  'dlg.aboutEngine': 'PlantUML engine {0}',
   'dlg.aboutBody': 'Graphical editor for PlantUML diagrams. Only PlantUML text is stored. License: MIT.',
   'dlg.includeMissing': 'Local include file not found: {0}',
   'toast.noSymbol': 'There is no renamable symbol at the cursor.',

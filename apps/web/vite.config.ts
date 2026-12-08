@@ -9,10 +9,19 @@ const engineVersion = JSON.parse(
   readFileSync(fileURLToPath(new URL('../../node_modules/@plantuml/core/package.json', import.meta.url)), 'utf8'),
 ).version as string;
 
+const appVersion = JSON.parse(readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf8'))
+  .version as string;
+
 export default defineConfig({
   base: './',
   plugins: [
     svelte(),
+    {
+      // Version der App im HTML-Titel (Browser-Tab, Verlauf, Lesezeichen)
+      name: 'puml-title-version',
+      transformIndexHtml: (html: string) =>
+        html.replace(/<title>[^<]*<\/title>/, `<title>PlantUML Editor ${appVersion}</title>`),
+    },
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
@@ -38,7 +47,7 @@ export default defineConfig({
       },
     }),
   ],
-  define: { __ENGINE_VERSION__: JSON.stringify(engineVersion) },
+  define: { __ENGINE_VERSION__: JSON.stringify(engineVersion), __APP_VERSION__: JSON.stringify(appVersion) },
   resolve: {
     alias: {
       '@puml/core-parser': pk('core-parser'),
