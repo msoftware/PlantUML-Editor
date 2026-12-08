@@ -95,6 +95,10 @@ Layout-Hinweise im Text.
 * **F2** benennt das Symbol unter dem Cursor samt allen Verwendungen um.
 * **Strg/Cmd+Klick** auf einen Bezeichner springt zur Deklaration.
 * Mehrfachcursor (Alt+Klick, Alt+Ziehen für Rechtecke), Suchen/Ersetzen, **Strg+/** schaltet Kommentare um.
+* Markieren mit der Maus: Doppelklick wählt ein Wort, Dreifachklick eine Zeile. Ein Klick auf die **Zeilennummer**
+  markiert die ganze Zeile; zieht man dort weiter, werden mehrere Zeilen markiert, Umschalt+Klick erweitert die Auswahl.
+  Beim Ziehen über den Rand scrollt der Editor mit, und man kann bis hinter die letzte Zeile scrollen. Markierter Text
+  lässt sich mit der Maus verschieben.
 * Falten von Fragmenten, Paketen, Klassenrümpfen und Notizen.
 * Rückgängig (Strg+Z) und Wiederholen (Strg+Y) gelten für Text **und** Grafik gemeinsam, mindestens 200 Schritte.
 

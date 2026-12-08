@@ -28,6 +28,9 @@
   --syn-pre: #0e7490;
   --syn-color: #be185d;
   --syn-label: #92400e;
+  --selection: rgba(36, 89, 214, 0.18);
+  --selection-focus: rgba(36, 89, 214, 0.32);
+  --selection-match: rgba(36, 89, 214, 0.14);
   color-scheme: light;
 }
 :root[data-theme='dark'] {
@@ -58,6 +61,9 @@
   --syn-pre: #6fd3e6;
   --syn-color: #ff8fc4;
   --syn-label: #f5b86a;
+  --selection: rgba(110, 155, 255, 0.22);
+  --selection-focus: rgba(110, 155, 255, 0.4);
+  --selection-match: rgba(110, 155, 255, 0.2);
   color-scheme: dark;
 }
 

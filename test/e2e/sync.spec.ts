@@ -113,3 +113,55 @@ test.describe('Dialoge', () => {
     expect(await getText(page)).toBe(text);
   });
 });
+
+test.describe('Markieren im Texteditor', () => {
+  const sel = (page: import('@playwright/test').Page) => page.evaluate(() => window.getSelection()?.toString() ?? '');
+
+  test('Ziehen mit der Maus über mehrere Zeilen markiert zusammenhängend', async ({ page }) => {
+    await load(page, SEQ);
+    const a = await page.locator('.cm-line', { hasText: 'participant Shop' }).boundingBox();
+    const b = await page.locator('.cm-line', { hasText: 'Shop -> DB : prüfen' }).boundingBox();
+    await page.mouse.move(a!.x + 40, a!.y + a!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b!.x + 60, b!.y + b!.height / 2, { steps: 8 });
+    await page.mouse.up();
+    const s = await sel(page);
+    expect(s).toContain('Shop');
+    expect(s).toContain('Kunde -> Shop : bestellen');
+    expect(s.split('\n').length).toBeGreaterThanOrEqual(4);
+  });
+
+  test('Markierung bleibt auch in der aktiven Zeile sichtbar (nicht verdeckt)', async ({ page }) => {
+    await load(page, SEQ);
+    const a = await page.locator('.cm-line', { hasText: 'database DB' }).boundingBox();
+    await page.mouse.move(a!.x + 30, a!.y + a!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(a!.x + 90, a!.y + a!.height / 2, { steps: 4 });
+    await page.mouse.up();
+    const alpha = await page.evaluate(() => {
+      const bg = getComputedStyle(document.querySelector('.cm-activeLine')!).backgroundColor;
+      // Je nach Browser rgba(r, g, b, a) oder color(srgb r g b / a)
+      const m = /(?:,|\/)\s*([\d.]+)\s*\)$/.exec(bg);
+      return m ? Number(m[1]) : 1;
+    });
+    expect(alpha).toBeLessThan(0.5);
+    await expect(page.locator('.cm-selectionBackground').first()).toBeVisible();
+  });
+
+  test('Klick auf die Zeilennummer markiert die Zeile, Ziehen mehrere Zeilen', async ({ page }) => {
+    await load(page, SEQ);
+    const nums = page.locator('.cm-lineNumbers .cm-gutterElement');
+    // Element 0 ist der Platzhalter für die Breite; Zeile n steht an Index n
+    const n2 = await nums.nth(2).boundingBox();
+    const n3 = await nums.nth(3).boundingBox();
+    await page.mouse.click(n2!.x + 4, n2!.y + n2!.height / 2);
+    expect((await sel(page)).trim()).toBe('actor Kunde');
+    await page.mouse.move(n2!.x + 4, n2!.y + n2!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(n3!.x + 4, n3!.y + n3!.height / 2, { steps: 5 });
+    await page.mouse.up();
+    const s = await sel(page);
+    expect(s).toContain('actor Kunde');
+    expect(s).toContain('participant Shop');
+  });
+});

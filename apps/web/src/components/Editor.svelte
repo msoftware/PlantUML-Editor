@@ -10,6 +10,8 @@
     highlightActiveLineGutter,
     rectangularSelection,
     crosshairCursor,
+    dropCursor,
+    scrollPastEnd,
   } from '@codemirror/view';
   import { defaultKeymap, indentWithTab, toggleComment } from '@codemirror/commands';
   import { foldGutter, foldKeymap, indentOnInput, bracketMatching, foldService } from '@codemirror/language';
@@ -82,11 +84,49 @@
     return null;
   });
 
+  /**
+   * Zeilennummern: Klick markiert die ganze Zeile, Ziehen markiert mehrere Zeilen, Umschalt+Klick erweitert.
+   * Beim Ziehen über den Rand hinaus scrollt der Editor mit.
+   */
+  function gutterLineSelect(v: EditorView, lineBlock: { from: number }, ev: Event): boolean {
+    const me = ev as MouseEvent;
+    if (me.button !== 0) return false;
+    const doc = v.state.doc;
+    const clicked = doc.lineAt(lineBlock.from);
+    const lineEnd = (n: number) => Math.min(doc.line(n).to + 1, doc.length);
+    const prev = v.state.selection.main;
+    let anchorLine = clicked.number;
+    if (me.shiftKey) anchorLine = doc.lineAt(prev.anchor).number;
+    const select = (hoverLine: number) => {
+      const down = hoverLine >= anchorLine;
+      const anchor = down ? doc.line(anchorLine).from : lineEnd(anchorLine);
+      const head = down ? lineEnd(hoverLine) : doc.line(hoverLine).from;
+      v.dispatch({ selection: { anchor, head }, scrollIntoView: true, userEvent: 'select.pointer' });
+    };
+    select(clicked.number);
+    const move = (e: MouseEvent) => {
+      const x = v.contentDOM.getBoundingClientRect().left + 2;
+      const pos = v.posAtCoords({ x, y: e.clientY }, false);
+      select(doc.lineAt(pos).number);
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    v.focus();
+    me.preventDefault();
+    return true;
+  }
+
   onMount(() => {
     const state = EditorState.create({
       doc: app.store.getText(),
       extensions: [
-        lineNumbers(),
+        lineNumbers({ domEventHandlers: { mousedown: gutterLineSelect } }),
+        dropCursor(),
+        scrollPastEnd(),
         highlightActiveLineGutter(),
         foldGutter(),
         folding,
@@ -251,9 +291,23 @@
     color: var(--fg-muted);
     border-right: 1px solid var(--border);
   }
+  /* Aktive Zeile halbtransparent, sonst verdeckt sie die Markierung der aktuellen Zeile */
   .editor :global(.cm-activeLine),
   .editor :global(.cm-activeLineGutter) {
-    background: var(--bg-hover);
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+  }
+  /* Markierung in beiden Farbschemata gut sichtbar, mit und ohne Fokus */
+  .editor :global(.cm-selectionBackground) {
+    background: var(--selection) !important;
+  }
+  .editor :global(.cm-focused .cm-selectionBackground) {
+    background: var(--selection-focus) !important;
+  }
+  .editor :global(.cm-selectionMatch) {
+    background: var(--selection-match);
+  }
+  .editor :global(.cm-gutterElement) {
+    cursor: pointer;
   }
   .editor :global(.cm-cursor) {
     border-left-color: var(--fg);
