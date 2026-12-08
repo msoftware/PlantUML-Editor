@@ -92,7 +92,7 @@ Beispiel: Use-Case-Diagramm (`usecase`). Die Schritte folgen der Reihenfolge Ker
 ```
 pnpm install
 pnpm dev                 # Entwicklungsserver (kopiert zuvor die Engine nach apps/web/public/engine)
-pnpm typecheck           # tsc -b und svelte-check
+pnpm typecheck           # tsc (ohne Ausgabe) und svelte-check
 pnpm lint                # ESLint + Prettier
 pnpm test                # Vitest (inkl. Property-Test, 10 000 Läufe; PBT_RUNS/PBT_SEED einstellbar)
 pnpm test:cov            # mit Abdeckung (Kernpakete ≥ 90 % Zeilen / 85 % Zweige)

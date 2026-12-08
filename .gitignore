@@ -11,3 +11,4 @@ apps/web/public/engine/themes.js
 apps/web/public/engine/emoji.js
 apps/web/public/engine/openiconic.js
 apps/web/public/engine/LICENSE
+*.tsbuildinfo
