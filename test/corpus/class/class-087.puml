@@ -1,0 +1,52 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+!include common.iuml
+interface Logger30
+rectangle ui4 {
+  enum Produkt30<T>
+}
+struct Repo30 <<Entity>> {
+  {static} +INSTANCE : Foo
+  --
+}
+struct Service34
+enum Produkt7 {
+  #count : long
+  {static} +INSTANCE : Foo
+  #count : long
+}
+abstract class Produkt31
+struct Produkt38 <<Entity>>
+annotation Item37 {
+  {abstract} +run()
+  +name : String
+  __ Titel __
+  {static} +INSTANCE : Foo
+}
+package domain2 {
+ folder util4 {
+    annotation Config20
+   package model8 {
+      exception Customer41
+      abstract class "Handler5 Long" as Handler5 {
+        {abstract} +run()
+      }
+    }
+  }
+ package util7 {
+    struct Customer21
+    interface Kunde38 {
+      __ Titel __
+      ..
+      == Titel ==
+    }
+  }
+}
+protocol Handler11
+Produkt38 x-- Config20
+Produkt31 *-- Handler5
+Produkt38 --> Customer41
+Produkt38 <|.. Customer41
+note right of Item37 : retry (3x)
+@enduml

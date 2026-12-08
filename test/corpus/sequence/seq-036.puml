@@ -1,0 +1,38 @@
+@startuml
+title prüfen
+!include <C4/C4_Container>
+participant DB
+entity Frank
+Worker -\ Frank++ : prüfen
+Worker -> Alice++ : get data
+loop 3x
+Worker -[#red]> Frank++ : it's fine
+end
+
+note over Worker, Alice
+Zeile 1
+Zeile 2
+end note
+deactivate DB
+Worker -[#blue,dashed]> Alice : with: colon
+par cache hit
+group 3x
+Alice -[#blue,dashed]> Alice ++ : POST /orders
+end
+DB o-> Frank : hello
+end
+Worker -[hidden]> DB : ok
+Alice --> Worker
+alt
+Alice -/ Alice : x
+DB -->> Frank
+Worker ->o DB : POST /orders
+end
+DB -\ Alice
+Alice -> Frank : it's fine
+par
+Alice -[hidden]> Worker : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+DB ->o Worker : with: colon
+Frank -\ DB : retry (3x)
+end
+@enduml

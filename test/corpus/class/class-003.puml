@@ -1,0 +1,31 @@
+@startuml
+folder model1 {
+entity Logger18 {
+-id : int
+== Titel ==
+' kommentar
+' kommentar
+}
+together {
+struct Repo9 {
+}
+enum Config12
+}
+}
+record Käse41 {
+}
+abstract class Käse30
+annotation Customer33
+struct Kunde41
+annotation Repo15 <<Entity>>
+Käse41-left-Customer33
+Customer33#--Kunde41
+Customer33-->Repo15
+Käse41o--Logger18
+/' Blockkommentar '/
+Käse30<|--Config12 : creates
+Repo15-up->Kunde41
+Käse30*--Customer33
+Repo9..|>Käse41 : creates
+Repo9-->"*" Käse30
+@enduml

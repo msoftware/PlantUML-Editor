@@ -1,0 +1,37 @@
+﻿@startuml
+entity "客户" order 22
+control Bob <<svc>>
+note over "客户", Bob
+  Zeile 1
+  Zeile 2
+end note
+break Bedingung
+  Bob ->x Bob : 日本語
+  par
+    Bob o-> Bob : POST /orders
+  end
+end
+Bob --> Bob : POST /orders
+note over "客户", Bob
+  Zeile 1
+  Zeile 2
+end note
+Bob -[hidden]> Bob -- : with: colon
+Bob -[#red]> Bob : it's fine
+Bob ->o "客户" : retry (3x)
+Bob -[hidden]> "客户" : hello
+"客户" ->o "客户" : hello
+Bob ->> Bob
+note left of Bob : x
+"客户" -> Bob : Anfrage senden
+par ok
+  Bob -\ "客户"
+  activate Bob
+  "客户" ->o Bob++ : it's fine
+and fail
+  Bob ->> "客户" : with: colon
+  "客户" -> Bob : 日本語
+end
+Bob <- Bob++ : fail
+Bob -[#blue,dashed]> "客户"++ : Anfrage senden
+@enduml

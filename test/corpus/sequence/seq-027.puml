@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+!define DEBUG 1
+control "Müller" order 47
+queue Dave
+"Straße" ->o "Müller" : hello
+"Müller" ->> api2
+activate Dave
+api2 -> Dave++
+"Müller" -\ Dave : prüfen
+"Straße" -[#red]> "Müller" : Anfrage senden
+Dave <- Dave : prüfen
+"Straße" o-> api2 : fail
+api2 <-> api2 : POST /orders
+api2 ->> api2 : it's fine
+api2 -[#blue,dashed]> api2 : retry (3x)
+"Straße" ->o "Straße" : it's fine
+"Müller" -> "Müller" ++ : retry (3x)
+"Müller" -[#red]> api2 -- : hello
+loop Bedingung
+	critical cache hit
+		"Straße" -[#red]> "Straße" : hello
+		"Müller" -->> "Straße" : hello
+		"Müller" o-> api2 -- : hello
+	end
+	"Müller" <-- "Straße" : it's fine
+end
+'Kommentar ohne Leerzeichen
+Dave -->> "Straße"
+@enduml

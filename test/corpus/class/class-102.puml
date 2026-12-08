@@ -1,0 +1,31 @@
+@startuml
+package ui1 {
+    enum Node47 {
+    }
+    abstract class Config41 {
+        -id : int
+        +setName(name : String)
+    }
+}
+annotation Käse31 {
+    -id : int
+}
+struct Item44 {
+}
+enum Produkt5
+Produkt5 --o "*" Item44
+Käse31 -[hidden]- Config41
+Käse31 <--> "*" Node47
+' ein Kommentar
+Config41 -[hidden]- "*" Produkt5 : creates
+Item44 <--> Produkt5
+Käse31 --o Item44 : besitzt
+Node47 "1" o-- Produkt5 : besitzt
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Node47 ..> Config41
+'Kommentar ohne Leerzeichen
+Käse31 <--> Item44
+@enduml

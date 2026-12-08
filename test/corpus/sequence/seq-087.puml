@@ -1,0 +1,41 @@
+@startuml
+queue Gateway
+collections Cache <<svc>>
+break 3x
+	Alice ->x Bob : Anfrage senden
+end
+Cache -> Gateway : Anfrage senden
+alt cache hit
+	Cache -/ Gateway : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+	Cache -\ DB : x
+else fail
+	'Kommentar ohne Leerzeichen
+	Cache -/ Bob -- : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+critical Bedingung
+	critical 3x
+		/'
+ mehrzeiliger
+ Blockkommentar
+'/
+		ref over Gateway, Bob : siehe Diagramm
+		Bob <-- Gateway ++ : get data
+	end
+end
+DB ->> Alice : ok
+DB ->o DB : hello
+DB -->> Cache : hello
+loop ok
+	Alice -[#blue,dashed]> Bob : it's fine
+	activate Cache
+end
+group cache hit
+	loop 3x
+		note over Gateway, Bob
+			Zeile 1
+			Zeile 2
+		end note
+	end
+end
+Cache -/ Cache : hello
+@enduml

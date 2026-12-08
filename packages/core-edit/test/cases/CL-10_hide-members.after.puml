@@ -1,0 +1,8 @@
+@startuml
+class A {
+  +m()
+}
+class B
+A --> B
+hide A members
+@enduml

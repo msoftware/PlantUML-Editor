@@ -1,0 +1,13 @@
+{
+  "req": "CL-06",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "AddRelation",
+      "from": "A",
+      "to": "B",
+      "arrow": "<|--"
+    }
+  }
+}

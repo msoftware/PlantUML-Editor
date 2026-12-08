@@ -1,0 +1,26 @@
+@startuml
+abstract class Item41 {
+}
+exception Config40
+package ui6 {
+ package api6 {
+    interface "Customer12 Long" as Customer12 #lightblue
+    protocol Order23 {
+      ..
+    }
+    exception Item1 <<Entity>> {
+      ' kommentar
+      __ Titel __
+    }
+  }
+}
+interface Order39 <<Entity>>
+Item41 <|-- "*" Customer12 : creates
+Order39 "1" o-- "*" Customer12
+Item41 +-- "*" Order39
+Config40 #-- "*" Config40
+Order23 "1" --* Item41 : has
+note as N1
+  text
+end note
+@enduml

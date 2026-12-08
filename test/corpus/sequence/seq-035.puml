@@ -1,0 +1,38 @@
+@startuml
+control "Straße Gateway" as P31Str
+queue "Gateway Service" as P96Gat
+participant DB
+opt ok
+  opt ok
+    P96Gat -[hidden]> Frank : it's fine
+    deactivate P96Gat
+  end
+end
+DB ->> Frank : POST /orders
+break ok
+  == Abschnitt 4 ==
+  loop ok
+    note left of Frank : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    P96Gat --> P96Gat : ok
+  end
+  ...
+  |||
+end
+Frank <-- P31Str : 日本語
+P31Str -> P31Str : hello
+P31Str -[#red]> Frank : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P31Str -/ DB -- : Anfrage senden
+DB -[hidden]> DB -- : retry (3x)
+P31Str -/ DB++ : ok
+Frank -> DB++ : get data
+DB <-> Frank : 日本語
+Frank ->o DB++
+P31Str <-- P96Gat
+Frank o-> P31Str : x
+note over P31Str, P96Gat
+  Zeile 1
+  Zeile 2
+end note
+Frank -[hidden]> DB : with: colon
+note left of DB : it's fine
+@enduml

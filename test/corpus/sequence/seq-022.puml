@@ -1,0 +1,24 @@
+@startuml
+title x
+actor Worker
+"客户" <-- "Müller" : ok
+Worker <- "Müller" : retry (3x)
+Worker o-> UI : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Worker --> Worker : POST /orders
+"客户" <-- Worker : it's fine
+UI -/ "Müller" : x
+"Müller" -[#blue,dashed]> "客户" : POST /orders
+UI -[#red]> Worker ++ : it's fine
+"客户" --> UI : prüfen
+par cache hit
+loop 3x
+"客户" -->> UI
+end
+and
+Worker -> "Müller" : x
+end
+UI -[#blue,dashed]> "Müller"
+UI o-> UI : it's fine
+"Müller" -\ "Müller" : POST /orders
+"客户" -\ Worker : prüfen
+@enduml

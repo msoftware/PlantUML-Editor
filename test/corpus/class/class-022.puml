@@ -1,0 +1,15 @@
+@startuml
+interface Customer5 {
+	~pkg : Object
+	plain
+}
+abstract class Service16 {
+	+getName() : String
+}
+struct Item12<T>
+Service16 *-- Service16
+Item12 "1" <|.. Item12
+Service16 <|.. Customer5 : besitzt
+Customer5 -- Service16
+Customer5 ..|> Service16
+@enduml

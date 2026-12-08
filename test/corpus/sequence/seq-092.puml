@@ -1,0 +1,16 @@
+@startuml
+autonumber
+participant Cache
+Cache -[hidden]> "Müller" : POST /orders
+Cache --> Alice ++
+note over Worker, Alice
+	Zeile 1
+	Zeile 2
+end note
+== Abschnitt 5 ==
+Alice o-> "Müller" : with: colon
+"Müller" -/ Cache : x
+Dave <-- Cache ++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+activate Alice
+"Müller" o-> "Müller" : x
+@enduml

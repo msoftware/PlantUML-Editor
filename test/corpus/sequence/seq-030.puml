@@ -1,0 +1,27 @@
+@startuml
+title get data
+skinparam monochrome true
+database "Ñandú"
+collections "Dave System" as P3Dav
+entity Frank <<svc>>
+control UI
+Frank --> UI : POST /orders
+note right of Frank : Anfrage senden
+ref over "Ñandú", P3Dav : siehe Diagramm
+P3Dav -\ P3Dav : ok
+activate "客户"
+"客户" -/ Frank : Anfrage senden
+loop cache hit
+  P3Dav -/ Frank : 日本語
+  note right of "客户" : x
+end
+...
+|||
+UI -->> Frank
+== Abschnitt 6 ==
+Frank <-> "客户"
+alt Bedingung
+  "客户" -\ P3Dav : get data
+end
+Frank ->o "客户" : it's fine
+@enduml

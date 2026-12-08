@@ -1,0 +1,23 @@
+@startuml
+!define DEBUG 1
+actor "Dave Gateway" as P50Dav
+Order_Service --> Order_Service : POST /orders
+opt x > 3
+	P50Dav <-- P50Dav ++ : 日本語
+	...
+	|||
+end
+P50Dav ->x Order_Service : Anfrage senden
+loop ok
+	opt x > 3
+		P50Dav <-- P50Dav : with: colon
+		P50Dav -\ P50Dav : it's fine
+		P50Dav o-> P50Dav ++ : prüfen
+	end
+	Order_Service -\ P50Dav : with: colon
+end
+Order_Service ->> Order_Service : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P50Dav <- P50Dav : fail
+P50Dav --> P50Dav
+Order_Service -\ Order_Service ++ : prüfen
+@enduml

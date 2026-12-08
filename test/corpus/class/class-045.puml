@@ -1,0 +1,38 @@
+@startuml
+skinparam classAttributeIconSize 0
+rectangle model5 {
+  enum Config40
+  struct Produkt0 #lightblue {
+    +getName() : String
+  }
+  protocol Käse3 {
+    == Titel ==
+    +getName() : String
+    +getName() : String
+  }
+}
+abstract class Customer2 #lightblue
+namespace api4 {
+  record Config13<T> {
+    -id : int
+  }
+}
+record "Service12 Long" as Service12
+protocol Repo9 {
+}
+annotation Handler20 #lightblue {
+  + größe : Zahl
+  ~pkg : Object
+  ' kommentar
+}
+enum Order4 {
+}
+Customer2 ..> Repo9 : has
+Produkt0 +-- Service12 : besitzt
+Service12 "1" -[hidden]- Repo9
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+note right of Repo9 : 日本語
+@enduml

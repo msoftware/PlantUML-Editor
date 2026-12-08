@@ -1,0 +1,14 @@
+{
+  "req": "CL-04",
+  "maxChangedLines": 2,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "MoveMember",
+      "classId": "k:A",
+      "line": 3,
+      "toClassId": "k:A",
+      "index": 0
+    }
+  }
+}

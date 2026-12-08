@@ -1,0 +1,66 @@
+@startuml
+!include common.iuml
+exception Node6
+rectangle domain6 {
+  struct Handler14
+  interface Customer34<T>
+}
+record "Order8 Long" as Order8
+namespace domain6 {
+ folder ui5 {
+   rectangle model8 {
+      annotation Logger43 {
+        +getName() : String
+        ' kommentar
+        {abstract} +run()
+        ..
+      }
+    }
+    interface Config5 {
+      == Titel ==
+      ' kommentar
+      ..
+    }
+  }
+  interface Logger5 {
+    {abstract} +run()
+    --
+    {abstract} +run()
+  }
+  protocol Config41 {
+  }
+}
+together {
+  protocol Logger34
+  exception Produkt32 {
+    + größe : Zahl
+    {static} +INSTANCE : Foo
+    plain
+    ~pkg : Object
+  }
+  exception Service22 {
+    +name : String
+  }
+}
+annotation "Kunde16 Long" as Kunde16 <<Entity>> {
+  -id : int
+  +getName() : String
+  #count : long
+  {abstract} +run()
+}
+class Käse15
+entity Produkt12 {
+}
+struct Produkt0 #lightblue {
+  {static} +INSTANCE : Foo
+  {abstract} +run()
+}
+Logger43 ..> Service22
+Logger34 --o Logger43
+Config41 "1" -[hidden]- Node6 : besitzt
+Produkt12 -[hidden]- Order8 : has
+Produkt32 --* "*" Produkt12
+Logger34 <|.. Logger5
+Handler14 <--> "*" Order8
+Service22 <|.. Customer34 : creates
+@enduml

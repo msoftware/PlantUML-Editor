@@ -1,0 +1,15 @@
+@startuml
+autonumber
+entity api2
+actor Carol #LightBlue
+participant Cache <<svc>>
+Gateway -[hidden]> Carol : with: colon
+Carol <-> Cache
+activate Gateway
+Gateway o-> Carol : POST /orders
+Gateway <- Gateway : prüfen
+group
+api2 -[hidden]> Gateway : get data
+api2 <- Gateway : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+@enduml

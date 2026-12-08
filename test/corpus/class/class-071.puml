@@ -1,0 +1,34 @@
+@startuml
+!define ENTITY class
+rectangle util8 {
+  interface Logger21
+}
+class Handler4
+protocol Produkt20 <<Entity>> {
+  --
+  ..
+  ' kommentar
+}
+package domain5 {
+ together {
+    interface Item27
+    exception Kunde1 {
+      {abstract} +run()
+      ' kommentar
+      __ Titel __
+      +name : String
+    }
+   namespace api1 {
+      class Repo27
+      class "Handler28 Long" as Handler28
+    }
+  }
+  class Logger26
+}
+Logger21 x-- Logger21 : has
+' ein Kommentar
+Logger21 -up-> Repo27 : creates
+Repo27 --> Produkt20
+Logger26 "1" <--> "*" Logger21 : has
+Logger21 -up-> Kunde1 : creates
+@enduml

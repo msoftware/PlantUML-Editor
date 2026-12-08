@@ -1,0 +1,20 @@
+@startuml
+!define DEBUG 1
+alt Bedingung
+	activate "Ñandú"
+end
+"Ñandú" -\ "Ñandú" : Anfrage senden
+"Ñandú" ->x UI : 日本語
+
+DB ->> DB : get data
+UI <-> Cache : with: colon
+"Ñandú" <- UI : x
+Cache <-- DB : ok
+group cache hit
+	par
+		DB -->> Cache
+	end
+	UI -[#red]> "Ñandú" : retry (3x)
+	DB <-- UI : Anfrage senden
+end
+@enduml

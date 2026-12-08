@@ -1,0 +1,47 @@
+@startuml
+entity "Müller Gateway" as P55Mll
+participant Order_Service #red order 40
+participant UI #FFAA00
+UI <- UI : hello
+Auth -[#blue,dashed]> Dave : x
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Order_Service ->x UI : get data
+Dave --> Dave : POST /orders
+Order_Service ->x Auth : hello
+Auth ->x UI -- : Anfrage senden
+Auth -[#blue,dashed]> UI ++
+loop Bedingung
+par x > 3
+Dave --> UI : prüfen
+and
+Order_Service -\ Dave : Anfrage senden
+Dave o-> Dave -- : hello
+end
+end
+Auth -->> Dave : get data
+par x > 3
+critical cache hit
+P55Mll -> Dave : hello
+Auth <-> Dave : get data
+break Bedingung
+UI ->o Auth
+UI -\ Dave : ok
+note right of Order_Service : it's fine
+end
+end
+Dave ->> Order_Service++ : x
+...
+|||
+end
+alt ok
+Order_Service -[#red]> P55Mll : get data
+else fail
+Dave ->> Order_Service : Anfrage senden
+end
+P55Mll <-> UI
+note right of P55Mll : fail
+activate Order_Service
+@enduml

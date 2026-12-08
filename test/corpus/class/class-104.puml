@@ -1,0 +1,41 @@
+@startuml
+hide empty members
+protocol Item30
+interface Kunde7 #lightblue {
+  {abstract} +run()
+  {abstract} +run()
+  ' kommentar
+}
+abstract class Order1 {
+  == Titel ==
+  +getName() : String
+  ..
+  __ Titel __
+}
+package ui3 {
+  protocol Logger24 {
+    +name : String
+    +setName(name : String)
+    == Titel ==
+    +setName(name : String)
+  }
+  class Customer20 {
+    +name : String
+    + größe : Zahl
+  }
+}
+interface Service49
+protocol Service27<T> {
+  --
+  -id : int
+}
+abstract class Customer0 {
+  {static} +INSTANCE : Foo
+}
+entity "Kunde43 Long" as Kunde43 #lightblue
+Item30 <--> Kunde7 : has
+Logger24 "1" -- Order1 : creates
+Order1 <--> Item30 : uses
+Service27 o-- "*" Kunde7
+Service27 -up-> Order1
+@enduml

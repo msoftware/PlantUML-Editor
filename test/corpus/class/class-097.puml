@@ -1,0 +1,27 @@
+@startuml
+skinparam classAttributeIconSize 0
+package domain5 {
+class Käse40 <<Entity>> #lightblue {
++ größe : Zahl
+' kommentar
+}
+protocol "Item13 Long" as Item13 {
++setName(name : String)
++ größe : Zahl
+~pkg : Object
+}
+class Node5
+}
+entity Käse25<T> {
+~pkg : Object
+}
+abstract class Service49
+annotation "Kunde16 Long" as Kunde16<T>
+Node5 "1"--o"*" Node5 : creates
+Käse25--|>Kunde16 : has
+Service49<|--Service49
+Node5..>Käse25 : creates
+Item13 "1"<-->Käse25
+Item13x--"*" Käse40 : has
+note right of Käse40 : x
+@enduml

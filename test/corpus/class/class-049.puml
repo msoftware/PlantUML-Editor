@@ -1,0 +1,60 @@
+@startuml
+folder ui2 {
+   together {
+       together {
+            exception Kunde34 {
+                {static} +INSTANCE : Foo
+                + größe : Zahl
+                plain
+                ' kommentar
+            }
+            record Logger12<T> <<Entity>> {
+            }
+        }
+        class Käse38
+    }
+    struct Order28 {
+        == Titel ==
+        -id : int
+        -id : int
+        {abstract} +run()
+    }
+   folder util0 {
+        class "Handler40 Long" as Handler40 <<Entity>> {
+            {abstract} +run()
+            {abstract} +run()
+        }
+    }
+}
+struct Handler1 {
+    +getName() : String
+    ..
+}
+package ui3 {
+    class Service48
+}
+rectangle ui0 {
+    class Kunde24 {
+    }
+}
+namespace model3 {
+    protocol Logger5
+    abstract class Logger29
+    protocol Kunde7 {
+        == Titel ==
+        +getName() : String
+        ~pkg : Object
+        + größe : Zahl
+    }
+}
+exception Käse20 #lightblue
+Kunde34 o-- Kunde24
+Kunde7 --* "*" Logger29 : besitzt
+Handler40 <--> Kunde24 : creates
+Logger5 <|.. Kunde24
+Logger12 "1" --|> Kunde24 : besitzt
+Handler40 ..> Käse20
+Käse38 -up-> Logger29
+Handler1 "1" -- Kunde24 : besitzt
+note right of Käse38 : a very long label that goes on and on an
+@enduml

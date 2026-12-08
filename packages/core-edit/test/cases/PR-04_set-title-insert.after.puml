@@ -1,0 +1,4 @@
+@startuml
+title Mein Titel
+A -> B
+@enduml

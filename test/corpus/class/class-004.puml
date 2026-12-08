@@ -1,0 +1,16 @@
+﻿@startuml
+exception Customer34 {
+}
+class Repo14 <<Entity>>
+struct Order24
+record Repo11 {
+}
+Customer34 <--> Repo14 : has
+Order24 x-- Customer34 : uses
+Repo14 "1" <|-- Customer34
+Repo11 ..> Order24 : besitzt
+Customer34 --> Repo11
+Customer34 --* Customer34
+Repo14 *-- Order24
+Repo11 "1" +-- "*" Customer34
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+!theme cerulean
+participant "客户"
+Erin ->o "客户" : get data
+...
+|||
+"客户" -\ "客户" : retry (3x)
+"客户" ->o Erin -- : ok
+
+"客户" -> Erin ++
+@enduml

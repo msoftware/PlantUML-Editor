@@ -1,0 +1,38 @@
+@startuml
+title ok
+autonumber
+!define DEBUG 1
+group 3x
+  Alice -->> "Ñandú" : POST /orders
+  break ok
+    Alice <-> Alice : hello
+    Alice <-> Alice : get data
+  end
+end
+alt x > 3
+  "Ñandú" -> Bob++ : Anfrage senden
+  alt x > 3
+    loop
+      "Ñandú" -->> Bob : Anfrage senden
+      note left of Alice : fail
+      "Ñandú" -> Bob ++ : prüfen
+    end
+  end
+else fail
+  Alice -->> Bob : x
+  "Ñandú" <- Bob : get data
+end
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+note right of Alice : retry (3x)
+Bob ->x Bob : 日本語
+note left of Bob : retry (3x)
+Bob -[#red]> Alice : POST /orders
+break
+  Alice <- Bob
+end
+Alice -[hidden]> Bob : POST /orders
+Alice -[hidden]> "Ñandú"
+@enduml

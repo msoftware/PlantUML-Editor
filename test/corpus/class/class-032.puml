@@ -1,0 +1,48 @@
+@startuml
+title x
+' ein Kommentar
+protocol Repo48
+folder ui8 {
+  interface Logger28 {
+    #count : long
+    __ Titel __
+  }
+}
+folder util5 {
+  annotation Service5 <<Entity>> {
+    ~pkg : Object
+  }
+  abstract class Order12 <<Entity>> {
+    + größe : Zahl
+    + größe : Zahl
+    +name : String
+    +getName() : String
+  }
+  abstract class "Käse45 Long" as Käse45 <<Entity>> {
+  }
+}
+record Handler3 {
+  +getName() : String
+}
+package util0 {
+  struct Item13
+ together {
+    class Produkt42 <<Entity>> {
+      plain
+      +getName() : String
+      + größe : Zahl
+    }
+  }
+}
+class Handler10 {
+}
+abstract class Repo17 #lightblue {
+  +name : String
+}
+Repo48x--"*" Produkt42 : has
+Service5*--Käse45
+Produkt42 "1"<|--Käse45 : besitzt
+Service5#--Logger28 : besitzt
+Order12<|--Handler10
+Handler10x--Logger28
+@enduml

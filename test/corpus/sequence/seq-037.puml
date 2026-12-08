@@ -1,0 +1,40 @@
+@startuml
+title prüfen
+database Carol
+actor DB
+note left of api2 : prüfen
+api2 -\ api2 : ok
+DB -[hidden]> Carol : prüfen
+DB ->x api2 : fail
+DB -> Carol : with: colon
+break
+	Carol ->o Carol : with: colon
+	DB o-> api2 -- : POST /orders
+end
+group x > 3
+	note left of api2 : with: colon
+	== Abschnitt 1 ==
+end
+== Abschnitt 2 ==
+loop Bedingung
+	DB ->x DB
+	Carol <-> DB : retry (3x)
+	note over Carol, DB
+		Zeile 1
+		Zeile 2
+	end note
+end
+DB -[#blue,dashed]> api2 : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+api2 -\ Carol : ok
+api2 -/ DB : ok
+api2 -/ Carol : with: colon
+opt ok
+	Carol -->> Carol : ok
+end
+Carol -[hidden]> Carol
+critical ok
+	api2 -/ Carol : ok
+	DB ->> api2 : prüfen
+end
+api2 o-> api2 : POST /orders
+@enduml

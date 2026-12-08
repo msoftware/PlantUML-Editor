@@ -1,0 +1,106 @@
+:root {
+  --bg: #f6f7f9;
+  --bg-panel: #ffffff;
+  --bg-editor: #ffffff;
+  --bg-canvas: #eef0f4;
+  --bg-hover: #eaf0fb;
+  --bg-input: #ffffff;
+  --fg: #1c2330;
+  --fg-muted: #5b6577;
+  --border: #d4d9e2;
+  --accent: #2459d6;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(36, 89, 214, 0.14);
+  --danger: #c62828;
+  --warn: #8a5a00;
+  --warn-bg: #fff3cd;
+  --ok: #2e7d32;
+  --sel: #2459d6;
+  --hover: #7aa2f7;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  --syn-keyword: #7c3aed;
+  --syn-comment: #6b7280;
+  --syn-string: #047857;
+  --syn-arrow: #c62828;
+  --syn-meta: #1d4ed8;
+  --syn-pre: #0e7490;
+  --syn-color: #be185d;
+  --syn-label: #92400e;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #14171d;
+  --bg-panel: #1b1f27;
+  --bg-editor: #161920;
+  --bg-canvas: #11141a;
+  --bg-hover: #262d3b;
+  --bg-input: #12151b;
+  --fg: #e4e8f0;
+  --fg-muted: #98a2b5;
+  --border: #323a49;
+  --accent: #6e9bff;
+  --accent-fg: #0b1020;
+  --accent-soft: rgba(110, 155, 255, 0.22);
+  --danger: #ff7b72;
+  --warn: #f0c36a;
+  --warn-bg: #3a2f10;
+  --ok: #7ee787;
+  --sel: #6e9bff;
+  --hover: #4a6cb5;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+  --syn-keyword: #c4a1ff;
+  --syn-comment: #8590a5;
+  --syn-string: #7ee0b0;
+  --syn-arrow: #ff9b8f;
+  --syn-meta: #8db4ff;
+  --syn-pre: #6fd3e6;
+  --syn-color: #ff8fc4;
+  --syn-label: #f5b86a;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font: 13px/1.4 var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

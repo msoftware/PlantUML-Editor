@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Formatierung und Lint (NF-70)
+        run: pnpm lint
+      - name: Typprüfung
+        run: pnpm typecheck
+      - name: Lizenzprüfung (NF-71)
+        run: pnpm licenses
+      - name: Unit-, Korpus- und Property-Tests mit Abdeckung (NF-72)
+        run: pnpm test:cov
+        env:
+          PBT_RUNS: '10000'
+      - name: Build
+        run: pnpm build
+      - name: Playwright-Browser installieren
+        run: pnpm exec playwright install --with-deps chromium
+      - name: E2E-Tests (Abläufe A–D, Netzwerk, Barrierefreiheit, Offline)
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results

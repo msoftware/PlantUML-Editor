@@ -1,0 +1,43 @@
+@startuml
+title ok
+'Kommentar ohne Leerzeichen
+together {
+  annotation Repo16 {
+    ~pkg : Object
+    --
+    --
+    {abstract} +run()
+  }
+  struct Config9
+}
+abstract class Config4
+rectangle util3 {
+  struct Logger46 {
+  }
+  abstract class Node44
+ package model1 {
+    exception Kunde2
+    exception Item42 {
+      ~pkg : Object
+      ..
+      + größe : Zahl
+      ..
+    }
+   namespace util6 {
+      class Service14
+      struct Kunde9 {
+      }
+    }
+  }
+}
+Kunde9 *-- Item42 : has
+Config4 --|> "*" Repo16
+Item42 --* Config4 : besitzt
+Item42 "1" -up-> Kunde9
+Repo16 <|.. "*" Config4 : besitzt
+Kunde2 "1" x-- Kunde9 : has
+Logger46 -up-> "*" Service14 : has
+Config4 -left- Kunde9 : has
+Service14 <|-- Logger46 : besitzt
+note right of Repo16 : hello
+@enduml

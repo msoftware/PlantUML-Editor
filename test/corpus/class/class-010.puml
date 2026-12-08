@@ -1,0 +1,26 @@
+@startuml
+entity Order48 {
+}
+interface Handler30
+abstract class Produkt28 {
+-id : int
+--
+}
+interface Order42 <<Entity>> #lightblue {
+}
+record Customer1 <<Entity>> {
+--
+#count : long
+__ Titel __
+}
+record Handler0
+enum "Käse31 Long" as Käse31 {
++setName(name : String)
++setName(name : String)
+}
+Order48 -left- Customer1
+Handler0 "1" <--> Order42
+Produkt28 -[hidden]- Handler0 : uses
+Handler0 -[hidden]- Handler30
+Handler30 <|.. Customer1 : besitzt
+@enduml

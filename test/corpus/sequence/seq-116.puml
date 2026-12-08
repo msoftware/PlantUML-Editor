@@ -1,0 +1,13 @@
+@startuml
+title 日本語
+skinparam monochrome true
+autonumber
+database "Cache Gateway" as P7Cac #LightBlue
+actor "Order_Service Gateway" as P36Ord <<svc>>
+P7Cac<--P36Ord:it's fine
+P7Caco->P36Ord:日本語
+P36Ord->P7Cac:ok
+P7Cac-[hidden]>P7Cac:POST /orders
+P7Cac-/P36Ord:retry (3x)
+P36Ord-/P36Ord:with: colon
+@enduml

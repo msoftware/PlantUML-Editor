@@ -1,0 +1,21 @@
+﻿@startuml
+title x
+!define DEBUG 1
+entity DB
+note right of Worker : hello
+DB -[#red]> "Müller"
+"客户" o-> Worker
+"Müller" ->o Worker : x
+"Straße" ->> "Straße" ++
+'Kommentar ohne Leerzeichen
+opt ok
+  "Straße" -> DB : x
+  "Müller" <-> Worker : with: colon
+  DB o-> DB
+end
+...
+|||
+activate Worker
+'Kommentar ohne Leerzeichen
+Worker <- Worker : x
+@enduml

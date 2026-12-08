@@ -1,0 +1,9 @@
+@startuml
+!define DEBUG 1
+control "客户 Gateway" as P92 #red
+ref over P92, Dave : siehe Diagramm
+P92 --> P92 : 日本語
+Dave -->> P92 : with: colon
+Dave -->> Dave : hello
+P92 -[#blue,dashed]> Dave
+@enduml

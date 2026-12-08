@@ -1,0 +1,12 @@
+{
+  "req": "CL-09",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "ChangeKeyword",
+      "id": "k:A",
+      "keyword": "interface"
+    }
+  }
+}

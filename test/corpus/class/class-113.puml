@@ -1,0 +1,37 @@
+@startuml
+record Käse9 #lightblue {
+}
+rectangle api3 {
+	annotation Kunde17
+}
+record Repo32
+namespace domain4 {
+	record Item22 {
+		plain
+	}
+}
+struct Order20
+package model5 {
+	struct Node36 {
+		== Titel ==
+		== Titel ==
+		+name : String
+		== Titel ==
+	}
+}
+exception Handler0 <<Entity>>
+together {
+	struct Customer17<T> <<Entity>> #lightblue
+	record Item10 {
+	}
+}
+entity Customer26 <<Entity>>
+Repo32 *-- Handler0
+Item10 +-- Kunde17
+Käse9 --o "*" Order20 : has
+Item10 <--> "*" Item10 : has
+Käse9 "1" #-- Handler0 : has
+Kunde17 #-- "*" Item10
+Item22 x-- Handler0
+' ein Kommentar
+@enduml

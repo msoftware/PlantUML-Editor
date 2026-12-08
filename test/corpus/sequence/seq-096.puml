@@ -1,0 +1,14 @@
+@startuml
+title it's fine
+skinparam monochrome false
+autonumber
+actor "Straße System" as P71Str order 53
+== Abschnitt 5 ==
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+P71Str ->o Dave : prüfen
+== Abschnitt 1 ==
+P71Str -[#red]> P71Str : it's fine
+@enduml

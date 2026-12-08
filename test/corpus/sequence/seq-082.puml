@@ -1,0 +1,36 @@
+@startuml
+collections Carol
+entity "客户"
+note over Carol, "客户"
+	Zeile 1
+	Zeile 2
+end note
+Auth-->>Carol:POST /orders
+"客户"-[#blue,dashed]>"客户":a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Carol->"客户":hello
+opt 3x
+	Carol-[#red]>Auth:Anfrage senden
+	"客户"->>Auth:fail
+	break
+		"客户"-->Auth:ok
+		"客户"o->Carol:prüfen
+		Auth-/Auth:a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+	end
+end
+note over Carol, "客户"
+	Zeile 1
+	Zeile 2
+end note
+Autho->"客户":日本語
+Carol->xAuth:POST /orders
+Carol-[#red]>Carol:hello
+loop
+	"客户"<-Auth:a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+	...
+	|||
+end
+"客户"->>Auth:get data
+== Abschnitt 8 ==
+Auth->>"客户"++:prüfen
+note left of "客户" : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+@enduml

@@ -1,0 +1,6 @@
+@startuml
+clock clk with period 10
+concise "Sig" as S
+@0
+S is low
+@enduml

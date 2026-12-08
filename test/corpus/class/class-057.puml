@@ -1,0 +1,23 @@
+@startuml
+title Anfrage senden
+!define ENTITY class
+abstract class Service7
+protocol Service14 {
+}
+annotation Node28
+exception Config2 {
+  #count : long
+  +getName() : String
+  --
+  +name : String
+}
+Service7 "1" <|-- Config2
+Node28 --> Config2 : has
+Node28 --|> Config2
+Service14 ..> Service7 : besitzt
+Config2 -- Config2
+Service14 -left- Service7
+Node28 --o Node28
+Service7 "1" *-- Service7
+Node28 -- Node28 : has
+@enduml

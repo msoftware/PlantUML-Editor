@@ -1,0 +1,43 @@
+@startuml
+title with: colon
+skinparam classAttributeIconSize 0
+!define ENTITY class
+interface Item28 {
+	#count : long
+}
+entity Handler30 #lightblue
+protocol Repo9 {
+	+setName(name : String)
+	-id : int
+	{static} +INSTANCE : Foo
+}
+struct Config41
+abstract class Order15 <<Entity>> #lightblue {
+	{static} +INSTANCE : Foo
+	+ größe : Zahl
+	+name : String
+	-id : int
+}
+interface "Customer21 Long" as Customer21 {
+	+getName() : String
+	~pkg : Object
+	== Titel ==
+}
+struct Order27
+struct Handler40 {
+	-id : int
+	--
+}
+struct Kunde35 {
+	--
+	..
+	+ größe : Zahl
+}
+Handler40 *-- "*" Customer21
+Customer21 --o "*" Handler40
+Repo9 -- Handler30 : has
+Order27 +-- "*" Order15 : besitzt
+Kunde35 "1" -up-> Order15 : besitzt
+Kunde35 #-- Handler40 : besitzt
+Config41 --o "*" Handler30 : besitzt
+@enduml

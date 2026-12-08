@@ -1,0 +1,11 @@
+@startuml
+title it's fine
+queue "Müller" <<svc>>
+entity api2
+"Müller"-->>api2:x
+api2->xapi2:hello
+"Müller"->o"Müller":Anfrage senden
+api2-[hidden]>api2 ++:POST /orders
+"Müller"-[#blue,dashed]>"Müller":x
+api2<-api2:fail
+@enduml

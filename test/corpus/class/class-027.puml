@@ -1,0 +1,52 @@
+@startuml
+struct Order30 #lightblue {
+	__ Titel __
+	--
+	--
+	+name : String
+}
+rectangle util1 {
+	exception Handler13 #lightblue
+}
+annotation Order49 {
+	plain
+}
+exception Service6 {
+	~pkg : Object
+	--
+	plain
+}
+package model4 {
+	together {
+		abstract class Config15 #lightblue {
+			~pkg : Object
+			{static} +INSTANCE : Foo
+			-id : int
+		}
+		abstract class Item9 {
+			#count : long
+		}
+		struct "Node30 Long" as Node30 #lightblue {
+		}
+	}
+	interface Service15 {
+	}
+}
+interface Customer5 <<Entity>> {
+	{abstract} +run()
+	..
+	__ Titel __
+	--
+}
+enum Käse9 {
+	~pkg : Object
+	== Titel ==
+	..
+}
+Config15 <|-- "*" Handler13 : besitzt
+Käse9 x-- Handler13
+Order30 --* "*" Order49 : uses
+Order49 *-- Config15 : has
+note right of Customer5 : retry (3x)
+Item9 : +extra : int
+@enduml

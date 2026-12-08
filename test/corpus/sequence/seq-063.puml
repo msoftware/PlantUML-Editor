@@ -1,0 +1,22 @@
+@startuml
+entity "客户 Service" as P40
+queue Carol <<svc>> #red
+note over Auth, P40
+  Zeile 1
+  Zeile 2
+end note
+P40 ->o Auth : Anfrage senden
+P40 -\ Auth : get data
+...
+|||
+ref over Auth, P40 : siehe Diagramm
+
+Carol -/ P40 : retry (3x)
+/' Blockkommentar '/
+ref over Auth, P40 : siehe Diagramm
+ref over Auth, P40 : siehe Diagramm
+Auth ->x Carol : fail
+== Abschnitt 4 ==
+Carol -> Carol : prüfen
+deactivate Carol
+@enduml

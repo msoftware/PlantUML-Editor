@@ -1,0 +1,13 @@
+{
+  "req": "CL-08",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "PlaceRelative",
+      "id": "k:A",
+      "relativeTo": "k:B",
+      "side": "above"
+    }
+  }
+}

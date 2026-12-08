@@ -1,0 +1,6 @@
+@startuml
+Alice -> Bob : prüfen
+loop 3x
+  Bob -> DB : lesen
+end
+@enduml

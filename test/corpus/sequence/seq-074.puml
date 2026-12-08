@@ -1,0 +1,8 @@
+@startuml
+skinparam monochrome true
+queue Cache <<svc>> #red
+note left of "Müller" : retry (3x)
+"Müller" <-- DB ++
+"Müller" -[hidden]> "Müller"
+
+@enduml

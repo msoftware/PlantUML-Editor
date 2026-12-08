@@ -1,0 +1,40 @@
+@startuml
+control "Müller System" as P48Mll <<svc>>
+entity "Straße" order 47
+break
+  P48Mll <-> Erin : hello
+  deactivate Queue
+  critical Bedingung
+    "Straße" -\ "Straße" : Anfrage senden
+    P48Mll -[#red]> Erin : prüfen
+    ref over Queue, Erin : siehe Diagramm
+  end
+end
+"Straße" -/ Queue : get data
+note right of Queue : it's fine
+Queue <- "Straße"
+break ok
+  note right of P48Mll : ok
+  "Straße" o-> P48Mll -- : hello
+end
+== Abschnitt 8 ==
+"Straße" <-- "Straße" : fail
+note right of Erin : prüfen
+Erin <- "Straße" : with: colon
+Erin -[#red]> Erin -- : x
+P48Mll <-> Queue : it's fine
+critical x > 3
+  critical 3x
+    "Straße" <-- Queue
+  end
+end
+activate Erin
+Queue -[#blue,dashed]> P48Mll : x
+opt ok
+  == Abschnitt 6 ==
+  Erin -\ Queue : x
+  Erin <-> "Straße" : 日本語
+end
+...
+|||
+@enduml

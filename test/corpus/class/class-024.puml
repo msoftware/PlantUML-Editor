@@ -1,0 +1,22 @@
+﻿@startuml
+abstract class Käse21
+entity Handler26
+annotation Service24 {
+  +setName(name : String)
+  +name : String
+}
+Handler26 "1" ..|> Handler26
+Service24 ..> Käse21
+Service24 <|-- Service24 : besitzt
+Service24 "1" --> Käse21
+Handler26 --o Handler26 : creates
+Käse21 -left- Service24 : uses
+Käse21 #-- Handler26 : has
+Service24 <--> Service24
+Handler26 --|> Käse21
+note right of Käse21 : POST /orders
+note as N1
+  text
+end note
+Käse21 : +extra : int
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+protocol Item40 {
+    +getName() : String
+}
+protocol Repo38 {
+    +getName() : String
+    ' kommentar
+    -id : int
+}
+annotation Customer38
+class Service34 {
+}
+interface Repo30 <<Entity>>
+together {
+   folder domain1 {
+        protocol Produkt27 {
+            {abstract} +run()
+            -id : int
+        }
+    }
+    abstract class Logger10 {
+        +setName(name : String)
+    }
+   package api0 {
+        annotation Logger33
+        annotation "Kunde4 Long" as Kunde4
+    }
+}
+rectangle ui8 {
+   package ui7 {
+        annotation Repo36 #lightblue {
+            {abstract} +run()
+            plain
+            == Titel ==
+            ' kommentar
+        }
+    }
+    struct Service12 <<Entity>> {
+        {abstract} +run()
+        == Titel ==
+        #count : long
+    }
+   package ui3 {
+        entity Kunde14 {
+            +setName(name : String)
+            +getName() : String
+            -id : int
+            plain
+        }
+    }
+}
+struct Repo26 #lightblue
+abstract class Handler6 {
+    ..
+}
+exception Handler6 <<Entity>> {
+    ~pkg : Object
+    #count : long
+}
+Item40 "1"o--Repo38 : creates
+Repo30--|>Service34 : besitzt
+Repo26-left-Repo36 : creates
+Logger33+--Handler6 : has
+note as N1
+    text
+end note
+@enduml

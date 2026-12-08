@@ -1,0 +1,26 @@
+@startuml
+hide empty members
+enum Repo0
+abstract class Handler26
+interface Produkt15 {
+    #count : long
+    #count : long
+}
+record Order19<T> {
+    +getName() : String
+    -id : int
+    plain
+    +setName(name : String)
+}
+Order19 --|> Repo0
+Order19 #-- "*" Handler26
+Handler26 -up-> Repo0 : creates
+Repo0 *-- Order19
+'Kommentar ohne Leerzeichen
+Handler26 -[hidden]- Order19 : has
+Order19 --* Repo0
+Handler26 o-- "*" Repo0
+Repo0 ..> Repo0
+note right of Repo0 : fail
+Repo0 : +extra : int
+@enduml

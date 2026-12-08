@@ -1,0 +1,58 @@
+@startuml
+title hello
+' ein Kommentar
+namespace ui1 {
+ package ui8 {
+    annotation "Handler4 Long" as Handler4<T> <<Entity>>
+    abstract class Logger10
+    struct Kunde24 {
+    }
+  }
+}
+namespace ui5 {
+  abstract class Customer29<T> {
+    ..
+    + größe : Zahl
+    == Titel ==
+  }
+  protocol Handler2
+}
+enum Config35 {
+  == Titel ==
+  #count : long
+  ..
+  --
+}
+record Repo9 {
+  -id : int
+  +getName() : String
+  +name : String
+  ..
+}
+package util0 {
+  protocol Kunde16
+  entity Käse47 {
+    ..
+    plain
+    --
+    {abstract} +run()
+  }
+  protocol Handler22 {
+    plain
+    ' kommentar
+  }
+}
+exception Repo40 <<Entity>> {
+  {static} +INSTANCE : Foo
+  +getName() : String
+  + größe : Zahl
+}
+entity "Repo24 Long" as Repo24
+Config35 +-- Config35 : has
+Repo40 x-- "*" Handler4 : uses
+Käse47 "1" o-- "*" Handler22 : uses
+note right of Customer29 : 日本語
+note as N1
+  text
+end note
+@enduml

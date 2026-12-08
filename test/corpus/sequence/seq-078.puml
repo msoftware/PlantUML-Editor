@@ -1,0 +1,16 @@
+@startuml
+title ok
+autonumber
+boundary "Order_Service System" as P83Ord <<svc>>
+database Erin
+control Frank #LightBlue
+Erin <-> P83Ord : retry (3x)
+break 3x
+Queue ->x Erin : 日本語
+Frank -/ Erin : get data
+note left of Erin : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+note left of Erin : hello
+P83Ord ->o Frank -- : it's fine
+Queue <-> Frank : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+@enduml

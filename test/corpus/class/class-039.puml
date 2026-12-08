@@ -1,0 +1,44 @@
+@startuml
+abstract class Handler13 {
+}
+together {
+ folder api8 {
+    record Handler22 <<Entity>>
+    class Order39
+    abstract class "Kunde48 Long" as Kunde48 <<Entity>> {
+      {static} +INSTANCE : Foo
+      ' kommentar
+      --
+      ..
+    }
+  }
+}
+namespace util4 {
+ rectangle domain5 {
+    record Repo49
+    record Order49
+  }
+}
+enum Repo35 #lightblue {
+  -id : int
+  --
+  __ Titel __
+  --
+}
+protocol Item12
+exception Produkt42 {
+}
+enum Logger24 {
+  +getName() : String
+}
+rectangle ui5 {
+  exception Produkt11<T> #lightblue
+  protocol Käse2 {
+    ..
+    #count : long
+  }
+}
+Order49--Order39
+Repo49#--Order39 : uses
+Logger24x--Repo35
+@enduml

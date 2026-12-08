@@ -1,0 +1,10 @@
+@startuml
+start
+:Aktion 1;
+if (Bedingung?) then (ja)
+  :A;
+else (nein)
+  :B;
+endif
+stop
+@enduml

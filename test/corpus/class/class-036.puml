@@ -1,0 +1,38 @@
+@startuml
+title prüfen
+' ein Kommentar
+struct Käse14 <<Entity>>
+abstract class Produkt0 {
+    +name : String
+    +getName() : String
+    ..
+    plain
+}
+record Repo4
+interface Item11 {
+    + größe : Zahl
+}
+exception Service14 #lightblue
+folder domain3 {
+    class Service23
+}
+package util7 {
+   rectangle ui4 {
+        protocol Logger4 <<Entity>>
+    }
+    interface Item44 {
+        +name : String
+        {static} +INSTANCE : Foo
+        ..
+    }
+}
+Item44 <--> Logger4
+Produkt0 ..> Käse14
+'Kommentar ohne Leerzeichen
+Logger4 --* Item11 : besitzt
+Käse14 "1" --o Item11 : uses
+Item11 -- "*" Käse14 : uses
+Käse14 --o Käse14 : has
+'Kommentar ohne Leerzeichen
+Produkt0 -- Service23
+@enduml

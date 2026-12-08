@@ -1,0 +1,14 @@
+@startuml
+database "Müller" #FFAA00
+Gateway -\ Gateway : prüfen
+DB <-- Queue : 日本語
+ref over Cache, DB : siehe Diagramm
+"Müller" <-- DB : get data
+"Müller" -/ "Müller" -- : prüfen
+Queue --> Gateway : x
+Cache ->> DB ++ : x
+deactivate Queue
+Cache ->x Gateway : with: colon
+Queue <- DB : prüfen
+note right of "Müller" : Anfrage senden
+@enduml

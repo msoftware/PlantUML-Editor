@@ -1,0 +1,4 @@
+@startuml
+Alice -> Carol : hi
+Bob -> Carol
+@enduml

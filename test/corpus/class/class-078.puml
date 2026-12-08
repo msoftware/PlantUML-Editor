@@ -1,0 +1,23 @@
+@startuml
+protocol Customer37 {
+    +setName(name : String)
+    ..
+    == Titel ==
+}
+record Config0<T> {
+    == Titel ==
+    ~pkg : Object
+}
+protocol Service1
+exception "Node29 Long" as Node29 {
+    --
+    plain
+    ..
+}
+protocol Handler44
+Customer37 ..> "*" Service1 : uses
+Service1 -up-> Handler44 : besitzt
+Config0 +-- "*" Handler44
+Service1 ..> Service1 : creates
+Node29 -- Config0
+@enduml

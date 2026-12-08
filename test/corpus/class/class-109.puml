@@ -1,0 +1,31 @@
+﻿@startuml
+title 日本語
+entity Repo12
+class Käse48 {
+    == Titel ==
+    {abstract} +run()
+    ~pkg : Object
+}
+record Logger2
+enum "Order49 Long" as Order49
+folder domain3 {
+    record Logger20
+}
+enum Kunde39 <<Entity>> {
+    == Titel ==
+    +name : String
+}
+abstract class Repo18 {
+    {abstract} +run()
+    +setName(name : String)
+    ' kommentar
+    ..
+}
+together {
+    class Item49
+    annotation Customer5
+}
+Order49 #-- "*" Logger2
+Customer5 --|> Repo12
+Logger2 <|-- Logger2 : creates
+@enduml

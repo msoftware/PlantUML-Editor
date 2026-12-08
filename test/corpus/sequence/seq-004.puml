@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+!theme cerulean
+control "Alice Gateway" as P35Ali #FFAA00
+note over P35Ali, Queue
+  Zeile 1
+  Zeile 2
+end note
+P35Ali -> "Müller" : Anfrage senden
+Auth -[hidden]> Auth : Anfrage senden
+Auth -[#red]> Auth : with: colon
+note right of Queue : ok
+
+"Müller" <- Queue : prüfen
+%call_user_func("x")
+@enduml

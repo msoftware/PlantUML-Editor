@@ -1,0 +1,48 @@
+@startuml
+hide empty members
+namespace api0 {
+	entity Config29 {
+		' kommentar
+	}
+	abstract class Logger12 <<Entity>> {
+	}
+	annotation Service23
+}
+protocol Customer36 {
+	+getName() : String
+	#count : long
+	~pkg : Object
+	{static} +INSTANCE : Foo
+}
+together {
+	package util0 {
+		annotation Produkt23 {
+		}
+	}
+	record Handler48 #lightblue
+	together {
+		protocol Produkt29
+	}
+}
+package api5 {
+	abstract class Käse18
+	class Node17 {
+	}
+	entity Produkt37 #lightblue {
+	}
+}
+protocol "Handler33 Long" as Handler33
+package model5 {
+	record Customer21
+	interface Kunde40
+}
+Handler48--|>Customer21
+Node17-left-Kunde40
+Config29<-->Service23
+Service23-left-Produkt29 : has
+Customer36#--Handler33
+Config29-[hidden]-Config29 : uses
+Produkt29<|--Config29 : has
+Produkt37--|>Käse18 : has
+Produkt37--*"*" Logger12
+@enduml

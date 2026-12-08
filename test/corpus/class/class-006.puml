@@ -1,0 +1,32 @@
+@startuml
+!include common.iuml
+enum Service49
+entity Repo17 {
+  plain
+  {abstract} +run()
+  {static} +INSTANCE : Foo
+}
+abstract class Config41 <<Entity>> {
+  ~pkg : Object
+  {static} +INSTANCE : Foo
+  +name : String
+}
+folder domain7 {
+  entity Repo27 {
+    plain
+    +getName() : String
+    {abstract} +run()
+    ' kommentar
+  }
+  abstract class Produkt2 {
+    {static} +INSTANCE : Foo
+    ..
+    +setName(name : String)
+  }
+}
+struct Customer19 {
+}
+Config41 "1" -up-> Repo27 : creates
+Repo27 --o "*" Config41 : creates
+note right of Repo17 : POST /orders
+@enduml

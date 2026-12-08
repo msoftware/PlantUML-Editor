@@ -1,0 +1,14 @@
+@startuml
+title POST /orders
+skinparam monochrome false
+Erin -> Carol -- : prüfen
+Erin -[#red]> Carol : retry (3x)
+Erin -\ Erin : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Carol -> Carol : it's fine
+Carol -[#blue,dashed]> Carol : Anfrage senden
+Carol -[#red]> Erin : POST /orders
+Carol <-- Carol : 日本語
+Erin -[hidden]> Erin : prüfen
+note left of Erin : it's fine
+Erin o-> Carol
+@enduml

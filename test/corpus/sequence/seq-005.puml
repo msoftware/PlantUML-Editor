@@ -1,0 +1,26 @@
+@startuml
+title 日本語
+skinparam monochrome false
+database "Gateway Service" as P23Gat
+entity "Erin System" as P97Eri order 59
+actor "Carol Gateway" as P39Car
+participant api2
+ref over P23Gat, P97Eri : siehe Diagramm
+note over P23Gat, P97Eri
+	Zeile 1
+	Zeile 2
+end note
+P39Car ->> P39Car : hello
+P23Gat -\ P97Eri : POST /orders
+activate P23Gat
+P39Car -[hidden]> P23Gat : 日本語
+break cache hit
+	note right of P39Car : get data
+end
+P39Car -> api2 : x
+api2 -[hidden]> P39Car
+group ok
+	api2 --> P39Car : get data
+	P23Gat <- P97Eri : retry (3x)
+end
+@enduml

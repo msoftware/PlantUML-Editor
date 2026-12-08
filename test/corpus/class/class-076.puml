@@ -1,0 +1,25 @@
+@startuml
+title get data
+exception Logger3 {
+	-id : int
+}
+package model2 {
+	together {
+		entity Order0
+		entity Order19<T>
+	}
+	struct Config32
+}
+record Handler31
+class Produkt38 {
+	-id : int
+}
+Order0 ..|> "*" Order0 : uses
+Order0 -[hidden]- Logger3 : uses
+Produkt38 +-- Order0 : besitzt
+Logger3 -up-> Order0
+Order19 "1" --|> Config32
+Order0 --* Logger3 : has
+Order0 --> Order0 : uses
+note right of Config32 : 日本語
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+/' Blockkommentar '/
+namespace domain5 {
+  record Node35<T> <<Entity>>
+  interface Item16
+}
+rectangle api0 {
+  protocol Repo32<T> {
+  }
+}
+class Handler13<T> <<Entity>> {
+  ..
+  +getName() : String
+}
+rectangle model6 {
+  entity Käse34 <<Entity>> {
+    +setName(name : String)
+    #count : long
+    {static} +INSTANCE : Foo
+    {static} +INSTANCE : Foo
+  }
+ package util7 {
+    interface Kunde35 #lightblue
+    protocol Handler26<T>
+    abstract class Customer28 {
+    }
+  }
+  abstract class Produkt40
+}
+enum Service27
+exception Produkt9 {
+}
+exception Produkt0
+record Repo46
+Service27 *-- Item16
+Node35 "1" *-- Produkt0
+@enduml

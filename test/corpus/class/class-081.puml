@@ -1,0 +1,20 @@
+@startuml
+entity Item6 {
+	+setName(name : String)
+	plain
+}
+interface Handler33 #lightblue {
+}
+protocol Käse8 {
+	+setName(name : String)
+}
+abstract class Logger25 #lightblue {
+	{static} +INSTANCE : Foo
+	{static} +INSTANCE : Foo
+}
+enum Customer44
+enum Node37
+Logger25 "1" o-- Handler33 : creates
+Customer44 x-- Handler33
+Customer44 -- Node37
+@enduml

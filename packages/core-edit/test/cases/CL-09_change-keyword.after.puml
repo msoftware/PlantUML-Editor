@@ -1,0 +1,5 @@
+@startuml
+interface A <<x>> {
+  +m()
+}
+@enduml

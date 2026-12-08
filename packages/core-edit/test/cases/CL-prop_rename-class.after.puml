@@ -1,0 +1,7 @@
+@startuml
+class Alpha
+class B
+Alpha --> B
+B --> Alpha : x
+note right of Alpha : n
+@enduml

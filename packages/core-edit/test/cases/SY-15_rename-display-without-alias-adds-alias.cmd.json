@@ -1,0 +1,13 @@
+{
+  "req": "SY-15",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "sequence",
+    "cmd": {
+      "type": "RenameParticipant",
+      "name": "Bob",
+      "newName": "Robert Smith",
+      "mode": "display"
+    }
+  }
+}

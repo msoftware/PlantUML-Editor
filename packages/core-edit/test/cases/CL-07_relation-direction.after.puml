@@ -1,0 +1,5 @@
+@startuml
+class A
+class B
+A -up-> B
+@enduml

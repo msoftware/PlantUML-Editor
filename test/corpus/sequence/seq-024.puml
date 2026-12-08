@@ -1,0 +1,24 @@
+@startuml
+title get data
+/' Blockkommentar '/
+control "客户 Service" as P26 <<svc>> #red
+database "Bob Gateway" as P2Bob
+Cache ->o Erin : ok
+Erin ->o P2Bob : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Auth ->o P26 ++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P26 o-> Erin : retry (3x)
+note over Erin, Auth
+    Zeile 1
+    Zeile 2
+end note
+Cache --> Erin : prüfen
+note right of Auth : with: colon
+activate P26
+Erin <-> Cache : hello
+note over Erin, Auth
+    Zeile 1
+    Zeile 2
+end note
+Erin -[hidden]> P2Bob ++ : get data
+' ein Kommentar
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+annotation Config42 <<Entity>>
+annotation Node45 {
+}
+package api3 {
+  abstract class Kunde9
+  annotation Order20 {
+    +getName() : String
+    {abstract} +run()
+  }
+  entity Service35 {
+  }
+}
+interface Repo22 #lightblue {
+  +getName() : String
+  __ Titel __
+  ~pkg : Object
+}
+enum Config39
+package domain7 {
+  struct "Item12 Long" as Item12
+}
+class Repo42 {
+  {static} +INSTANCE : Foo
+  -id : int
+  --
+}
+abstract class Item47 {
+  +getName() : String
+  -id : int
+  plain
+}
+package util6 {
+  annotation Config4 <<Entity>> {
+    {static} +INSTANCE : Foo
+    plain
+    +setName(name : String)
+    __ Titel __
+  }
+}
+Repo42 "1" x-- Config39
+Config39 #-- Kunde9
+Kunde9 +-- Order20 : has
+Order20 "1" *-- "*" Order20 : creates
+Repo42 --o Item12
+Kunde9 --|> Node45
+Kunde9 *-- Kunde9 : has
+Node45 "1" -left- Config42
+@enduml

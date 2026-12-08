@@ -1,0 +1,5 @@
+@startuml
+opt x
+	A -> B
+end
+@enduml

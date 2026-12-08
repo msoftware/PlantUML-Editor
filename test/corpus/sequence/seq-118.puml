@@ -1,0 +1,27 @@
+@startuml
+Alice <-> Alice : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Erin -->> Erin : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Alice -[hidden]> Alice++ : fail
+Alice -->> Erin : prüfen
+Erin <-- Alice : it's fine
+
+Alice -->> Alice
+Alice o-> Alice ++
+Erin -->> Erin : ok
+group 3x
+    Alice ->> Erin++ : Anfrage senden
+    par 3x
+        Alice <- Alice : 日本語
+
+        Alice --> Erin : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    end
+    deactivate Alice
+end
+note over Alice, Erin
+    Zeile 1
+    Zeile 2
+end note
+Erin <-> Erin : 日本語
+
+note right of Alice : it's fine
+@enduml

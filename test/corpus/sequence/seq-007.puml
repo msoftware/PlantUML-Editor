@@ -1,0 +1,16 @@
+@startuml
+title 日本語
+skinparam monochrome true
+queue "Alice System" as P51Ali order 41
+group 3x
+P51Ali ->o P51Ali : 日本語
+UI <-- P51Ali : fail
+P51Ali -\ P51Ali
+end
+note over P51Ali, UI
+Zeile 1
+Zeile 2
+end note
+P51Ali -/ P51Ali : 日本語
+activate UI
+@enduml

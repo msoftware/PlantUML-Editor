@@ -1,0 +1,12 @@
+@startuml
+autonumber
+!theme cerulean
+actor Dave
+entity "Alice Gateway" as P81Ali <<svc>>
+queue Erin #FFAA00
+P81Ali -->> P81Ali : Anfrage senden
+Erin -->> P81Ali
+Erin -[#blue,dashed]> P81Ali
+Erin --> Erin : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Erin -\ Dave : ok
+@enduml

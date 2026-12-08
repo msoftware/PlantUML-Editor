@@ -1,0 +1,12 @@
+{
+  "req": "PR-04",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "diagram",
+    "cmd": {
+      "type": "SetSkinparam",
+      "name": "monochrome",
+      "value": "true"
+    }
+  }
+}

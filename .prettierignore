@@ -1,0 +1,6 @@
+test/corpus
+pnpm-lock.yaml
+dist
+coverage
+*.md
+apps/web/public

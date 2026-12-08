@@ -1,0 +1,13 @@
+@startuml
+skinparam monochrome false
+autonumber
+entity "Ñandú Service" as P7and
+DB -\ DB : get data
+activate DB
+DB <- P7and : 日本語
+P7and <-> DB : get data
+P7and ->o DB : Anfrage senden
+DB -> P7and : fail
+activate DB
+DB -->> DB
+@enduml

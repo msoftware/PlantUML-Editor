@@ -1,0 +1,28 @@
+@startuml
+'Kommentar ohne Leerzeichen
+boundary Carol <<svc>>
+collections Bob
+collections Alice #LightBlue
+break Bedingung
+    "客户"-->>"客户":fail
+end
+loop
+    Carol-[#red]>Bob ++:it's fine
+    Carol<--"客户":prüfen
+end
+group x > 3
+    Alice->>"客户":get data
+end
+"客户"<->Alice:ok
+note over Carol, "客户"
+    Zeile 1
+    Zeile 2
+end note
+Carolo->Bob:hello
+"客户"-[#red]>Carol:POST /orders
+
+Carol->Carol:with: colon
+Bob-->>Carol:ok
+Carol-[#red]>Bob
+Alice-[hidden]>Alice:hello
+@enduml

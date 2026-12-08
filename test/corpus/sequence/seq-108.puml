@@ -1,0 +1,24 @@
+@startuml
+!define DEBUG 1
+!theme cerulean
+participant "UI System" as P56UI
+P56UI -[hidden]> P56UI : x
+note over Frank, P56UI
+Zeile 1
+Zeile 2
+end note
+P56UI -[hidden]> P56UI++ : POST /orders
+Frank ->o Frank
+Frank -[hidden]> P56UI ++ : fail
+Frank -[#blue,dashed]> Frank : x
+P56UI -[hidden]> Frank : with: colon
+Frank ->o P56UI : prüfen
+/' Blockkommentar '/
+Frank ->o Frank : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+note right of P56UI : fail
+P56UI <-- Frank : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ref over Frank, P56UI : siehe Diagramm
+Frank -\ Frank : Anfrage senden
+Frank -\ Frank : with: colon
+Frank --> P56UI : fail
+@enduml

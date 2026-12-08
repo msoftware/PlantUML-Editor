@@ -1,0 +1,25 @@
+@startuml
+title hello
+!define DEBUG 1
+boundary "客户" #red
+collections "Worker Gateway" as P64Wor
+boundary "Straße"
+participant "Müller" order 31
+"Straße" -/ "Müller" : Anfrage senden
+
+' ein Kommentar
+ref over "Ñandú", "客户" : siehe Diagramm
+critical 3x
+    "Müller" <- P64Wor -- : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    activate "客户"
+end
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+P64Wor -\ "Ñandú" ++ : hello
+
+"Müller" <-> "Müller"++ : POST /orders
+"客户" o-> "Ñandú" : with: colon
+"Ñandú" -[hidden]> "Müller"
+@enduml

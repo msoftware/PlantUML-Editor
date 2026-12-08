@@ -1,0 +1,39 @@
+@startuml
+participant "UI Gateway" as P27UI
+participant Cache #LightBlue
+queue "Frank Gateway" as P8Fra
+database Gateway
+Gateway <-- P8Fra : prüfen
+loop cache hit
+	note right of P27UI : x
+	note left of P27UI : Anfrage senden
+end
+Gateway ->o Gateway : fail
+activate P8Fra
+note right of P8Fra : x
+
+note over P27UI, Cache
+	Zeile 1
+	Zeile 2
+end note
+
+P27UI -> Carol : POST /orders
+P27UI -[hidden]> P27UI : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Carol -->> Gateway : x
+par 3x
+	alt x > 3
+		Cache -> Carol : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+		Carol -[#red]> P27UI ++ : retry (3x)
+		deactivate Gateway
+	else
+		P8Fra <-- P27UI
+	end
+	note left of Cache : ok
+and fail
+	...
+	|||
+end
+opt cache hit
+	note left of P8Fra : fail
+end
+@enduml

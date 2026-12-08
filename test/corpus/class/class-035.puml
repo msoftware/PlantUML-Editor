@@ -1,0 +1,41 @@
+@startuml
+title retry (3x)
+hide empty members
+skinparam classAttributeIconSize 0
+package util4 {
+	exception Logger10
+}
+entity Service27 {
+	-id : int
+	{abstract} +run()
+}
+together {
+	protocol "Item44 Long" as Item44 <<Entity>>
+	protocol Produkt4<T> <<Entity>> #lightblue {
+		{abstract} +run()
+	}
+	protocol Service11 <<Entity>> #lightblue
+}
+interface Repo35 {
+	-id : int
+}
+abstract class Order43 {
+	__ Titel __
+}
+abstract class Node21
+record Order27 {
+}
+protocol Käse13<T> {
+	plain
+	+getName() : String
+	{abstract} +run()
+	+ größe : Zahl
+}
+Repo35 "1" ..> Item44
+Node21 ..|> Logger10
+note right of Item44 : it's fine
+note as N1
+	text
+end note
+Item44 : +extra : int
+@enduml

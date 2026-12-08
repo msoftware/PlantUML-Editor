@@ -1,0 +1,43 @@
+@startuml
+title a very long label that goes on
+skinparam classAttributeIconSize 0
+record Logger38 {
+  ' kommentar
+}
+together {
+  abstract class "Käse38 Long" as Käse38 {
+  }
+  abstract class Item12
+  record Handler45 <<Entity>> {
+    __ Titel __
+  }
+}
+enum Config10 {
+}
+record Node0 {
+  ' kommentar
+  __ Titel __
+  +name : String
+}
+package domain7 {
+  exception Config11<T>
+ package util7 {
+    annotation Kunde10<T> {
+      {abstract} +run()
+      {abstract} +run()
+      plain
+    }
+  }
+  protocol "Logger42 Long" as Logger42
+}
+namespace ui3 {
+  struct Node3 {
+  }
+}
+Käse38 o-- Käse38
+Config11 o-- Config11
+Kunde10 -- Logger38
+Käse38 "1" *-- "*" Logger38 : creates
+Logger38 x-- "*" Node0
+'Kommentar ohne Leerzeichen
+@enduml

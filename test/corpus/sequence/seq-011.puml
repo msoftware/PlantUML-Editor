@@ -1,0 +1,22 @@
+@startuml
+title with: colon
+collections "Erin Gateway" as P90Eri <<svc>> order 53
+DB ->o P90Eri : 日本語
+critical Bedingung
+Alice -[#blue,dashed]> P90Eri : prüfen
+end
+
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+DB -[hidden]> P90Eri : with: colon
+critical x > 3
+'Kommentar ohne Leerzeichen
+end
+Alice -/ P90Eri : x
+note over DB, P90Eri
+Zeile 1
+Zeile 2
+end note
+@enduml

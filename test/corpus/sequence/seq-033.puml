@@ -1,0 +1,20 @@
+@startuml
+autonumber
+participant "Ñandú" #LightBlue
+entity "Erin System" as P6Eri
+"Ñandú" <- "Ñandú" : retry (3x)
+P6Eri o-> P6Eri : prüfen
+'Kommentar ohne Leerzeichen
+P6Eri <-- P6Eri : get data
+loop
+  note over "Ñandú", P6Eri
+    Zeile 1
+    Zeile 2
+  end note
+  P6Eri <- P6Eri
+  "Ñandú" -/ "Ñandú" : POST /orders
+end
+P6Eri <-> P6Eri : Anfrage senden
+%call_user_func("x")
+"Ñandú" ->o P6Eri : x
+@enduml

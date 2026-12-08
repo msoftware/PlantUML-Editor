@@ -1,0 +1,23 @@
+@startuml
+entity Service25
+struct Handler26 {
++ größe : Zahl
+}
+struct Customer10
+abstract class Order24<T>
+package util3 {
+annotation Produkt26
+class Käse9 {
+{static} +INSTANCE : Foo
+== Titel ==
+}
+}
+annotation Produkt17 <<Entity>>
+protocol Order25
+protocol Node19 {
+}
+Handler26 -- Order24
+Handler26 "1" ..> Order24 : besitzt
+Produkt17 o-- "*" Node19
+note right of Order24 : a very long label that goes on and on an
+@enduml

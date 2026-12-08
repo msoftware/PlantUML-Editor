@@ -1,0 +1,41 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+protocol "Produkt38 Long" as Produkt38
+record Repo12 {
+	--
+	{abstract} +run()
+	{static} +INSTANCE : Foo
+}
+record Customer10<T>
+enum Service14
+annotation Node48<T> {
+	{static} +INSTANCE : Foo
+}
+abstract class Käse34 {
+	+ größe : Zahl
+	__ Titel __
+	{abstract} +run()
+}
+enum "Config36 Long" as Config36
+package api3 {
+	package model8 {
+		abstract class Service45 <<Entity>>
+		record Kunde4<T>
+	}
+	abstract class Node24
+	folder domain5 {
+		annotation Customer40
+		enum Repo8 #lightblue {
+		}
+	}
+}
+annotation Service15 {
+	plain
+	--
+	-id : int
+	{abstract} +run()
+}
+Customer10 "1" --* "*" Customer40 : has
+Kunde4 --> Kunde4
+@enduml

@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.svelte-kit
+playwright-report
+test-results
+*.local
+apps/web/public/engine/plantuml.js
+apps/web/public/engine/viz-global.js
+apps/web/public/engine/themes.js
+apps/web/public/engine/emoji.js
+apps/web/public/engine/openiconic.js
+apps/web/public/engine/LICENSE

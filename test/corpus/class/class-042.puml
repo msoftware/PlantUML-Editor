@@ -1,0 +1,24 @@
+@startuml
+record Item28 {
+	{static} +INSTANCE : Foo
+	+name : String
+	+name : String
+}
+protocol Service28<T> {
+}
+enum Order48
+record Produkt25
+annotation Logger33
+enum Service33
+enum Logger17 {
+}
+Item28<|.."*" Produkt25
+Service28x--"*" Order48 : has
+Produkt25x--"*" Order48
+Logger33-left-Logger33 : has
+Produkt25<-->"*" Logger33
+Logger17<|.."*" Item28 : besitzt
+Logger33--*Service33 : has
+Logger17<|..Logger33
+note right of Produkt25 : get data
+@enduml

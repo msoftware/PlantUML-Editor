@@ -1,0 +1,61 @@
+@startuml
+skinparam classAttributeIconSize 0
+package api3 {
+together {
+entity Repo28 {
+}
+record Service44 {
+..
+}
+}
+rectangle ui3 {
+rectangle model1 {
+protocol Handler27 <<Entity>> {
+}
+}
+}
+protocol Order1 #lightblue {
+== Titel ==
+plain
++getName() : String
+}
+}
+annotation Service47 #lightblue
+folder ui8 {
+namespace ui2 {
+annotation Node42
+together {
+enum Item4 {
+== Titel ==
+}
+abstract class Käse29 <<Entity>> {
+}
+class "Kunde38 Long" as Kunde38 #lightblue {
+{abstract} +run()
+}
+}
+}
+}
+annotation Node41<T> <<Entity>>
+namespace api3 {
+struct Handler45<T>
+protocol Item22
+protocol Kunde24 {
+}
+}
+interface Produkt46 <<Entity>> {
++ größe : Zahl
++ größe : Zahl
+{static} +INSTANCE : Foo
++getName() : String
+}
+protocol Produkt49 #lightblue {
++name : String
+~pkg : Object
+{static} +INSTANCE : Foo
+#count : long
+}
+Item22 <|.. Repo28 : creates
+Node42 --* Kunde24 : has
+note right of Service47 : a very long label that goes on and on an
+@enduml

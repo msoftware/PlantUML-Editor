@@ -1,0 +1,7 @@
+@startuml
+alt ok
+  A -> B : 1
+else fehler
+  A -> B : 2
+end
+@enduml

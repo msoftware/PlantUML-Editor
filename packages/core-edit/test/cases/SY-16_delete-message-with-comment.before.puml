@@ -1,0 +1,7 @@
+@startuml
+' gehört dazu
+A -> B : 1
+
+' anderer
+A -> B : 2
+@enduml

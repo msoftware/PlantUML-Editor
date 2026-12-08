@@ -1,0 +1,32 @@
+@startuml
+hide empty members
+record Order19
+enum Produkt16
+protocol Kunde17 #lightblue {
+}
+exception Handler34<T>
+folder domain6 {
+folder api8 {
+record Service23 #lightblue {
+' kommentar
+-id : int
+}
+struct Käse46
+class Order30 <<Entity>>
+}
+}
+enum Order36 {
+== Titel ==
+}
+enum Config39
+rectangle ui4 {
+interface Käse25 #lightblue
+entity Logger20
+}
+Order19 "1"-[hidden]-Käse25
+Käse46<-->Order36 : has
+Käse46-->"*" Handler34
+Käse46-->Käse46
+Order30#--Config39
+note right of Logger20 : get data
+@enduml

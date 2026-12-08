@@ -1,0 +1,4 @@
+@startuml
+participant "Ünïcödé Nåme" as U
+U -> U : Selbstaufruf ✓
+@enduml

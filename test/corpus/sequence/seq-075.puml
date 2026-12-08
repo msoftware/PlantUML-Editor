@@ -1,0 +1,20 @@
+@startuml
+database UI
+queue Dave
+collections "Straße" <<svc>> order 21
+"Straße"-[hidden]>"Ñandú":x
+"Straße"->oDave:retry (3x)
+api2->oUI:it's fine
+"Straße"<->Dave
+"Ñandú"-\api2:hello
+Dave-->>UI --:POST /orders
+break 3x
+  /'
+ mehrzeiliger
+ Blockkommentar
+'/
+end
+UI<-api2
+deactivate api2
+"Ñandú"->"Straße":fail
+@enduml

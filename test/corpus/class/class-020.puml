@@ -1,0 +1,58 @@
+@startuml
+enum Order11 {
+	plain
+	__ Titel __
+	+getName() : String
+	__ Titel __
+}
+annotation Kunde25<T> #lightblue {
+	+setName(name : String)
+	#count : long
+	--
+	' kommentar
+}
+together {
+	interface Order19 <<Entity>> {
+	}
+	entity Produkt36
+}
+package util0 {
+	entity Node45
+}
+record Customer46 <<Entity>>
+abstract class Node42
+folder model8 {
+	interface "Config41 Long" as Config41 <<Entity>> {
+		~pkg : Object
+		~pkg : Object
+	}
+	record Repo6
+	enum Handler0
+}
+class Item2 {
+	+getName() : String
+	{static} +INSTANCE : Foo
+	..
+	+setName(name : String)
+}
+folder api1 {
+	annotation Logger19 {
+		' kommentar
+	}
+	protocol Customer15 {
+		#count : long
+	}
+	abstract class Produkt49 <<Entity>>
+}
+package ui6 {
+	class Item28 <<Entity>>
+}
+Customer15 #-- Customer15 : uses
+Customer15 +-- "*" Item2 : creates
+Customer46 -up-> Handler0 : besitzt
+Customer15 <|-- Kunde25 : creates
+Customer15 "1" ..|> "*" Item2
+note as N1
+	text
+end note
+@enduml

@@ -1,0 +1,6 @@
+@startyaml
+name: x
+list:
+  - a
+  - b
+@endyaml

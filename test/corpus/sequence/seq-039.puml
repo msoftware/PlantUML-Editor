@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+autonumber
+collections Dave
+database "Müller"
+participant Carol
+Carol <-- Cache -- : it's fine
+Carol o-> Carol : Anfrage senden
+Dave ->x Dave ++ : hello
+note over Dave, "Müller"
+	Zeile 1
+	Zeile 2
+end note
+...
+|||
+Dave --> "客户"++ : x
+Dave --> Cache : ok
+== Abschnitt 1 ==
+loop
+	Cache -\ "客户" : POST /orders
+end
+"Müller" -->> "Müller" -- : prüfen
+group 3x
+	note right of Cache : get data
+end
+"Müller" -[hidden]> Cache
+@enduml

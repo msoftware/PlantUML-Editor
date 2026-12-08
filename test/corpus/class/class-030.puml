@@ -1,0 +1,27 @@
+@startuml
+title Anfrage senden
+hide empty members
+' ein Kommentar
+protocol Node34
+exception Käse6 #lightblue
+class Item4
+abstract class Repo13
+interface Node15
+together {
+    protocol Repo9 #lightblue
+    record Produkt26 #lightblue
+}
+enum Käse34
+enum Käse14 <<Entity>> {
+    __ Titel __
+    == Titel ==
+}
+Käse34 -- Repo9
+Repo13 -up-> Käse6
+Produkt26 "1" --o Käse14
+Node34 <|.. Käse14
+Repo13 "1" x-- Käse6
+Käse6 -[hidden]- Käse14
+Käse34 <|-- Produkt26 : creates
+Repo13 "1" -[hidden]- Käse34
+@enduml

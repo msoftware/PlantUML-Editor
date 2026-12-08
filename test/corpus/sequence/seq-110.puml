@@ -1,0 +1,24 @@
+@startuml
+!define DEBUG 1
+collections Dave
+Dave --> Cache : it's fine
+"Müller" -\ "Müller" : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+critical cache hit
+Cache -[#blue,dashed]> Cache : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Cache ->> Cache ++ : POST /orders
+end
+Cache -\ "Müller"
+"Müller" o-> "Müller" : prüfen
+deactivate Dave
+note over Dave, Cache
+Zeile 1
+Zeile 2
+end note
+Cache -/ "Müller" : get data
+
+break
+Cache -[hidden]> "Müller" : POST /orders
+end
+Cache <-- Dave : ok
+"Müller" -/ "Müller" -- : hello
+@enduml

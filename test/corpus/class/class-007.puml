@@ -1,0 +1,41 @@
+@startuml
+hide empty members
+!include common.iuml
+enum Logger19
+entity Produkt6
+interface Logger32<T> {
+  +getName() : String
+  {abstract} +run()
+  -id : int
+}
+package model5 {
+ together {
+    exception "Item2 Long" as Item2
+   namespace ui0 {
+      protocol "Repo9 Long" as Repo9 {
+      }
+      interface Order40 #lightblue {
+        ..
+        plain
+        __ Titel __
+      }
+    }
+  }
+}
+record Repo1 {
+  ' kommentar
+  ' kommentar
+  -id : int
+  +setName(name : String)
+}
+enum Node20
+rectangle domain3 {
+  exception Repo18
+}
+Logger19 --|> Order40 : uses
+Node20 "1" *-- Node20
+Order40 #-- Order40
+Produkt6 ..|> "*" Repo1 : uses
+/' Blockkommentar '/
+Repo9 --|> Order40
+@enduml

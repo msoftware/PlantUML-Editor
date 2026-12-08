@@ -1,0 +1,19 @@
+{
+  "req": "SQ-03",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "sequence",
+    "cmd": {
+      "type": "AddMessage",
+      "from": "Alice",
+      "to": "Bob",
+      "label": "ping",
+      "pos": {
+        "container": {
+          "type": "root"
+        },
+        "index": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@startuml
+record Kunde41<T>
+abstract class Repo31 {
+	{static} +INSTANCE : Foo
+	+getName() : String
+	' kommentar
+	+setName(name : String)
+}
+abstract class Kunde4<T>
+annotation Handler29
+record Order36 {
+	== Titel ==
+	--
+}
+Handler29 #-- Order36 : besitzt
+Handler29 -[hidden]- Kunde4 : besitzt
+Order36 "1" -- Repo31
+Order36 *-- Kunde4 : uses
+Kunde4 : +extra : int
+@enduml

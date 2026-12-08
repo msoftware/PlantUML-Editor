@@ -1,0 +1,28 @@
+@startuml
+skinparam classAttributeIconSize 0
+!define ENTITY class
+abstract class Produkt49 {
+-id : int
+{static} +INSTANCE : Foo
+}
+interface Repo5 {
+== Titel ==
+}
+package api1 {
+enum Kunde22<T> <<Entity>>
+protocol Service6 <<Entity>> {
+__ Titel __
+' kommentar
+{abstract} +run()
+}
+}
+abstract class Handler31
+interface Order11 {
++setName(name : String)
+}
+Repo5 "1" o-- Handler31
+Repo5 "1" <|.. Repo5
+Service6 <|.. "*" Handler31 : besitzt
+/' Blockkommentar '/
+note right of Repo5 : x
+@enduml

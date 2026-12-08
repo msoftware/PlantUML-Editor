@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+entity "Carol Service" as P28Car
+collections "客户 Service" as P81
+note over Alice, P28Car
+  Zeile 1
+  Zeile 2
+end note
+Alice <- Alice : retry (3x)
+opt 3x
+  Alice <-> "Ñandú" : POST /orders
+
+  "Müller" -> P28Car : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+P81 -> "Müller" : 日本語
+"Müller" -/ "Müller" : hello
+P28Car o-> P28Car : get data
+opt 3x
+  Alice -[#blue,dashed]> "Müller" : x
+  Alice -[hidden]> P28Car -- : ok
+  Alice -> P81 -- : ok
+end
+note over Alice, P28Car
+  Zeile 1
+  Zeile 2
+end note
+P28Car ->> P28Car : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P81 <-- "Ñandú" : POST /orders
+"Müller" <-> P81
+activate "Ñandú"
+deactivate P81
+note left of "Müller" : get data
+deactivate Alice
+note left of P28Car : retry (3x)
+
+@enduml

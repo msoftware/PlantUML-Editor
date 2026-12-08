@@ -1,0 +1,36 @@
+@startuml
+participant "Carol Gateway" as P56Car order 46
+queue Frank order 16
+note right of Frank : it's fine
+P56Car -\ P56Car : prüfen
+P56Car -/ P56Car : POST /orders
+loop ok
+  par ok
+    Frank --> P56Car : Anfrage senden
+    P56Car ->x Frank : POST /orders
+  end
+  Frank -\ Frank : retry (3x)
+  'Kommentar ohne Leerzeichen
+end
+P56Car <-- Frank : 日本語
+%call_user_func("x")
+P56Car <- Frank : ok
+Frank ->> P56Car : with: colon
+/' Blockkommentar '/
+P56Car <-> P56Car : hello
+ref over P56Car, Frank : siehe Diagramm
+Frank <-> P56Car : it's fine
+group x > 3
+  Frank o-> P56Car : with: colon
+  activate Frank
+  Frank ->o P56Car : POST /orders
+end
+critical Bedingung
+  P56Car <-> Frank
+end
+Frank o-> P56Car : Anfrage senden
+note over P56Car, Frank
+  Zeile 1
+  Zeile 2
+end note
+@enduml

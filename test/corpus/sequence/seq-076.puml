@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+control "Carol Gateway" as P41Car
+P41Car -> Worker : ok
+note over Worker, P41Car
+	Zeile 1
+	Zeile 2
+end note
+Worker -->> Worker
+P41Car <-- P41Car : prüfen
+P41Car <- Worker : Anfrage senden
+note right of P41Car : x
+' ein Kommentar
+par x > 3
+	note over Worker, P41Car
+		Zeile 1
+		Zeile 2
+	end note
+	P41Car <- P41Car++
+	P41Car -->> Worker
+end
+P41Car -> Worker : POST /orders
+...
+|||
+P41Car -[hidden]> P41Car : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+@enduml

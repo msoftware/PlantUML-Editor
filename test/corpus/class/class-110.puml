@@ -1,0 +1,36 @@
+@startuml
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+interface Service2 #lightblue {
+--
+' kommentar
+' kommentar
+== Titel ==
+}
+annotation Kunde10<T> #lightblue {
++name : String
+}
+annotation Produkt44<T> {
+#count : long
+}
+annotation Service33 <<Entity>>
+interface Config26<T>
+exception "Node5 Long" as Node5 {
+}
+record Repo42 {
+{static} +INSTANCE : Foo
+#count : long
++ größe : Zahl
+}
+Kunde10 ..> Node5 : creates
+Kunde10 -- Node5 : creates
+Kunde10 ..|> Config26
+/' Blockkommentar '/
+Produkt44 *-- Repo42
+Node5 <|.. Service2 : has
+note as N1
+text
+end note
+@enduml

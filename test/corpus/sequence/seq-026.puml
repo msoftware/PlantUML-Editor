@@ -1,0 +1,26 @@
+@startuml
+title prüfen
+entity Bob
+Carol --> Carol : hello
+note right of Carol : 日本語
+Bob <- Carol : fail
+break
+    opt Bedingung
+        group x > 3
+            note right of Carol : x
+            Carol ->> Bob : Anfrage senden
+        end
+    end
+    Carol ->> Carol : POST /orders
+end
+Bob -[hidden]> Bob++ : it's fine
+Carol <- Carol++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+...
+|||
+Carol o-> Carol : x
+Bob -[hidden]> Bob : get data
+note over Carol, Bob
+    Zeile 1
+    Zeile 2
+end note
+@enduml

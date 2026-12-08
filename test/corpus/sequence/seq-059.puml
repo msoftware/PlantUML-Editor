@@ -1,0 +1,11 @@
+@startuml
+title a very long label that goes on and on an
+skinparam monochrome false
+database "api2 Gateway" as P75api <<svc>>
+boundary Alice
+P75api ->o Alice ++ : fail
+Alice -\ P75api : with: colon
+== Abschnitt 1 ==
+P75api ->> P75api : 日本語
+P75api <-- Alice -- : with: colon
+@enduml

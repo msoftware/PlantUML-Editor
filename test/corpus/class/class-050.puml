@@ -1,0 +1,58 @@
+@startuml
+title prüfen
+skinparam classAttributeIconSize 0
+package ui0 {
+  class Node0
+  entity "Item37 Long" as Item37
+}
+struct Config37 <<Entity>> #lightblue {
+  -id : int
+}
+exception Logger37 <<Entity>> {
+}
+entity Produkt6 {
+  -id : int
+  == Titel ==
+}
+class Handler46 <<Entity>>
+interface Handler35 {
+  ' kommentar
+  +setName(name : String)
+  __ Titel __
+}
+abstract class Käse21 {
+}
+abstract class Logger33
+package ui1 {
+  enum Order39<T>
+ package domain6 {
+    class Repo32 {
+      --
+      #count : long
+      +getName() : String
+    }
+    struct Item9
+  }
+  abstract class Node48 {
+    ..
+    +name : String
+    == Titel ==
+  }
+}
+together {
+  interface "Order47 Long" as Order47 #lightblue {
+    == Titel ==
+    ..
+  }
+}
+Handler35 -left- Order39 : creates
+Käse21 x-- "*" Repo32
+Logger37 -- "*" Handler35 : creates
+Handler46 <|-- "*" Node0 : besitzt
+Node48 *-- "*" Item37
+Item9 <--> Order39
+Item37 "1" -- Item9 : uses
+Config37 x-- Produkt6
+Logger37 "1" x-- Node48 : has
+note right of Handler35 : 日本語
+@enduml

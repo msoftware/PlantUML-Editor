@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome false
+control "Müller"
+participant Worker
+participant "Cache Gateway" as P73Cac <<svc>>
+break cache hit
+    par ok
+        api2 -[#red]> Worker : get data
+        note over "Müller", Worker
+            Zeile 1
+            Zeile 2
+        end note
+        P73Cac ->> Worker : prüfen
+    end
+end
+"Müller" -[#red]> P73Cac : fail
+"Müller" -[#blue,dashed]> "Müller" -- : retry (3x)
+note left of P73Cac : retry (3x)
+Worker <-> P73Cac : it's fine
+Worker ->x P73Cac : x
+Worker --> Worker : Anfrage senden
+P73Cac ->o P73Cac -- : POST /orders
+@enduml

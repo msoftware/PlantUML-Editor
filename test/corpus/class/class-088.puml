@@ -1,0 +1,40 @@
+@startuml
+title ok
+left to right direction
+enum Käse37 {
+  {static} +INSTANCE : Foo
+  == Titel ==
+  {abstract} +run()
+}
+protocol Order20
+struct Handler20 {
+  {abstract} +run()
+  ~pkg : Object
+}
+struct Service31
+class Config48 #lightblue {
+  #count : long
+}
+namespace api7 {
+  class Order48 {
+    ~pkg : Object
+    ~pkg : Object
+    +getName() : String
+    + größe : Zahl
+  }
+  interface Repo13<T> <<Entity>>
+ package model6 {
+    struct Produkt38 {
+      + größe : Zahl
+    }
+    protocol Handler29 {
+    }
+  }
+}
+record Logger32 {
+  + größe : Zahl
+}
+Config48 ..|> Käse37 : besitzt
+Order48 o-- Produkt38
+Order48 x-- Order48
+@enduml

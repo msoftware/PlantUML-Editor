@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+autonumber
+participant Frank #LightBlue
+actor "Müller"
+actor DB
+Frank -[#red]> DB : it's fine
+par
+critical
+Frank ->> DB
+"Müller" o-> DB : x
+end
+Frank o-> DB++ : 日本語
+DB -[hidden]> "Müller" -- : it's fine
+end
+note left of DB : get data
+Frank -[hidden]> DB : with: colon
+Frank -> Frank : it's fine
+opt ok
+ref over Frank, "Müller" : siehe Diagramm
+end
+DB -/ Frank -- : 日本語
+@enduml

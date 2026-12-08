@@ -1,0 +1,30 @@
+@startuml
+title POST /orders
+package ui8 {
+folder ui5 {
+struct Käse31
+record Item39
+}
+}
+interface Handler36 {
+--
+}
+abstract class Kunde3 <<Entity>> #lightblue
+entity "Customer49 Long" as Customer49
+annotation Item28 {
+~pkg : Object
+..
+~pkg : Object
+}
+class Customer45<T>
+struct "Logger14 Long" as Logger14 {
++setName(name : String)
+~pkg : Object
+}
+abstract class Config6<T> {
+}
+Käse31 --o Item39
+Kunde3 -[hidden]- Item28 : uses
+Item28 ..|> Kunde3 : besitzt
+Käse31 --> Customer49
+@enduml

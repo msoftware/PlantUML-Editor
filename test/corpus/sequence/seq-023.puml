@@ -1,0 +1,28 @@
+@startuml
+entity Dave
+boundary "Straße"
+"Straße" <-> DB : 日本語
+DB -[#red]> "Ñandú" : retry (3x)
+"Straße" -/ "Straße" ++ : Anfrage senden
+"Straße" o-> "Straße"
+loop Bedingung
+	"Ñandú" -> "Straße" : retry (3x)
+	/'
+ mehrzeiliger
+ Blockkommentar
+'/
+	Dave ->> Dave : ok
+end
+Dave -[#blue,dashed]> DB : hello
+alt 3x
+	note left of Dave : ok
+	"Straße" ->> "Straße" : POST /orders
+	activate Dave
+else
+	DB o-> Dave : hello
+end
+note over "Ñandú", Dave
+	Zeile 1
+	Zeile 2
+end note
+@enduml

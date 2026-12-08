@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome false
+collections Queue <<svc>>
+Queue -[#blue,dashed]> Queue ++ : POST /orders
+== Abschnitt 4 ==
+Queue o-> "Müller" : prüfen
+Queue --> Queue : 日本語
+Alice -/ Alice : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"Müller" -/ "Müller"++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Queue <-- Alice
+group x > 3
+	Queue --> "Müller" : 日本語
+	critical Bedingung
+		opt cache hit
+			note over Alice, "Müller"
+				Zeile 1
+				Zeile 2
+			end note
+			Alice o-> "Müller" : retry (3x)
+			"Müller" ->o Queue : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+		end
+	end
+end
+Alice -[#red]> Alice : get data
+Queue -->> Alice : prüfen
+' ein Kommentar
+Queue ->x Queue : with: colon
+@enduml

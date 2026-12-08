@@ -1,0 +1,59 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+record Logger43 {
+  == Titel ==
+}
+record Node27 <<Entity>> {
+  ' kommentar
+}
+folder ui3 {
+  interface Node15 {
+    {static} +INSTANCE : Foo
+    __ Titel __
+    +getName() : String
+  }
+}
+namespace ui2 {
+  exception Order47 {
+    --
+    plain
+    +getName() : String
+    +getName() : String
+  }
+}
+abstract class Order30
+together {
+  enum Service21
+  exception Config7 <<Entity>> {
+    {abstract} +run()
+    ' kommentar
+    ~pkg : Object
+  }
+  protocol "Order1 Long" as Order1 {
+    + größe : Zahl
+    plain
+    +getName() : String
+    == Titel ==
+  }
+}
+interface Repo2 {
+  ..
+  --
+  #count : long
+  +name : String
+}
+Repo2 --|> Logger43
+Order1 o-- Logger43
+Order47 --* Repo2 : has
+Order47 "1" --o Logger43 : has
+Repo2 -up-> Config7
+Logger43 <--> Service21 : has
+Node15 o-- Service21
+Node15 --|> Order30
+Config7 --* Logger43 : besitzt
+note right of Node15 : Anfrage senden
+note as N1
+  text
+end note
+@enduml

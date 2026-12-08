@@ -1,0 +1,5 @@
+@startuml
+class "Long Name" as L <<S>> {
+}
+L --> L : self
+@enduml

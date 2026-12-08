@@ -1,0 +1,11 @@
+@startuml
+title POST /orders
+boundary Worker order 40
+boundary "Alice Service" as P93Ali
+Dave o-> "Straße" : with: colon
+Worker ->o "Straße"
+== Abschnitt 2 ==
+Auth --> Worker : hello
+P93Ali ->o P93Ali : retry (3x)
+activate Dave
+@enduml

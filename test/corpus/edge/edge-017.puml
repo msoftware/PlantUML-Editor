@@ -1,0 +1,5 @@
+@startuml
+Bob ->] : out
+[-> Bob : in
+[<- Bob : in2
+@enduml

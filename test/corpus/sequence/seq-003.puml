@@ -1,0 +1,14 @@
+@startuml
+boundary Order_Service
+entity Worker order 59
+== Abschnitt 4 ==
+DB -\ Order_Service++ : Anfrage senden
+note right of Order_Service : hello
+opt 3x
+    DB -[#blue,dashed]> Carol : with: colon
+end
+DB o-> Carol : get data
+DB -> DB : prüfen
+Worker -/ Order_Service : prüfen
+Worker o-> Worker : hello
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+skinparam monochrome false
+entity Queue
+Frank <- Queue : 日本語
+"Müller" <-> Queue -- : prüfen
+ref over Frank, Queue : siehe Diagramm
+"Müller" -\ "Müller" : prüfen
+note left of Frank : x
+@enduml

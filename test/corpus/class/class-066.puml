@@ -1,0 +1,40 @@
+@startuml
+title ok
+skinparam classAttributeIconSize 0
+protocol Service36 {
++getName() : String
+' kommentar
+}
+entity "Logger8 Long" as Logger8 <<Entity>> {
++name : String
++getName() : String
+{abstract} +run()
+}
+record Item15 {
+}
+rectangle api2 {
+record "Handler30 Long" as Handler30 <<Entity>> {
++setName(name : String)
+~pkg : Object
+#count : long
+' kommentar
+}
+record Produkt10 {
+-id : int
+plain
+{static} +INSTANCE : Foo
++setName(name : String)
+}
+exception Config44 {
+{static} +INSTANCE : Foo
+#count : long
+~pkg : Object
+}
+}
+entity Service12
+entity Node13 <<Entity>>
+Config44 -left- Config44
+Handler30 #-- Node13 : creates
+Node13 *-- Handler30
+note right of Config44 : get data
+@enduml

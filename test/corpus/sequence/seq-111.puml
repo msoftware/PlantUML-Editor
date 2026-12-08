@@ -1,0 +1,33 @@
+@startuml
+title prüfen
+boundary "Straße" #FFAA00
+queue Cache <<svc>>
+control "api2 System" as P76api <<svc>> #FFAA00
+database "Gateway Gateway" as P49Gat
+"Müller" ->x "Straße" : with: colon
+Cache ->o P49Gat
+
+note over "Straße", Cache
+  Zeile 1
+  Zeile 2
+end note
+P49Gat --> Cache : get data
+"Straße" <-> "Müller"
+deactivate "Müller"
+P76api -\ "Straße" : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P76api <- "Müller"
+group ok
+  note right of Cache : prüfen
+  Cache -[#red]> P76api : prüfen
+  critical ok
+    /'
+ mehrzeiliger
+ Blockkommentar
+'/
+  end
+end
+note over "Straße", Cache
+  Zeile 1
+  Zeile 2
+end note
+@enduml

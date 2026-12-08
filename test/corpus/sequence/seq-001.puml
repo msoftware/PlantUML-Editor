@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+entity "Order_Service Gateway" as P67Ord <<svc>>
+entity "Müller"
+P67Ord ->> UI : x
+"Müller" <-> UI : it's fine
+P67Ord -\ UI
+"Müller" ->> UI : fail
+UI <- Worker ++ : with: colon
+"Müller" <- Worker : with: colon
+note right of UI : x
+ref over Worker, UI : siehe Diagramm
+loop
+
+  "Müller" <-> Worker : with: colon
+  note left of P67Ord : it's fine
+end
+"Müller" --> Worker : Anfrage senden
+"Müller" --> Worker : Anfrage senden
+P67Ord o-> Worker : hello
+"Müller" <-> UI
+P67Ord ->x Worker : fail
+@enduml

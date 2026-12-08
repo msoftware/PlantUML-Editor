@@ -1,0 +1,71 @@
+@startuml
+left to right direction
+' ein Kommentar
+enum Produkt27
+package domain7 {
+   namespace api6 {
+        exception Customer37 {
+            plain
+        }
+    }
+    record Logger15 <<Entity>>
+}
+package ui3 {
+    exception Logger3 <<Entity>>
+   folder util3 {
+        record Repo14 <<Entity>>
+    }
+    class Item4
+}
+exception Order22 #lightblue {
+    +setName(name : String)
+    ~pkg : Object
+    ' kommentar
+    ' kommentar
+}
+package api4 {
+    entity Produkt44<T>
+    exception Service2 {
+    }
+   namespace domain0 {
+        protocol Service18
+        record Order47 {
+            -id : int
+            ~pkg : Object
+            == Titel ==
+            ' kommentar
+        }
+    }
+}
+package domain6 {
+    record Käse10<T> {
+        ..
+        #count : long
+    }
+   namespace model5 {
+        annotation Handler2
+    }
+}
+package domain8 {
+    protocol Item33
+    entity Customer41
+   package api6 {
+        enum Käse10
+        record Config5 {
+            ..
+            {abstract} +run()
+        }
+    }
+}
+class Order30
+Logger3 --|> Order22 : creates
+Customer41 -[hidden]- "*" Order22
+Service18 --* Logger3 : creates
+Logger3 <--> Order47
+Customer41 <|.. "*" Order22 : has
+Item4 --|> "*" Logger15
+Produkt44 ..> Käse10 : uses
+/' Blockkommentar '/
+Order30 <|-- Handler2 : creates
+Service2 *-- Customer41 : has
+@enduml

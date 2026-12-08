@@ -1,0 +1,34 @@
+@startuml
+title a very long label that goes on
+folder util1 {
+    record Repo15
+}
+exception Käse49 #lightblue {
+    ..
+    __ Titel __
+}
+protocol Logger16 {
+}
+exception Handler10 {
+    --
+    plain
+}
+enum Customer11 {
+    --
+    -id : int
+}
+enum Logger16 {
+    {static} +INSTANCE : Foo
+    +setName(name : String)
+    {static} +INSTANCE : Foo
+    __ Titel __
+}
+Repo15 <--> Customer11
+Logger16 "1" --o "*" Customer11
+Handler10 -- "*" Logger16 : creates
+Customer11 *-- Repo15 : creates
+Repo15 o-- "*" Logger16 : has
+Logger16 ..|> Logger16
+Käse49 --> Handler10 : creates
+Logger16 ..|> Logger16 : uses
+@enduml

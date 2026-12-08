@@ -1,0 +1,19 @@
+@startuml
+hide empty members
+struct Kunde18 {
+  {static} +INSTANCE : Foo
+  #count : long
+}
+interface "Kunde45 Long" as Kunde45 {
+  ~pkg : Object
+  ..
+  plain
+}
+interface Item8<T> {
+}
+entity Handler4 {
+}
+Handler4 --|> Handler4 : uses
+Kunde18 "1" -[hidden]- Handler4 : uses
+note right of Kunde45 : ok
+@enduml

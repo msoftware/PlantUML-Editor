@@ -1,0 +1,6 @@
+@startuml
+/' Blockkommentar
+  Alice -> Bob : auskommentiert
+'/
+Bob -> Alice : sichtbar
+@enduml

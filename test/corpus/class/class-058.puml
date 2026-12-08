@@ -1,0 +1,34 @@
+@startuml
+exception Config29
+record Item40 #lightblue {
+	+name : String
+	~pkg : Object
+}
+annotation Service22 {
+	+setName(name : String)
+	{abstract} +run()
+	== Titel ==
+}
+exception Produkt46 {
+	' kommentar
+	~pkg : Object
+	~pkg : Object
+}
+interface Config17 {
+	~pkg : Object
+	+getName() : String
+	plain
+}
+abstract class Order19<T>
+class Service49 {
+}
+folder domain5 {
+	package domain0 {
+		record Config20
+	}
+}
+annotation Order49 #lightblue
+Service22 --> Config20 : uses
+Service22 ..> Order49
+note right of Service49 : retry (3x)
+@enduml

@@ -1,0 +1,4 @@
+@startuml
+participant "Order Svc" as OS
+A -> OS
+@enduml

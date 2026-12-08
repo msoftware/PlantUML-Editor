@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome false
+!procedure helper($x)
+  A -> B : $x
+!endprocedure
+actor "Müller Service" as P56Mll
+collections "Ñandú Gateway" as P27and
+P27and->P56Mll
+P56Mll->oP27and:hello
+P56Mll-->>P56Mll:get data
+Gateway<-Gateway:get data
+activate Gateway
+P27and->P27and ++:POST /orders
+break 3x
+  P56Mllo->Carol
+  P27ando->P27and --
+end
+P56Mll-[#red]>Carol:POST /orders
+Gateway-[#blue,dashed]>P27and:ok
+Carol-[hidden]>P27and:Anfrage senden
+P27and->xP27and:日本語
+activate Carol
+note right of Carol : fail
+@enduml

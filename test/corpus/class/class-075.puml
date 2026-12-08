@@ -1,0 +1,75 @@
+@startuml
+entity Produkt23
+package model7 {
+    struct Order2 {
+        ~pkg : Object
+        == Titel ==
+    }
+   package api5 {
+        enum Order20
+       package api4 {
+            abstract class "Item40 Long" as Item40 <<Entity>> #lightblue
+            interface "Config48 Long" as Config48 {
+                +getName() : String
+                +setName(name : String)
+                --
+            }
+            record "Item39 Long" as Item39
+        }
+    }
+   namespace util1 {
+        record Config11 <<Entity>> {
+            {abstract} +run()
+            {static} +INSTANCE : Foo
+            + größe : Zahl
+            {abstract} +run()
+        }
+    }
+}
+struct "Service46 Long" as Service46
+package util1 {
+    protocol Service44
+    entity Customer2 {
+        + größe : Zahl
+        {static} +INSTANCE : Foo
+        ' kommentar
+    }
+   rectangle api8 {
+        enum Logger13
+        class Customer44 {
+            ' kommentar
+            ..
+            #count : long
+        }
+    }
+}
+interface Käse22 {
+}
+package model7 {
+    enum "Order21 Long" as Order21 <<Entity>>
+   folder ui5 {
+        enum Produkt30 <<Entity>> #lightblue
+       together {
+            interface Customer36
+        }
+        class Repo40 {
+            ' kommentar
+            ..
+        }
+    }
+}
+class Order48 {
+    +name : String
+    #count : long
+    -id : int
+}
+Produkt23 <|-- "*" Customer44 : uses
+Config11 --|> Customer36
+Customer44 <|.. Service44
+Produkt23 ..|> "*" Item39
+Order20 +-- Service44
+Service46 #-- Service46 : has
+Order20 o-- Service46
+Customer36 <|.. Customer44
+Logger13 *-- Order21 : creates
+@enduml

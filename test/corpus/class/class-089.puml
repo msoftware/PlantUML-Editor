@@ -1,0 +1,42 @@
+@startuml
+hide empty members
+/' Blockkommentar '/
+interface Repo1 {
+    == Titel ==
+    {static} +INSTANCE : Foo
+}
+exception Repo43<T> #lightblue {
+    + größe : Zahl
+    #count : long
+    +getName() : String
+    --
+}
+class Handler21
+rectangle ui7 {
+    record Käse26 {
+    }
+}
+abstract class Config28
+namespace domain2 {
+    interface Repo32 {
+        ' kommentar
+        {static} +INSTANCE : Foo
+    }
+}
+namespace ui3 {
+    class "Item41 Long" as Item41 <<Entity>>
+   package api2 {
+        class Repo38 <<Entity>> {
+            --
+            {abstract} +run()
+        }
+    }
+}
+Handler21 -left- Repo32 : has
+Item41 +-- Repo1 : has
+Repo1 --o Repo1
+Config28 <--> Repo1 : besitzt
+Handler21 "1" --o Käse26 : has
+Repo43 ..|> "*" Item41 : has
+Repo43 : +extra : int
+@enduml

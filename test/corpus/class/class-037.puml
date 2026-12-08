@@ -1,0 +1,54 @@
+@startuml
+title prüfen
+hide empty members
+entity Order42 {
+	#count : long
+	{abstract} +run()
+	__ Titel __
+	{abstract} +run()
+}
+class Order13 {
+	+name : String
+	~pkg : Object
+}
+namespace model4 {
+	interface Node12<T> {
+		{abstract} +run()
+		~pkg : Object
+	}
+	annotation Order44 #lightblue
+	record Käse6
+}
+rectangle model1 {
+	interface Kunde42 #lightblue {
+		+setName(name : String)
+	}
+	entity Logger25 {
+		#count : long
+		plain
+		#count : long
+	}
+}
+abstract class Handler43 #lightblue
+abstract class Handler12 {
+	~pkg : Object
+}
+entity Kunde32
+together {
+	together {
+		rectangle api5 {
+			enum Order4
+		}
+		entity Item7
+	}
+	entity Order37
+}
+class Item25
+Order37 "1"<-->"*" Kunde32 : has
+/' Blockkommentar '/
+Order42#--Handler43 : besitzt
+Käse6<|--Order37 : has
+Käse6<|..Order37
+Order4-->Käse6 : besitzt
+Order42..|>Order37
+@enduml

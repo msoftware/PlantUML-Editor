@@ -1,0 +1,61 @@
+﻿@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+folder model3 {
+ package util5 {
+    struct Logger45 {
+      -id : int
+      +name : String
+      ..
+    }
+   package domain5 {
+      interface Order43 {
+        +name : String
+      }
+      enum Node45 <<Entity>> {
+        #count : long
+        ' kommentar
+        ' kommentar
+      }
+    }
+  }
+  class Service48
+}
+protocol Produkt25<T> {
+}
+enum Service40 {
+  +name : String
+  #count : long
+}
+exception Config7 <<Entity>>
+struct Config23
+together {
+  record Item44<T> <<Entity>> {
+    ..
+  }
+  struct "Order20 Long" as Order20
+  exception Produkt31 {
+    +setName(name : String)
+    ..
+    ' kommentar
+    plain
+  }
+}
+record Repo48<T>
+exception Customer27 {
+}
+annotation Logger36
+protocol Service8 #lightblue {
+  --
+  -id : int
+}
+Service40 "1"-left-"*" Service40
+Item44<|..Produkt25 : creates
+Produkt25 "1"*--Logger36 : uses
+Item44--Order20
+Order20#--Repo48 : has
+Config23<-->"*" Repo48
+Produkt31 "1"+--"*" Item44 : creates
+Service48-[hidden]-Node45
+Service48<-->"*" Customer27
+@enduml

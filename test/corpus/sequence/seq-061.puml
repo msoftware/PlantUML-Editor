@@ -1,0 +1,11 @@
+﻿@startuml
+database "Straße"
+note over "Straße", DB
+  Zeile 1
+  Zeile 2
+end note
+
+DB -/ DB : x
+"Straße" ->o DB : prüfen
+"Straße" o-> DB
+@enduml

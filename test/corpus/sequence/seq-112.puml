@@ -1,0 +1,13 @@
+@startuml
+boundary Order_Service
+entity Dave
+Bob -/ Order_Service : x
+ref over Order_Service, Bob : siehe Diagramm
+note over Order_Service, Bob
+  Zeile 1
+  Zeile 2
+end note
+Dave ->x Dave : prüfen
+deactivate Bob
+Order_Service ->o Order_Service : with: colon
+@enduml

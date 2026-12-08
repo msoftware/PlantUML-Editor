@@ -1,0 +1,42 @@
+@startuml
+title 日本語
+struct Logger25
+interface "Config23 Long" as Config23 #lightblue
+abstract class Handler23 #lightblue {
+}
+interface Handler30
+abstract class Repo25
+struct "Config44 Long" as Config44
+together {
+  abstract class Repo1 {
+    +name : String
+    plain
+    +setName(name : String)
+  }
+}
+struct Order16 {
+}
+rectangle api5 {
+ namespace model8 {
+   package domain8 {
+      annotation Repo14 {
+        ' kommentar
+        ~pkg : Object
+      }
+    }
+    enum Customer21 {
+    }
+  }
+  exception Item7 {
+    + größe : Zahl
+    +getName() : String
+  }
+  exception Logger41 {
+    +setName(name : String)
+  }
+}
+Repo25 ..> Repo25
+Order16 --* Config23 : creates
+Repo25 <|.. Item7 : has
+Logger41 x-- "*" Repo14
+@enduml

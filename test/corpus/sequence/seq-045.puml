@@ -1,0 +1,15 @@
+@startuml
+title with: colon
+boundary Auth order 11
+database Cache <<svc>> #LightBlue
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Cache -->> Auth : x
+Cache -->> Auth : fail
+Cache -/ Auth : POST /orders
+Cache <-- Cache : Anfrage senden
+Auth <-- Cache -- : with: colon
+Auth o-> Cache
+@enduml

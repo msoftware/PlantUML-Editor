@@ -1,0 +1,48 @@
+﻿@startuml
+title 日本語
+package model3 {
+    protocol Item16<T>
+    enum Customer9 <<Entity>>
+}
+exception Repo17 {
+    + größe : Zahl
+    {static} +INSTANCE : Foo
+    + größe : Zahl
+}
+package ui3 {
+    class Produkt45
+}
+record Kunde11
+abstract class Logger1<T> #lightblue
+protocol Config39
+namespace ui3 {
+   together {
+        protocol Käse27<T> <<Entity>> #lightblue {
+            ..
+            --
+        }
+        abstract class Repo40 {
+        }
+        protocol Käse12 {
+            plain
+            --
+            ..
+            plain
+        }
+    }
+}
+entity Handler16<T>
+enum Node10<T>
+exception Customer14
+Customer9-[hidden]-"*" Handler16
+Config39 "1"-->Käse12
+' ein Kommentar
+Käse27 "1"..|>"*" Customer9 : creates
+Käse12<|..Handler16 : besitzt
+Kunde11..|>Config39
+Customer14<-->Kunde11
+Item16 "1"<|.."*" Repo40
+note as N1
+    text
+end note
+@enduml

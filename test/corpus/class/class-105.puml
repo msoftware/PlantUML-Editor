@@ -1,0 +1,64 @@
+﻿@startuml
+record Order38 #lightblue {
+    + größe : Zahl
+}
+package domain0 {
+    class Order40 {
+        plain
+        ..
+        #count : long
+        ..
+    }
+   folder ui7 {
+        protocol Service11 <<Entity>> {
+            +setName(name : String)
+            == Titel ==
+            __ Titel __
+            -id : int
+        }
+        abstract class Repo30 {
+            + größe : Zahl
+            + größe : Zahl
+            +name : String
+            -id : int
+        }
+    }
+    exception Produkt34 {
+        -id : int
+        ' kommentar
+    }
+}
+class Order16 #lightblue {
+}
+package model7 {
+    entity "Item1 Long" as Item1 <<Entity>>
+   rectangle api3 {
+        struct "Node35 Long" as Node35 {
+            {abstract} +run()
+            {abstract} +run()
+            {static} +INSTANCE : Foo
+        }
+        class Käse48 {
+            {abstract} +run()
+            + größe : Zahl
+            ..
+        }
+        struct Repo23
+    }
+}
+rectangle domain6 {
+    exception Config16<T> {
+        __ Titel __
+        -id : int
+        __ Titel __
+    }
+    annotation Kunde21
+}
+interface Käse18
+record Node47 #lightblue {
+}
+interface Logger35
+Order16 --|> Produkt34
+Repo30 +-- Node47
+Order16 "1" o-- Node35 : creates
+@enduml

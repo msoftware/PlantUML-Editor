@@ -1,0 +1,12 @@
+@startuml
+actor "api2 Gateway" as P31api
+Auth->xP31api:fail
+...
+|||
+Auth->Auth:prüfen
+loop cache hit
+  P31api->>P31api ++
+end
+P31api<->Auth:fail
+P31apio->P31api
+@enduml

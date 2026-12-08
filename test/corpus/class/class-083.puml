@@ -1,0 +1,42 @@
+@startuml
+entity Customer18<T> {
+  ' kommentar
+}
+together {
+  enum "Kunde45 Long" as Kunde45 {
+    + größe : Zahl
+    {abstract} +run()
+    +name : String
+    == Titel ==
+  }
+  record Produkt25<T>
+}
+package domain4 {
+ package domain8 {
+   folder util3 {
+      entity Config5 {
+        {static} +INSTANCE : Foo
+        + größe : Zahl
+        {abstract} +run()
+      }
+      abstract class Produkt42
+    }
+  }
+}
+record Kunde43 <<Entity>> {
+  +getName() : String
+}
+entity Customer20
+enum Produkt8 {
+}
+Config5 <|-- Produkt42 : creates
+Kunde45 ..> Kunde45 : has
+Produkt25 <|-- "*" Kunde45 : besitzt
+Customer20 -[hidden]- Produkt25
+Produkt25 "1" --* Produkt25 : has
+Kunde43 "1" --* Kunde45 : has
+Produkt8 -[hidden]- Customer18 : creates
+Customer18 --* Config5
+Produkt25 --> Kunde45 : besitzt
+note right of Produkt8 : retry (3x)
+@enduml

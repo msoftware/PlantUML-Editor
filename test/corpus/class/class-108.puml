@@ -1,0 +1,42 @@
+@startuml
+namespace util0 {
+package api0 {
+class Config3
+exception Kunde5 #lightblue {
+{static} +INSTANCE : Foo
+}
+interface Kunde4
+}
+}
+folder ui4 {
+struct Node32 <<Entity>> {
+{static} +INSTANCE : Foo
++name : String
+}
+record Repo35 {
+}
+}
+annotation Order1 {
++name : String
+{static} +INSTANCE : Foo
+{static} +INSTANCE : Foo
+}
+namespace domain3 {
+enum Item29 {
+-id : int
+}
+}
+entity Service17 {
+}
+struct Customer32 <<Entity>>
+record Item41 {
+#count : long
+{static} +INSTANCE : Foo
+' kommentar
+--
+}
+Order1 --o Customer32 : has
+Order1 -- Service17
+'Kommentar ohne Leerzeichen
+Config3 o-- Config3 : has
+@enduml

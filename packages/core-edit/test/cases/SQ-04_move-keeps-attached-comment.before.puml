@@ -1,0 +1,5 @@
+@startuml
+' erste
+A -> B : 1
+A -> B : 2
+@enduml

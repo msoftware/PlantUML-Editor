@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+' ein Kommentar
+participant Queue
+== Abschnitt 2 ==
+Gateway -\ Gateway : fail
+Queue -[#blue,dashed]> Gateway++ : it's fine
+"Müller" o-> Gateway : x
+par cache hit
+  Gateway -->> Worker : prüfen
+and fail
+  Queue -[#blue,dashed]> "Müller" : get data
+  "Müller" ->o "Müller" -- : POST /orders
+end
+Worker -[#blue,dashed]> Worker : 日本語
+Gateway -[#red]> Gateway : 日本語
+Worker --> "Müller" : 日本語
+Queue ->o Worker : it's fine
+deactivate "Müller"
+break Bedingung
+  Worker <-> Gateway
+  Queue <-> Queue -- : fail
+  ref over Worker, Gateway : siehe Diagramm
+end
+activate Gateway
+== Abschnitt 1 ==
+@enduml

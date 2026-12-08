@@ -1,0 +1,31 @@
+@startuml
+skinparam monochrome true
+autonumber
+entity "Straße Gateway" as P32Str
+database Gateway <<svc>>
+queue Erin
+/' Blockkommentar '/
+...
+|||
+P32Str -> Gateway : retry (3x)
+Erin -->> P32Str : with: colon
+P32Str <- P32Str : get data
+alt x > 3
+    Gateway -/ Erin
+    Gateway -\ Erin : get data
+end
+note left of Gateway : Anfrage senden
+Erin -[hidden]> Erin : 日本語
+P32Str -[hidden]> Erin : hello
+Gateway --> P32Str --
+' ein Kommentar
+Gateway <-> P32Str : fail
+P32Str ->x Erin : it's fine
+opt cache hit
+    Gateway -[hidden]> P32Str : POST /orders
+    critical Bedingung
+        Gateway --> Erin : retry (3x)
+    end
+end
+Erin ->x Gateway
+@enduml

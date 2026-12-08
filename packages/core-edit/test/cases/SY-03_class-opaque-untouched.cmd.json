@@ -1,0 +1,10 @@
+{
+  "req": "SY-03",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "AddClassifier"
+    }
+  }
+}

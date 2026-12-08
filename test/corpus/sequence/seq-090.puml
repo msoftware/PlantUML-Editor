@@ -1,0 +1,19 @@
+@startuml
+autonumber
+participant Gateway order 22
+collections "Müller"
+Auth-[#red]>Auth
+"客户"-[#red]>Auth:日本語
+"Müller"<->"客户":it's fine
+group 3x
+  note over Gateway, Auth
+    Zeile 1
+    Zeile 2
+  end note
+end
+"客户"->"Müller":retry (3x)
+"客户"-\Gateway:a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"Müller"->Auth:retry (3x)
+Gateway->x"客户":Anfrage senden
+
+@enduml

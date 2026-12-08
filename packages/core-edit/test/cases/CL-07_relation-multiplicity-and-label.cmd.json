@@ -1,0 +1,14 @@
+{
+  "req": "CL-07",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "SetRelation",
+      "id": "r:1",
+      "mult1": "1",
+      "mult2": "*",
+      "label": "hat"
+    }
+  }
+}

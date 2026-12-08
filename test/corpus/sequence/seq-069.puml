@@ -1,0 +1,27 @@
+@startuml
+queue "Alice System" as P27Ali
+actor "Müller Gateway" as P93Mll
+boundary Auth
+/' Blockkommentar '/
+P27Ali -\ P27Ali : it's fine
+P93Mll <-- P93Mll : retry (3x)
+...
+|||
+api2 -[#blue,dashed]> Auth : get data
+P27Ali o-> P27Ali : get data
+P93Mll o-> Auth : with: colon
+Auth -/ P27Ali : ok
+P93Mll -\ P27Ali : ok
+api2 ->x api2 : retry (3x)
+Auth <-> Auth ++ : 日本語
+note over P27Ali, api2
+Zeile 1
+Zeile 2
+end note
+api2 ->> P93Mll ++
+P93Mll ->> api2 : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+note over P27Ali, api2
+Zeile 1
+Zeile 2
+end note
+@enduml

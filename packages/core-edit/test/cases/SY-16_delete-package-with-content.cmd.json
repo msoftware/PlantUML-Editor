@@ -1,0 +1,11 @@
+{
+  "req": "SY-16",
+  "maxChangedLines": 5,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "Delete",
+      "ids": ["c:1"]
+    }
+  }
+}

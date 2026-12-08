@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome false
+control api2 order 35
+...
+|||
+api2 ->o "Straße" : 日本語
+opt x > 3
+note over Worker, "Straße"
+Zeile 1
+Zeile 2
+end note
+Worker -> "Straße" : ok
+note right of "Straße" : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+par ok
+Worker ->o Worker : POST /orders
+%call_user_func("x")
+and fail
+api2 -[hidden]> api2
+"Straße" -/ "Straße" : Anfrage senden
+end
+@enduml

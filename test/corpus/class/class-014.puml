@@ -1,0 +1,18 @@
+﻿@startuml
+title prüfen
+struct Order23 {
+  -id : int
+  +name : String
+}
+annotation Handler45
+annotation Repo30
+protocol Produkt39
+Handler45 -up-> Handler45 : has
+Produkt39 --o Order23
+Order23 x-- Order23
+Produkt39 +-- "*" Repo30
+Produkt39 #-- Produkt39 : besitzt
+Handler45 -up-> Order23 : creates
+Order23 x-- Produkt39 : has
+Produkt39 --o Repo30
+@enduml

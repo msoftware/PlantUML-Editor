@@ -1,0 +1,45 @@
+@startuml
+title Anfrage senden
+hide empty members
+struct Käse30<T> {
+}
+enum Config48 <<Entity>>
+package util2 {
+	interface Service19 <<Entity>>
+	exception Item7
+	exception Config41 {
+		#count : long
+		__ Titel __
+		+setName(name : String)
+		+name : String
+	}
+}
+record Handler48 {
+	+name : String
+}
+annotation Repo26 {
+	-id : int
+}
+protocol Customer49 {
+	--
+	--
+	--
+}
+exception Produkt17 <<Entity>> {
+	== Titel ==
+	{abstract} +run()
+	+setName(name : String)
+}
+enum Config15 {
+	+getName() : String
+}
+abstract class Kunde29
+Customer49 --o "*" Repo26 : uses
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Repo26 -[hidden]- Item7
+' ein Kommentar
+Repo26 "1" -left- Config48
+@enduml

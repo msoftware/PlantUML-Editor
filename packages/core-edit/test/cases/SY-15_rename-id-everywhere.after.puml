@@ -1,0 +1,7 @@
+@startuml
+actor Robert
+Alice -> Robert : hi
+note right of Robert : n
+Robert --> Alice
+activate Robert
+@enduml

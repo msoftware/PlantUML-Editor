@@ -1,0 +1,13 @@
+@startuml
+queue Queue
+participant "api2 Gateway" as P71api
+control DB
+queue "Dave Gateway" as P88Dav #FFAA00 order 29
+control "Gateway Gateway" as P38Gat
+DB -[hidden]> P71api : fail
+P71api ->x Queue++ : it's fine
+DB o-> P38Gat : 日本語
+Queue ->o P71api
+ref over Queue, P71api : siehe Diagramm
+note right of P71api : hello
+@enduml

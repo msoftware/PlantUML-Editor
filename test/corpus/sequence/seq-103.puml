@@ -1,0 +1,14 @@
+﻿@startuml
+Gateway-->Carol:POST /orders
+
+Carol-->>Carol:prüfen
+Gateway-[#red]>Gateway:x
+Carol-/Gateway:POST /orders
+loop ok
+  Carol<--Gateway:Anfrage senden
+  Gateway-[#blue,dashed]>Gateway:ok
+  Carol-[#red]>Gateway++:日本語
+end
+note left of Carol : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Gateway-[#blue,dashed]>Carol++:a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+@enduml

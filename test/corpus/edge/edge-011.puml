@@ -1,0 +1,9 @@
+@startuml
+!procedure foo()
+  Alice -> Bob
+!endprocedure
+!function $f()
+!return 1
+!endfunction
+foo()
+@enduml

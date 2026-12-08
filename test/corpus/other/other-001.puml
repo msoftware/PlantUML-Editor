@@ -1,0 +1,4 @@
+@startgantt
+[Task 1] lasts 5 days
+[Task 2] starts at [Task 1]'s end and lasts 3 days
+@endgantt

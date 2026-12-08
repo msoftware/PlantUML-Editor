@@ -1,0 +1,28 @@
+@startuml
+protocol Kunde34 <<Entity>> {
++getName() : String
+#count : long
+--
+== Titel ==
+}
+class Service9
+protocol Logger33<T>
+entity Item40<T> {
+{static} +INSTANCE : Foo
+}
+folder domain6 {
+abstract class Customer29 {
+__ Titel __
++getName() : String
+..
+--
+}
+entity Kunde20
+}
+Item40 -- Service9
+Item40 "1" -[hidden]- Item40 : creates
+Kunde34 ..> Logger33 : has
+Item40 x-- Kunde20
+Customer29 --> Kunde34
+Kunde34 ..|> Service9
+@enduml

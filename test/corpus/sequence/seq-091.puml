@@ -1,0 +1,19 @@
+@startuml
+database "Bob Service" as P12Bob
+Worker --> Worker : retry (3x)
+P12Bob -\ P12Bob -- : it's fine
+P12Bob -[#red]> Worker : prüfen
+P12Bob -\ P12Bob : it's fine
+deactivate Worker
+P12Bob -[hidden]> P12Bob : ok
+Worker <-- Worker : 日本語
+P12Bob -> P12Bob : Anfrage senden
+note over Worker, P12Bob
+	Zeile 1
+	Zeile 2
+end note
+P12Bob -[#blue,dashed]> Worker : x
+note left of P12Bob : Anfrage senden
+%call_user_func("x")
+Worker -\ P12Bob : POST /orders
+@enduml

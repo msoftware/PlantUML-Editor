@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Container>
+!define DEBUG 1
+!theme cerulean
+database Auth <<svc>>
+actor Frank <<svc>> order 50
+collections "Ñandú System" as P47and
+entity Erin
+Frank ->o Auth : with: colon
+Erin -/ Frank : with: colon
+ref over Auth, Frank : siehe Diagramm
+Frank -> Auth : it's fine
+note right of Auth : retry (3x)
+/' Blockkommentar '/
+Frank -/ Auth : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+note left of Auth : retry (3x)
+%call_user_func("x")
+Frank -->> P47and : hello
+Erin <-- P47and : fail
+Carol -> Frank
+note right of Auth : get data
+@enduml

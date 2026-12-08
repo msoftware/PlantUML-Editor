@@ -1,0 +1,6 @@
+@startuml
+participant Alice
+participant Bob
+participant Carol
+Alice -> Bob : hi
+@enduml

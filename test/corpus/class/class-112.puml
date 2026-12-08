@@ -1,0 +1,20 @@
+@startuml
+hide empty members
+/' Blockkommentar '/
+entity Item25 <<Entity>> #lightblue {
+  ' kommentar
+  +setName(name : String)
+}
+abstract class Order23
+annotation Customer42 {
+  --
+}
+Customer42--oItem25
+Customer42-up->Order23
+Customer42 "1"..>Order23 : uses
+' ein Kommentar
+Order23+--"*" Order23 : uses
+Item25+--Customer42 : uses
+Order23-->"*" Customer42 : besitzt
+Item25-->Order23 : creates
+@enduml

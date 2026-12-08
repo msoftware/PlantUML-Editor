@@ -1,0 +1,37 @@
+﻿@startuml
+title a very long label that goes on and on an
+skinparam monochrome false
+control "Carol Service" as P65Car
+boundary "Müller"
+Frank -> "Müller" : x
+note left of "Müller" : get data
+P65Car -->> DB : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+group ok
+  DB <- Frank : x
+  "Müller" -\ Dave -- : prüfen
+  note over Dave, P65Car
+    Zeile 1
+    Zeile 2
+  end note
+end
+"Müller" -[#blue,dashed]> Dave : it's fine
+Frank -[hidden]> DB : it's fine
+DB -->> P65Car : ok
+DB -[hidden]> DB
+P65Car -[hidden]> Frank : it's fine
+note over Dave, P65Car
+  Zeile 1
+  Zeile 2
+end note
+Dave ->> DB : Anfrage senden
+group Bedingung
+  "Müller" ->x Dave : get data
+end
+alt cache hit
+  Dave -[#blue,dashed]> P65Car : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+else
+  DB --> Frank : retry (3x)
+  Dave --> DB : ok
+end
+DB -\ Frank : it's fine
+@enduml

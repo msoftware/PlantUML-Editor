@@ -1,0 +1,32 @@
+@startuml
+package util2 {
+	class Repo0
+}
+abstract class Node13 {
+	{abstract} +run()
+	#count : long
+	+setName(name : String)
+	+setName(name : String)
+}
+struct Config39
+annotation Service49
+interface Logger42
+abstract class Service10
+entity Order27
+class Käse39 #lightblue {
+	plain
+}
+Node13 "1"--Repo0
+Service10--Service49
+Käse39+--Config39
+Config39 "1"-->Node13 : creates
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Logger42o--"*" Repo0 : creates
+Service49--*Service10 : creates
+Repo0x--"*" Order27 : uses
+Logger42 "1"+--Service49
+/' Blockkommentar '/
+@enduml

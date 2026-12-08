@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Container>
+database "api2 System" as P82api <<svc>>
+queue Alice
+P82api -->> Alice : Anfrage senden
+P82api -->> P82api : 日本語
+activate P82api
+Alice ->> P82api : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+' ein Kommentar
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+...
+|||
+P82api --> P82api++ : with: colon
+P82api -[#blue,dashed]> P82api
+P82api -[#blue,dashed]> Alice
+Alice -[#blue,dashed]> P82api : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Alice <-> P82api : prüfen
+P82api <-- Alice : get data
+Alice -> Alice : Anfrage senden
+Alice -[#blue,dashed]> Alice : retry (3x)
+P82api --> P82api++ : it's fine
+@enduml

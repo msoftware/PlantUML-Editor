@@ -1,0 +1,18 @@
+@startuml
+autonumber
+queue "客户"
+Carol -\ "客户" : get data
+"客户" -[#red]> "客户" : Anfrage senden
+Carol -->> Carol
+== Abschnitt 5 ==
+...
+|||
+ref over "客户", Carol : siehe Diagramm
+activate "客户"
+Carol -[#red]> "客户" : retry (3x)
+"客户" --> Carol : Anfrage senden
+Carol -->> Carol++ : POST /orders
+note left of Carol : prüfen
+"客户" ->o Carol++
+"客户" -[hidden]> Carol : POST /orders
+@enduml

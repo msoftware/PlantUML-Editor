@@ -1,0 +1,16 @@
+@startuml
+autonumber
+Worker -->> Order_Service
+critical cache hit
+Order_Service --> Worker : with: colon
+end
+%call_user_func("x")
+note left of Erin : Anfrage senden
+Alice -> Worker : hello
+Order_Service o-> Alice++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Worker ->o Order_Service : 日本語
+note over Erin, Order_Service
+Zeile 1
+Zeile 2
+end note
+@enduml

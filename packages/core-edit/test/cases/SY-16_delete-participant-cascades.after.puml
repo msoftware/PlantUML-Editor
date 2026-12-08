@@ -1,0 +1,5 @@
+@startuml
+participant Alice
+' bleibt
+Alice -> Carol
+@enduml

@@ -1,0 +1,5 @@
+@startuml
+class A <<Entity>> #lightblue {
+  +x
+}
+@enduml

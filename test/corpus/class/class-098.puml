@@ -1,0 +1,59 @@
+@startuml
+title Anfrage senden
+exception Produkt2 {
+  +name : String
+}
+namespace domain2 {
+  interface Handler17
+ namespace domain3 {
+    interface Order8 <<Entity>> {
+      +name : String
+      +name : String
+      +setName(name : String)
+      {abstract} +run()
+    }
+    enum Kunde0
+  }
+ namespace ui8 {
+   package util8 {
+      struct Käse32
+    }
+    entity Käse33
+    annotation Kunde24 {
+    }
+  }
+}
+protocol Service36 {
+  + größe : Zahl
+  + größe : Zahl
+  --
+  ~pkg : Object
+}
+namespace util2 {
+  entity "Order18 Long" as Order18 {
+    +getName() : String
+  }
+  record Customer9 <<Entity>> {
+    ' kommentar
+    {static} +INSTANCE : Foo
+    + größe : Zahl
+    +getName() : String
+  }
+  record Item8 {
+    --
+    +setName(name : String)
+    {abstract} +run()
+    plain
+  }
+}
+Customer9 ..|> Item8 : uses
+Customer9 <--> Kunde24
+'Kommentar ohne Leerzeichen
+Produkt2 *-- Kunde0 : uses
+Order18 "1" --o Order8
+Kunde24 #-- "*" Customer9
+Order8 ..|> Kunde24 : has
+Kunde24 #-- Käse33
+Käse32 *-- Service36 : uses
+Käse33 : +extra : int
+@enduml

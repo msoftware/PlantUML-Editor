@@ -1,0 +1,21 @@
+@startuml
+autonumber
+!theme cerulean
+queue Worker
+database "Dave System" as P8Dav #red
+collections "Auth System" as P24Aut
+ref over Worker, P8Dav : siehe Diagramm
+...
+|||
+DB ->> P24Aut : ok
+note left of Erin : with: colon
+DB -> DB : retry (3x)
+Worker <-> Erin : x
+P8Dav -\ P8Dav : with: colon
+note right of P8Dav : hello
+note right of P24Aut : fail
+note over Worker, P8Dav
+    Zeile 1
+    Zeile 2
+end note
+@enduml

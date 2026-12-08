@@ -1,0 +1,12 @@
+{
+  "req": "CL-10",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "SetMembersHidden",
+      "id": "k:A",
+      "hidden": true
+    }
+  }
+}

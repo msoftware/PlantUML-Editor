@@ -1,0 +1,32 @@
+@startuml
+collections Frank
+boundary UI
+collections Alice order 33
+Gateway -/ Gateway : POST /orders
+Gateway --> Frank : retry (3x)
+Gateway -[#red]> Alice : hello
+loop x > 3
+  Alice -> Frank++ : hello
+  ref over Frank, UI : siehe Diagramm
+  loop ok
+    note over Frank, UI
+      Zeile 1
+      Zeile 2
+    end note
+    Alice o-> Alice : Anfrage senden
+    note left of UI : it's fine
+  end
+end
+UI --> Gateway : fail
+Frank <-- Alice : get data
+Alice -> Alice : hello
+Alice -[#blue,dashed]> Gateway : retry (3x)
+Alice -\ Alice ++ : Anfrage senden
+%call_user_func("x")
+UI -> UI : Anfrage senden
+UI -> UI : it's fine
+'Kommentar ohne Leerzeichen
+UI ->> UI : with: colon
+Alice -[hidden]> UI : 日本語
+Gateway ->> Frank
+@enduml

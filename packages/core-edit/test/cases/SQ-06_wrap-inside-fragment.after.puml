@@ -1,0 +1,7 @@
+@startuml
+opt x
+	loop
+		A -> B
+	end
+end
+@enduml

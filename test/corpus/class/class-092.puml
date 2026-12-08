@@ -1,0 +1,59 @@
+@startuml
+record Logger1
+protocol Config9
+interface Node25 {
+}
+folder util0 {
+    protocol Customer49 {
+        -id : int
+    }
+    protocol Kunde10
+    annotation Kunde5 {
+        + größe : Zahl
+        + größe : Zahl
+        #count : long
+    }
+}
+interface Service10 {
+    ' kommentar
+    #count : long
+    {abstract} +run()
+    ~pkg : Object
+}
+together {
+    entity Kunde33 {
+        #count : long
+    }
+    interface "Handler25 Long" as Handler25 {
+        +name : String
+        +name : String
+        __ Titel __
+        {abstract} +run()
+    }
+}
+protocol Repo27
+class Service34
+folder api0 {
+   folder util7 {
+       package model1 {
+            record Kunde15 #lightblue {
+                ~pkg : Object
+                == Titel ==
+            }
+        }
+        record Service30 <<Entity>> {
+            #count : long
+            +getName() : String
+            +name : String
+        }
+    }
+}
+Customer49 x-- "*" Handler25 : has
+Service10 ..> Kunde5
+Service34 ..> Handler25
+Logger1 "1" --o Node25 : creates
+Repo27 x-- Customer49 : uses
+Kunde15 --> Kunde5
+Service10 "1" x-- Config9 : has
+note right of Config9 : it's fine
+@enduml

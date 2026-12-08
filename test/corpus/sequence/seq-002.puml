@@ -1,0 +1,51 @@
+@startuml
+skinparam monochrome false
+!include <C4/C4_Container>
+control "UI System" as P35UI
+actor "Gateway Service" as P49Gat
+control Dave
+P49Gat -/ P35UI : fail
+P49Gat -[hidden]> P49Gat ++ : it's fine
+alt ok
+	note right of P35UI : with: colon
+end
+P35UI ->> P35UI : Anfrage senden
+Dave ->x P49Gat++ : x
+note over P35UI, P49Gat
+	Zeile 1
+	Zeile 2
+end note
+%call_user_func("x")
+Dave ->x Dave : POST /orders
+' ein Kommentar
+loop Bedingung
+	par cache hit
+		Dave <-> P49Gat++
+	and fail
+		P49Gat -> Dave : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+		P35UI --> P49Gat : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+	end
+	group Bedingung
+		note over P35UI, P49Gat
+			Zeile 1
+			Zeile 2
+		end note
+	end
+	P49Gat ->o Dave : get data
+end
+P35UI ->x P35UI : with: colon
+break 3x
+	P35UI <-- P35UI
+	par Bedingung
+		Dave -[hidden]> P35UI -- : hello
+		Dave -[#blue,dashed]> P35UI : fail
+	and
+		loop Bedingung
+			Dave ->> Dave -- : fail
+			activate Dave
+			Dave -\ Dave : 日本語
+		end
+		Dave -->> P49Gat
+	end
+end
+@enduml

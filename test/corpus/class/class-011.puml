@@ -1,0 +1,64 @@
+@startuml
+/' Blockkommentar '/
+folder domain2 {
+class Customer41
+record Handler7 {
+}
+}
+abstract class Repo1 {
+== Titel ==
+~pkg : Object
+-id : int
+}
+rectangle api4 {
+interface "Order15 Long" as Order15 {
++setName(name : String)
+-id : int
+~pkg : Object
+#count : long
+}
+struct Repo47
+}
+struct Order28 {
+== Titel ==
+== Titel ==
+== Titel ==
++setName(name : String)
+}
+entity Käse22 {
+__ Titel __
++ größe : Zahl
+}
+enum Logger24 {
++setName(name : String)
+== Titel ==
+}
+folder ui5 {
+entity Node36 #lightblue
+}
+struct "Handler27 Long" as Handler27
+protocol Order39 {
+__ Titel __
+}
+rectangle util1 {
+class "Handler38 Long" as Handler38
+class Config37 {
+-id : int
+--
++name : String
+}
+}
+Handler27 --|> "*" Repo47
+Customer41 *-- Handler38 : uses
+Käse22 <|.. Customer41 : besitzt
+Handler38 +-- Logger24
+Logger24 "1" --* Handler27 : uses
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Order15 --|> Node36
+Repo1 "1" -[hidden]- "*" Config37 : has
+Handler27 -- Order39 : creates
+Handler38 <--> Handler7
+@enduml

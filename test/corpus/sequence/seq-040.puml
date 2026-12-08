@@ -1,0 +1,23 @@
+@startuml
+boundary "Straße"
+participant Frank
+entity Queue
+Alice -[#blue,dashed]> Queue
+"Ñandú" ->x "Ñandú"++ : prüfen
+note right of Frank : Anfrage senden
+"Ñandú" -[#red]> "Ñandú" : get data
+Frank ->o Alice : 日本語
+"Straße" o-> "Straße" : retry (3x)
+alt 3x
+  Frank -/ Alice : POST /orders
+  Queue -[#red]> "Straße" : retry (3x)
+else
+  "Ñandú" ->x Alice : ok
+end
+Queue <-- Alice : POST /orders
+ref over Alice, "Straße" : siehe Diagramm
+Frank <-- "Ñandú" : get data
+"Ñandú" ->x "Straße" : prüfen
+Frank -\ "Ñandú" -- : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"Straße" ->o "Straße" : get data
+@enduml

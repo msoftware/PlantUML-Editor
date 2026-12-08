@@ -1,0 +1,10 @@
+@startuml
+legend right
+  Legende
+endlegend
+title
+  Mehrzeiliger
+  Titel
+end title
+Alice -> Bob
+@enduml

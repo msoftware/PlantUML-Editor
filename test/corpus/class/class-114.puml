@@ -1,0 +1,61 @@
+@startuml
+title x
+together {
+    record Customer5 {
+        --
+        +setName(name : String)
+        --
+        {static} +INSTANCE : Foo
+    }
+}
+abstract class Käse23 {
+    --
+    {static} +INSTANCE : Foo
+    +name : String
+}
+folder model3 {
+    exception Service7 #lightblue
+    record Item20 {
+    }
+   together {
+        entity Produkt37 {
+            {static} +INSTANCE : Foo
+            {abstract} +run()
+        }
+        interface "Order41 Long" as Order41
+       package model0 {
+            record Order37
+            annotation Produkt32
+            struct Config18<T> #lightblue
+        }
+    }
+}
+protocol Customer19 {
+    #count : long
+    ' kommentar
+}
+package model6 {
+    entity Kunde44
+   package model6 {
+        annotation Service29 {
+            + größe : Zahl
+            plain
+            {abstract} +run()
+        }
+    }
+}
+package ui7 {
+    annotation Config34
+}
+annotation "Logger49 Long" as Logger49 {
+    ' kommentar
+}
+Produkt32 "1" <--> Produkt32
+Customer19 "1" -[hidden]- Käse23
+Service29 --o Order41
+Service29 <|.. Service29 : has
+Käse23 "1" -left- "*" Config18 : has
+Logger49 o-- Service29
+Kunde44 <--> Käse23
+Service7 ..> Service29
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+control Alice
+Alice ->o Alice : Anfrage senden
+"客户" -/ "客户" : x
+activate Alice
+"客户" -->> "客户" ++ : with: colon
+Alice ->o "客户" : x
+Alice -/ Alice++ : 日本語
+"客户" -[#blue,dashed]> Alice : x
+opt cache hit
+    Alice -\ Alice : get data
+end
+Alice <-- Alice : get data
+"客户" ->> "客户" -- : with: colon
+note right of Alice : get data
+Alice ->o Alice : 日本語
+ref over Alice, "客户" : siehe Diagramm
+"客户" -[hidden]> Alice : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"客户" -[#red]> "客户" : x
+@enduml

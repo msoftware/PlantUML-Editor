@@ -1,0 +1,21 @@
+@startuml
+control Erin <<svc>>
+participant "Ñandú System" as P67and
+== Abschnitt 2 ==
+P67ando->P67and:retry (3x)
+critical
+...
+|||
+deactivate P67and
+end
+note left of P67and : with: colon
+Erin-\P67and:fail
+par
+P67ando->Erin:get data
+end
+Erin-[hidden]>Erin ++:prüfen
+P67and-->>P67and:日本語
+P67and->>Erin:ok
+Erin->xErin:with: colon
+P67and-[#red]>P67and:get data
+@enduml

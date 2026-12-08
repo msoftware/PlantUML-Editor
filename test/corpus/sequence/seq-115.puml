@@ -1,0 +1,14 @@
+@startuml
+title fail
+skinparam monochrome false
+entity "Müller Service" as P87Mll <<svc>> order 15
+collections "Ñandú"
+"Ñandú" -->> "Ñandú" : hello
+Frank ->> "Ñandú" : Anfrage senden
+note left of Frank : with: colon
+"Ñandú" ->x Carol : POST /orders
+
+"Ñandú" o-> Carol : it's fine
+Carol -> Frank -- : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Frank -[hidden]> P87Mll : it's fine
+@enduml

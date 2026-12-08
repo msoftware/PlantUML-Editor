@@ -1,0 +1,53 @@
+@startuml
+namespace domain2 {
+	package api6 {
+		package ui2 {
+			struct "Käse43 Long" as Käse43 {
+				plain
+				+setName(name : String)
+				+setName(name : String)
+			}
+			record Service47 {
+			}
+			annotation Item18
+		}
+	}
+}
+rectangle ui4 {
+	abstract class Produkt35 <<Entity>> {
+	}
+}
+record Customer12 {
+	+ größe : Zahl
+	~pkg : Object
+	{static} +INSTANCE : Foo
+	..
+}
+exception Node49 {
+	__ Titel __
+	+name : String
+	+ größe : Zahl
+	#count : long
+}
+enum Config25 #lightblue
+abstract class "Service10 Long" as Service10 {
+}
+class Repo27 {
+	~pkg : Object
+	{abstract} +run()
+	~pkg : Object
+}
+entity Item35<T>
+entity Customer48 {
+}
+entity Logger31 #lightblue
+Produkt35 ..> Logger31 : has
+Logger31 o-- Repo27
+Logger31 ..|> "*" Logger31
+Customer48 -up-> Item18 : has
+Produkt35 <|.. Service10 : has
+Logger31 "1" --o Service10 : creates
+Item18 "1" --o Node49 : uses
+Produkt35 --o Item35
+note right of Repo27 : Anfrage senden
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+interface Service47 #lightblue {
+}
+class Repo15
+interface "Käse2 Long" as Käse2
+interface "Kunde6 Long" as Kunde6 {
+    ~pkg : Object
+    == Titel ==
+    +setName(name : String)
+    + größe : Zahl
+}
+struct Repo3 {
+    __ Titel __
+}
+enum Service44 {
+    #count : long
+    ~pkg : Object
+    --
+}
+Service44 "1" o-- Service44
+Repo15 ..> Kunde6 : uses
+Service44 -up-> Service47 : besitzt
+Kunde6 --|> "*" Kunde6
+@enduml

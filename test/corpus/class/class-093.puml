@@ -1,0 +1,19 @@
+@startuml
+annotation Produkt27
+protocol Service30 {
+{static} +INSTANCE : Foo
+~pkg : Object
+-id : int
+-id : int
+}
+protocol Order45
+abstract class Logger32 {
+}
+Service30 "1" #-- Service30 : creates
+Service30 -up-> Logger32
+Service30 #-- Service30 : uses
+Service30 <|.. Service30 : has
+Produkt27 "1" o-- "*" Logger32
+Logger32 ..|> Produkt27 : uses
+Produkt27 --|> Service30
+@enduml

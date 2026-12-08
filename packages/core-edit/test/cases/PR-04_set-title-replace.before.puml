@@ -1,0 +1,4 @@
+@startuml
+title Alt
+A -> B
+@enduml

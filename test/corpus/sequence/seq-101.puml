@@ -1,0 +1,45 @@
+@startuml
+autonumber
+boundary "Müller Service" as P21Mll
+Worker ->o Auth : retry (3x)
+par cache hit
+    Queue -->> Queue : x
+    Worker <- Worker : 日本語
+    P21Mll ->> Worker : 日本語
+and fail
+    Auth <-> Worker : Anfrage senden
+    activate Queue
+end
+Auth o-> Auth ++
+Worker -\ Queue++
+critical 3x
+    Worker -\ Queue : x
+    Auth -[#red]> Worker : get data
+end
+Worker -/ P21Mll : 日本語
+Auth <-- Worker : it's fine
+Queue -[hidden]> Auth++ : prüfen
+' ein Kommentar
+note over Worker, Auth
+    Zeile 1
+    Zeile 2
+end note
+Auth <-> Auth : ok
+critical
+    activate Auth
+    opt cache hit
+        Queue ->x Worker : Anfrage senden
+        Queue -->> Queue : x
+        Queue -[#red]> P21Mll : fail
+    end
+    note over Worker, Auth
+        Zeile 1
+        Zeile 2
+    end note
+end
+Queue -[hidden]> Queue --
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+@enduml

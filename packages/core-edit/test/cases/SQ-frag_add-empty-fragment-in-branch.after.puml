@@ -1,0 +1,8 @@
+@startuml
+alt ok
+  A -> B : 1
+  loop jede Zeile
+  end
+  A -> B : 2
+end
+@enduml

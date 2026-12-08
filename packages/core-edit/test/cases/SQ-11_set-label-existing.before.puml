@@ -1,0 +1,4 @@
+@startuml
+A -> B : alt
+B -> A
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+title POST /orders
+record Config24 <<Entity>>
+interface Service25
+annotation Service2
+package util0 {
+protocol Kunde28 {
+== Titel ==
+#count : long
+__ Titel __
+--
+}
+}
+record Customer8 {
+== Titel ==
+' kommentar
++ größe : Zahl
+}
+enum Käse10
+protocol Repo1
+class Kunde23
+folder model1 {
+annotation Kunde22
+struct Node31 {
+-id : int
++name : String
+~pkg : Object
+-id : int
+}
+}
+struct Kunde11
+Node31 ..> Kunde28
+Config24 -[hidden]- Config24 : uses
+Kunde11 -left- "*" Service2
+Kunde11 --|> Node31
+Service2 o-- Config24 : creates
+Service2 "1" --* Node31
+note right of Käse10 : retry (3x)
+@enduml

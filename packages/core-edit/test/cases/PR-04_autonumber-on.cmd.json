@@ -1,0 +1,11 @@
+{
+  "req": "PR-04",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "diagram",
+    "cmd": {
+      "type": "SetAutonumber",
+      "enabled": true
+    }
+  }
+}

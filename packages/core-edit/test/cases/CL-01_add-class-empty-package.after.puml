@@ -1,0 +1,5 @@
+@startuml
+package p {
+  class Klasse1
+}
+@enduml

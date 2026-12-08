@@ -1,0 +1,66 @@
+@startuml
+title prüfen
+entity Config37 {
+{static} +INSTANCE : Foo
++name : String
+}
+namespace api1 {
+entity "Node11 Long" as Node11
+protocol Customer26<T>
+}
+entity Item2
+rectangle domain4 {
+struct Produkt34 {
+-id : int
+{abstract} +run()
+== Titel ==
+~pkg : Object
+}
+interface Kunde33
+folder api4 {
+entity Item13
+rectangle ui2 {
+class Käse42 #lightblue
+}
+}
+}
+protocol Config1 <<Entity>> #lightblue
+namespace ui4 {
+namespace ui4 {
+entity Kunde8
+}
+annotation Kunde14 {
+{static} +INSTANCE : Foo
++ größe : Zahl
++ größe : Zahl
+}
+}
+abstract class Handler21 {
+__ Titel __
+-id : int
++setName(name : String)
++ größe : Zahl
+}
+namespace model6 {
+enum Repo4 <<Entity>>
+entity Käse10 <<Entity>>
+}
+folder model4 {
+annotation "Service7 Long" as Service7 {
+plain
+' kommentar
+}
+}
+enum Node21
+Repo4 "1"--*Item2
+Handler21<|--Produkt34 : besitzt
+Produkt34 "1"--Config1 : has
+Node21*--"*" Customer26 : uses
+Kunde14..>Kunde33
+Käse42 "1"*--Kunde8 : besitzt
+Käse10<|--"*" Service7
+Produkt34--*Kunde33
+note as N1
+text
+end note
+@enduml

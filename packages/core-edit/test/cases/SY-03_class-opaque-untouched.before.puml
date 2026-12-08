@@ -1,0 +1,7 @@
+@startuml
+!define X 1
+class A
+/' block
+kommentar '/
+A --> B
+@enduml

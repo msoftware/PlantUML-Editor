@@ -1,0 +1,19 @@
+@startuml
+title retry (3x)
+database api2
+collections "Ñandú" #red
+actor "Alice System" as P54Ali #red
+deactivate Dave
+note right of "Ñandú" : with: colon
+api2 -[hidden]> api2 : ok
+par x > 3
+	P54Ali ->o "Ñandú"
+	api2 o-> api2 : x
+end
+"Ñandú" -> Dave : 日本語
+critical Bedingung
+	Dave ->x P54Ali : with: colon
+end
+"Ñandú" -[hidden]> P54Ali ++ : x
+
+@enduml

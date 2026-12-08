@@ -1,0 +1,37 @@
+@startuml
+boundary "Bob Service" as P13Bob
+loop x > 3
+	Gateway o-> Gateway : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+	ref over Gateway, P13Bob : siehe Diagramm
+	note over Gateway, P13Bob
+		Zeile 1
+		Zeile 2
+	end note
+end
+P13Bob -> Gateway : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Gateway ->> P13Bob : get data
+note over Gateway, P13Bob
+	Zeile 1
+	Zeile 2
+end note
+P13Bob <- Gateway : fail
+par ok
+	ref over Gateway, P13Bob : siehe Diagramm
+	P13Bob -[#blue,dashed]> P13Bob
+	note right of P13Bob : Anfrage senden
+and fail
+	alt 3x
+		Gateway <-- Gateway : POST /orders
+	end
+	%call_user_func("x")
+end
+note right of P13Bob : retry (3x)
+Gateway --> Gateway : it's fine
+P13Bob <- Gateway : hello
+P13Bob ->o P13Bob : hello
+P13Bob --> P13Bob : fail
+Gateway <-- Gateway : POST /orders
+activate Gateway
+Gateway ->> Gateway : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P13Bob -\ P13Bob -- : x
+@enduml

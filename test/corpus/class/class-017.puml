@@ -1,0 +1,45 @@
+@startuml
+folder domain7 {
+	package model4 {
+		folder domain7 {
+			abstract class Logger49
+			enum "Repo43 Long" as Repo43 {
+				..
+				== Titel ==
+				{static} +INSTANCE : Foo
+			}
+			protocol Kunde25 {
+				+getName() : String
+				__ Titel __
+				== Titel ==
+			}
+		}
+		class Handler25
+	}
+	interface Käse1
+}
+folder util8 {
+	entity Kunde38 {
+		~pkg : Object
+		__ Titel __
+		{static} +INSTANCE : Foo
+	}
+	rectangle model3 {
+		protocol Service4 {
+			{static} +INSTANCE : Foo
+		}
+	}
+	record Repo32 <<Entity>>
+}
+interface Logger28 {
+}
+Handler25 ..> "*" Logger49
+Logger49 --* Repo43
+Logger49 --> Service4 : uses
+Kunde38 -- Handler25
+Handler25 o-- Kunde25 : creates
+Kunde25 "1" x-- "*" Kunde25 : besitzt
+Kunde38 --o Logger28
+Logger28 --* Logger28 : uses
+Logger49 "1" x-- Logger28 : besitzt
+@enduml

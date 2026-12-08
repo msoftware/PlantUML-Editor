@@ -1,0 +1,9 @@
+@startuml
+package p {
+  class B
+  class A {
+    +x : int
+  }
+}
+A --> B
+@enduml

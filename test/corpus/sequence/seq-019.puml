@@ -1,0 +1,24 @@
+@startuml
+!procedure helper($x)
+  A -> B : $x
+!endprocedure
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+participant Order_Service <<svc>> order 50
+boundary Dave
+note left of Dave : hello
+critical
+  Order_Service -> Dave : POST /orders
+end
+Order_Service <-> Dave : get data
+' ein Kommentar
+Order_Service <-- Dave++ : get data
+
+Dave <-- Dave : it's fine
+activate Dave
+note left of Order_Service : fail
+Dave -> Order_Service : ok
+Dave <-- Order_Service
+@enduml

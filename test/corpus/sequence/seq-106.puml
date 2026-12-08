@@ -1,0 +1,37 @@
+﻿@startuml
+title prüfen
+!procedure helper($x)
+  A -> B : $x
+!endprocedure
+collections Erin #LightBlue
+control Carol <<svc>> order 41
+opt cache hit
+  deactivate Carol
+  Carol -[hidden]> Carol : hello
+end
+%call_user_func("x")
+Erin -[hidden]> Carol --
+note left of Erin : get data
+Erin -[hidden]> Erin : ok
+Erin -> Gateway : it's fine
+Carol -[#red]> UI : POST /orders
+' ein Kommentar
+
+Erin ->> Erin : 日本語
+Erin -/ UI : Anfrage senden
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+group 3x
+  Erin -[#blue,dashed]> UI : POST /orders
+  Gateway <-- Gateway : it's fine
+  note over Erin, UI
+    Zeile 1
+    Zeile 2
+  end note
+end
+Gateway -->> Erin : 日本語
+Gateway <- Gateway : x
+Erin --> Gateway
+@enduml

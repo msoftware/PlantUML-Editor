@@ -1,0 +1,24 @@
+@startuml
+title hello
+package domain0 {
+  record Order6<T> {
+    plain
+    __ Titel __
+  }
+}
+class Repo15
+record Repo48 {
+  --
+  +setName(name : String)
+}
+interface Käse12
+struct Order40 {
+}
+entity Node4 <<Entity>> {
+  +getName() : String
+  {abstract} +run()
+}
+enum Customer22
+Käse12 -[hidden]- "*" Käse12 : uses
+Repo48 <--> "*" Käse12 : besitzt
+@enduml

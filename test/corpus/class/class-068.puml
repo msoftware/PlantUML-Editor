@@ -1,0 +1,27 @@
+@startuml
+hide empty members
+annotation Handler48 {
+	' kommentar
+	__ Titel __
+}
+interface Handler38 {
+	+setName(name : String)
+}
+enum Customer10<T> #lightblue
+enum Order23
+folder ui1 {
+	annotation Kunde27 {
+	}
+	annotation Customer7
+}
+Handler48 --o "*" Handler38 : besitzt
+Customer10 o-- Customer7 : has
+Kunde27 --o "*" Handler48 : has
+Customer7 -- Handler48 : besitzt
+Kunde27 o-- Customer10 : has
+Order23 ..|> Handler48 : besitzt
+Handler38 "1" <|.. Customer10 : uses
+Handler38 --> Handler38 : uses
+Customer7 -[hidden]- Handler38
+Customer7 : +extra : int
+@enduml

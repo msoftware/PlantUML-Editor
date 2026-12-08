@@ -1,0 +1,27 @@
+@startuml
+!procedure helper($x)
+  A -> B : $x
+!endprocedure
+boundary UI
+queue Carol #LightBlue
+collections Auth #LightBlue
+group cache hit
+  /' Blockkommentar '/
+  Carol -\ Carol++ : POST /orders
+  Auth -/ UI : ok
+end
+opt ok
+  Carol -> Carol : retry (3x)
+end
+Auth -\ Carol : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Auth -> UI : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+group 3x
+  alt Bedingung
+    activate Auth
+    Auth <- Auth++ : 日本語
+  end
+end
+UI ->o UI ++ : Anfrage senden
+%call_user_func("x")
+UI --> Auth : Anfrage senden
+@enduml

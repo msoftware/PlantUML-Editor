@@ -1,0 +1,28 @@
+@startuml
+title get data
+interface Kunde4 #lightblue {
+    + größe : Zahl
+}
+interface Produkt12 {
+    {static} +INSTANCE : Foo
+    plain
+}
+struct Customer1 {
+}
+struct Kunde40
+abstract class Kunde49 <<Entity>>
+record Config30 <<Entity>> {
+    ~pkg : Object
+}
+interface "Kunde2 Long" as Kunde2<T>
+record Order12 <<Entity>>
+Kunde2 --o Kunde2 : besitzt
+Kunde40 x-- Kunde40 : creates
+Produkt12 "1" <--> Order12
+Kunde40 --> Kunde49
+Kunde40 <|.. Kunde49 : besitzt
+Kunde49 "1" <--> Order12 : besitzt
+Order12 "1" --> Kunde2 : besitzt
+note right of Kunde4 : hello
+Kunde4 : +extra : int
+@enduml

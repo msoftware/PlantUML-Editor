@@ -1,0 +1,24 @@
+@startuml
+title POST /orders
+skinparam classAttributeIconSize 0
+annotation Logger12
+annotation Service23 {
+    ..
+    +setName(name : String)
+    ~pkg : Object
+}
+protocol Handler43 <<Entity>>
+Logger12 --* Handler43 : uses
+Logger12 <--> "*" Service23 : creates
+Handler43 "1" x-- Service23 : besitzt
+Service23 ..> Service23 : creates
+Logger12 ..> "*" Handler43 : creates
+Service23 ..> Handler43 : creates
+Service23 -left- "*" Handler43
+Logger12 -[hidden]- Handler43
+Handler43 -left- Logger12
+note as N1
+    text
+end note
+Logger12 : +extra : int
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+skinparam classAttributeIconSize 0
+' ein Kommentar
+exception Handler25
+annotation Service16
+package domain6 {
+    struct Produkt3 <<Entity>> {
+    }
+}
+folder api7 {
+    interface Node22 <<Entity>>
+    class Config14
+}
+protocol Config36 {
+    -id : int
+}
+rectangle util0 {
+    entity Service22 <<Entity>> #lightblue
+    interface Customer8 {
+        __ Titel __
+        {static} +INSTANCE : Foo
+    }
+}
+struct Logger19 {
+}
+class Item11<T> <<Entity>> {
+}
+record Order46 {
+    -id : int
+    +getName() : String
+    #count : long
+}
+class "Service21 Long" as Service21
+Service21-up->Node22
+Service22 "1"--|>Order46 : uses
+Logger19--oItem11
+Logger19--|>Item11
+@enduml

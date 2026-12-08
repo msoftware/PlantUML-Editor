@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+!include common.iuml
+struct Kunde19 {
++name : String
++getName() : String
+{static} +INSTANCE : Foo
+{abstract} +run()
+}
+abstract class Node20 {
++ größe : Zahl
++getName() : String
+{abstract} +run()
+}
+protocol Item16 {
+== Titel ==
+~pkg : Object
++name : String
+}
+package util5 {
+rectangle model8 {
+struct Service26 {
++getName() : String
++ größe : Zahl
+~pkg : Object
+..
+}
+interface Käse12<T> {
+--
+{abstract} +run()
+}
+}
+enum Node7
+}
+Service26 --> Kunde19 : uses
+Käse12 -[hidden]- Item16
+note right of Kunde19 : prüfen
+@enduml

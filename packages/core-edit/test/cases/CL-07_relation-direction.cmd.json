@@ -1,0 +1,12 @@
+{
+  "req": "CL-07",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "SetRelation",
+      "id": "r:1",
+      "direction": "up"
+    }
+  }
+}

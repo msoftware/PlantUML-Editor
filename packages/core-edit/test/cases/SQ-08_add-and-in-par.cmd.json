@@ -1,0 +1,18 @@
+{
+  "req": "SQ-08",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "sequence",
+    "cmd": {
+      "type": "AddBranch",
+      "pos": {
+        "container": {
+          "type": "branch",
+          "fragId": "f:1",
+          "branch": 0
+        },
+        "index": 1
+      }
+    }
+  }
+}

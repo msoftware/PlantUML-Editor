@@ -1,0 +1,10 @@
+@startuml
+database "Ñandú"
+entity "UI Gateway" as P23UI
+actor "客户"
+api2 -[#red]> "Ñandú" : get data
+Order_Service -->> "客户"
+Order_Service -\ Order_Service : ok
+P23UI -[#red]> api2 : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Order_Service <-> Order_Service : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+@enduml

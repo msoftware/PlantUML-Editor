@@ -1,0 +1,30 @@
+@startuml
+title a very long label that goes on
+rectangle ui1 {
+	protocol Käse47 {
+		-id : int
+		== Titel ==
+	}
+	record Order47
+}
+together {
+	enum Node47 {
+		#count : long
+		+getName() : String
+		--
+		+setName(name : String)
+	}
+}
+exception "Customer9 Long" as Customer9 {
+	--
+}
+Order47 <--> "*" Customer9 : creates
+Customer9 "1" ..|> Customer9
+Order47 "1" -left- Node47
+Order47 "1" o-- Käse47 : uses
+Customer9 --o Käse47 : besitzt
+Order47 --* Node47 : besitzt
+Order47 ..|> Order47
+Node47 -left- Käse47
+Käse47 <|-- Customer9 : creates
+@enduml

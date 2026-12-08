@@ -1,0 +1,4 @@
+@startuml
+participant "Robert Smith" as Bob
+A -> Bob
+@enduml

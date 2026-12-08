@@ -1,0 +1,13 @@
+{
+  "req": "SY-15",
+  "maxChangedLines": 4,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "Rename",
+      "id": "k:A",
+      "newName": "Alpha",
+      "mode": "id"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+package util6 {
+	together {
+		class Repo8 {
+			== Titel ==
+			#count : long
+			' kommentar
+			{static} +INSTANCE : Foo
+		}
+	}
+	interface Item17 {
+		+name : String
+	}
+}
+abstract class Handler39 <<Entity>> {
+	#count : long
+}
+interface Node43<T> <<Entity>> {
+}
+interface Produkt37 #lightblue
+struct Config42 {
+}
+interface Logger20
+enum Node4<T>
+interface Käse27 {
+	--
+	__ Titel __
+}
+Config42*--Repo8 : creates
+Config42-->"*" Node4 : uses
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Käse27 "1"--*Handler39 : has
+note right of Config42 : x
+@enduml

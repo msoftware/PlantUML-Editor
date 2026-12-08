@@ -1,0 +1,23 @@
+@startuml
+title get data
+queue Carol
+loop cache hit
+activate Carol
+"Straße" ->o "Straße" : with: colon
+end
+
+par x > 3
+Carol -\ "Straße" : retry (3x)
+Worker -\ "Straße" : ok
+"Straße" -> Carol : get data
+and
+"Straße" <- Worker : x
+Queue ->o Queue : prüfen
+end
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Queue o-> Queue : retry (3x)
+== Abschnitt 2 ==
+@enduml

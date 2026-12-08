@@ -1,0 +1,29 @@
+@startuml
+entity Repo24 #lightblue {
+}
+struct Handler24
+exception Käse4 {
++getName() : String
+{static} +INSTANCE : Foo
+' kommentar
+}
+together {
+exception Service6 {
++ größe : Zahl
+__ Titel __
++ größe : Zahl
+}
+record Service46 {
++getName() : String
+}
+}
+abstract class Kunde7<T> {
+-id : int
+-id : int
+-id : int
+}
+Repo24 --o Service6 : uses
+Käse4 "1" <--> Handler24 : uses
+note right of Service46 : Anfrage senden
+Handler24 : +extra : int
+@enduml

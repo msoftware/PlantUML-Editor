@@ -1,0 +1,32 @@
+@startuml
+class Config42 {
+  ..
+}
+struct Kunde49
+folder domain5 {
+  struct Customer5 {
+    +setName(name : String)
+    +setName(name : String)
+  }
+}
+rectangle api4 {
+ package api7 {
+    abstract class Handler34<T>
+    enum Repo24 #lightblue
+    interface Order24
+  }
+  record Item15 #lightblue {
+    +getName() : String
+    --
+    ..
+  }
+}
+annotation Node30
+Kunde49 -- Item15
+Node30 -- Item15 : besitzt
+Config42 ..|> Repo24
+'Kommentar ohne Leerzeichen
+Config42 --> Order24 : uses
+Order24 x-- Item15
+Handler34 +-- Customer5
+@enduml

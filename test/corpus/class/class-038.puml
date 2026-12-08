@@ -1,0 +1,62 @@
+@startuml
+title POST /orders
+'Kommentar ohne Leerzeichen
+abstract class Produkt27 #lightblue
+abstract class Item34
+annotation Logger41 <<Entity>>
+interface Logger6 {
+}
+package model8 {
+    interface Käse32
+    abstract class "Order39 Long" as Order39
+    record Logger14
+}
+namespace api7 {
+    class Logger37
+    record Käse15 {
+        +setName(name : String)
+        #count : long
+        --
+    }
+   namespace model3 {
+        entity Item8 {
+        }
+        struct Node12 {
+            ..
+            +getName() : String
+            +name : String
+            ' kommentar
+        }
+        abstract class Logger21 {
+            ~pkg : Object
+            #count : long
+        }
+    }
+}
+namespace api3 {
+    exception Service11
+   package domain8 {
+       namespace ui8 {
+            record Handler32 {
+                {static} +INSTANCE : Foo
+            }
+            exception Handler6 {
+            }
+            interface Käse47 {
+                +setName(name : String)
+            }
+        }
+        interface Handler48 <<Entity>>
+    }
+}
+Logger21 --|> Logger41 : uses
+Handler32 -left- Handler32
+Node12 +-- Logger37 : has
+Käse15 --* Node12
+Logger14 "1" +-- "*" Käse47 : creates
+Service11 "1" -[hidden]- "*" Käse47
+Produkt27 "1" -[hidden]- Node12
+Handler32 --o "*" Service11
+Node12 ..> Handler48
+note right of Service11 : x
+@enduml

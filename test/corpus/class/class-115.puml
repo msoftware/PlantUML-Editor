@@ -1,0 +1,57 @@
+@startuml
+title it's fine
+skinparam classAttributeIconSize 0
+rectangle api7 {
+    entity Produkt0 {
+        +name : String
+        +setName(name : String)
+        plain
+        == Titel ==
+    }
+}
+record Handler22 #lightblue {
+}
+exception Node6 #lightblue {
+    {static} +INSTANCE : Foo
+    --
+    -id : int
+    ..
+}
+protocol Handler6 {
+    +getName() : String
+    --
+    ~pkg : Object
+}
+interface Produkt24
+package api8 {
+    interface Repo34 {
+        +setName(name : String)
+        --
+        + größe : Zahl
+    }
+}
+interface Node45 {
+    ..
+    +setName(name : String)
+}
+package ui4 {
+   together {
+        interface Handler18<T> {
+            plain
+            -id : int
+            __ Titel __
+        }
+    }
+   together {
+        record Customer38
+        interface Handler15 <<Entity>> #lightblue
+    }
+}
+exception "Service37 Long" as Service37 #lightblue {
+    {static} +INSTANCE : Foo
+}
+interface Customer10<T>
+Node6 --* "*" Customer38
+Service37 -[hidden]- Handler6
+note right of Repo34 : ok
+@enduml

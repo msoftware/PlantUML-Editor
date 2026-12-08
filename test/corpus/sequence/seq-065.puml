@@ -1,0 +1,10 @@
+@startuml
+'Kommentar ohne Leerzeichen
+queue "Cache Service" as P75Cac
+queue "客户 System" as P8
+P75Cac -/ P8 -- : ok
+note left of P8 : retry (3x)
+
+P75Cac --> P75Cac : Anfrage senden
+P75Cac -\ P8 : hello
+@enduml

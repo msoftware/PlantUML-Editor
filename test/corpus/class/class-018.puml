@@ -1,0 +1,30 @@
+@startuml
+title x
+skinparam classAttributeIconSize 0
+/' Blockkommentar '/
+package util7 {
+    abstract class Customer36
+}
+namespace model7 {
+   rectangle util1 {
+        enum Repo49<T> #lightblue {
+            plain
+            +getName() : String
+            ~pkg : Object
+        }
+        annotation Order7
+        annotation Node40
+    }
+}
+enum Item27<T>
+Node40 -left- "*" Customer36
+Item27 <--> Node40 : uses
+' ein Kommentar
+Order7 ..|> Customer36
+Item27 <|.. "*" Item27
+Item27 --o Node40 : uses
+note right of Customer36 : POST /orders
+note as N1
+    text
+end note
+@enduml

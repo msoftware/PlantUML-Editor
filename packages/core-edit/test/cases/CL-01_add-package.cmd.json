@@ -1,0 +1,10 @@
+{
+  "req": "CL-01",
+  "maxChangedLines": 2,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "AddContainer"
+    }
+  }
+}

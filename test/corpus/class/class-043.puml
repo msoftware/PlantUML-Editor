@@ -1,0 +1,46 @@
+@startuml
+entity Order16 <<Entity>> {
++setName(name : String)
+{abstract} +run()
+}
+together {
+interface Item38
+}
+rectangle ui0 {
+struct Kunde34 <<Entity>> {
+== Titel ==
++setName(name : String)
+}
+class Produkt25
+namespace domain4 {
+package util7 {
+class Node10 #lightblue {
+__ Titel __
++ größe : Zahl
+}
+exception Order24<T> {
+~pkg : Object
+--
+}
+}
+abstract class Repo19
+}
+}
+namespace api5 {
+annotation Order37 {
+__ Titel __
++ größe : Zahl
+' kommentar
+}
+enum Produkt43<T> {
+{abstract} +run()
+}
+}
+Produkt25-left-Kunde34
+Kunde34#--Order24 : besitzt
+Order24<-->"*" Order24 : creates
+Kunde34--|>"*" Produkt43
+Repo19<|..Node10
+Node10 "1"-left-"*" Order24 : creates
+Order37x--Kunde34
+@enduml

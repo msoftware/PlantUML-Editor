@@ -1,0 +1,24 @@
+@startuml
+!define ENTITY class
+namespace ui0 {
+entity Produkt8 #lightblue
+}
+folder model4 {
+package domain7 {
+annotation Config19 {
+== Titel ==
+}
+struct Service21
+enum Node40 {
+plain
+}
+}
+}
+interface Käse21 {
+}
+Node40 --* Käse21
+Node40 --|> Käse21 : besitzt
+' ein Kommentar
+Service21 ..|> Config19
+note right of Käse21 : hello
+@enduml

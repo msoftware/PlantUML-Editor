@@ -1,0 +1,5 @@
+@startuml
+
+' anderer
+A -> B : 2
+@enduml

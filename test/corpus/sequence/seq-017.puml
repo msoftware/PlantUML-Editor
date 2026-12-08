@@ -1,0 +1,19 @@
+@startuml
+title with: colon
+skinparam monochrome false
+!procedure helper($x)
+    A -> B : $x
+!endprocedure
+!theme cerulean
+entity "Worker Gateway" as P65Wor order 19
+queue "api2 Gateway" as P66api
+P66api->DB
+P66api<--P65Wor ++:it's fine
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+P66api<->P65Wor:a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+DB-[#red]>P65Wor:get data
+ref over P65Wor, DB : siehe Diagramm
+@enduml

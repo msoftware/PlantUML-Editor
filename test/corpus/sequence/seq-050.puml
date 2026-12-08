@@ -1,0 +1,13 @@
+@startuml
+!theme cerulean
+control "Alice Service" as P57Ali
+note over P57Ali, Erin
+  Zeile 1
+  Zeile 2
+end note
+P57Ali o-> P57Ali : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P57Ali --> Erin : 日本語
+critical x > 3
+  note left of P57Ali : ok
+end
+@enduml

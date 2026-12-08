@@ -1,0 +1,36 @@
+@startuml
+queue Frank
+queue Carol
+collections "Bob System" as P65Bob
+api2 -\ P65Bob : x
+api2 ->> P65Bob : hello
+Frank <-- Carol : x
+activate "Straße"
+par 3x
+	Carol <-> Carol : get data
+	P65Bob -[hidden]> "Straße" : with: colon
+	note right of "Straße" : prüfen
+and
+	note over Frank, Carol
+		Zeile 1
+		Zeile 2
+	end note
+	"Straße" -[#red]> Carol : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+Carol -[hidden]> "Straße" ++ : retry (3x)
+api2 -[#blue,dashed]> Frank : it's fine
+api2 -/ P65Bob ++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+opt cache hit
+	Carol -\ "Straße"++ : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+	Frank -[#red]> api2
+	Frank <-> Carol : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+Carol ->x "Straße" : POST /orders
+critical cache hit
+	deactivate Carol
+	api2 <-> api2 : ok
+end
+note right of Frank : fail
+Frank -[hidden]> api2 : 日本語
+P65Bob -[#blue,dashed]> Carol : ok
+@enduml

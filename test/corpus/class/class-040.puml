@@ -1,0 +1,62 @@
+@startuml
+' ein Kommentar
+interface Logger38
+annotation Käse46 {
+	== Titel ==
+}
+interface Config1 {
+	..
+	..
+	{static} +INSTANCE : Foo
+}
+rectangle domain0 {
+	package model5 {
+		protocol Order46 <<Entity>> {
+			{static} +INSTANCE : Foo
+			+setName(name : String)
+			#count : long
+			' kommentar
+		}
+		interface Config41
+	}
+	package ui8 {
+		interface Node17<T> {
+			' kommentar
+			+name : String
+		}
+		class "Käse48 Long" as Käse48
+		package model1 {
+			struct "Produkt31 Long" as Produkt31 #lightblue
+			struct Kunde22
+			class Service9<T> <<Entity>> {
+			}
+		}
+	}
+	rectangle util2 {
+		folder util1 {
+			abstract class Kunde42<T> {
+				..
+				-id : int
+				+setName(name : String)
+			}
+			enum Produkt7<T> {
+			}
+			exception "Repo49 Long" as Repo49
+		}
+		class Service13 {
+		}
+		exception "Handler28 Long" as Handler28 {
+			~pkg : Object
+			== Titel ==
+			{static} +INSTANCE : Foo
+		}
+	}
+}
+Service9 --o Service13 : uses
+Käse48 -left- Logger38 : creates
+Repo49 *-- "*" Config1 : has
+Config1 o-- "*" Käse46 : uses
+Config1 --o Service9
+Logger38 --> Kunde22 : uses
+Kunde22 +-- Config1
+@enduml

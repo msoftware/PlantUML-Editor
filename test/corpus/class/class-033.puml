@@ -1,0 +1,49 @@
+@startuml
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+abstract class Logger18
+annotation Handler21 {
+    #count : long
+    ..
+    + größe : Zahl
+}
+package util3 {
+    protocol Node22<T>
+}
+class Item10 <<Entity>>
+package model7 {
+    protocol Order38
+   namespace domain5 {
+        record Logger21 {
+        }
+        struct "Node27 Long" as Node27 {
+            {abstract} +run()
+            #count : long
+            + größe : Zahl
+            __ Titel __
+        }
+    }
+    protocol Produkt20
+}
+struct Kunde3 #lightblue
+abstract class Config21 {
+    ..
+    __ Titel __
+    ~pkg : Object
+}
+interface Config38 {
+    -id : int
+    ..
+    plain
+}
+Item10 *-- Node27
+Node22 +-- "*" Node27 : creates
+Produkt20 --* Kunde3
+Handler21 "1" x-- "*" Produkt20 : uses
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+@enduml

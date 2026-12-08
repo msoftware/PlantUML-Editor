@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome false
+!define DEBUG 1
+' ein Kommentar
+entity Cache order 55
+database Worker #FFAA00
+note left of Cache : 日本語
+%call_user_func("x")
+Cache o-> Worker : ok
+== Abschnitt 2 ==
+Cache -/ Worker : it's fine
+Cache -[#blue,dashed]> Worker ++ : get data
+Worker -> Worker : hello
+...
+|||
+Cache -[#red]> Worker
+Cache -[#red]> Cache : get data
+opt x > 3
+Worker <- Cache
+end
+group cache hit
+Worker ->o Cache : Anfrage senden
+end
+Cache ->x Worker -- : retry (3x)
+activate Worker
+Worker -->> Worker : it's fine
+Worker o-> Cache
+Cache -->> Worker : 日本語
+@enduml

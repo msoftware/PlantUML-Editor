@@ -1,0 +1,37 @@
+@startuml
+/' Blockkommentar '/
+actor Queue
+boundary "Auth Service" as P95Aut
+P95Aut -[#red]> P95Aut : x
+Queue <-- Queue : Anfrage senden
+opt
+break cache hit
+Queue <- P95Aut : fail
+P95Aut ->o Queue -- : 日本語
+Queue -->> Queue : x
+end
+Queue -[#red]> Queue ++ : prüfen
+P95Aut -[#red]> P95Aut ++ : 日本語
+end
+break ok
+Queue -/ Queue++ : it's fine
+P95Aut -[hidden]> Queue ++
+note over Queue, P95Aut
+Zeile 1
+Zeile 2
+end note
+end
+Queue <- Queue -- : POST /orders
+break 3x
+opt
+Queue ->o P95Aut++ : fail
+ref over Queue, P95Aut : siehe Diagramm
+end
+Queue <-- P95Aut : get data
+end
+' ein Kommentar
+ref over Queue, P95Aut : siehe Diagramm
+== Abschnitt 0 ==
+...
+|||
+@enduml

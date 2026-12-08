@@ -1,0 +1,7 @@
+@startuml
+class A {
+  +m()
+}
+class B
+A --> B
+@enduml

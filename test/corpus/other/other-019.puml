@@ -1,0 +1,4 @@
+@startuml
+(*) --> "step"
+"step" --> (*)
+@enduml

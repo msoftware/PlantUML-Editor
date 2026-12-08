@@ -1,0 +1,33 @@
+@startuml
+hide empty members
+!include common.iuml
+together {
+  enum "Customer21 Long" as Customer21 <<Entity>>
+  exception Käse40
+}
+class Node40<T> {
+  {abstract} +run()
+  + größe : Zahl
+  +setName(name : String)
+  {abstract} +run()
+}
+annotation Repo37 #lightblue {
+  plain
+  plain
+  {abstract} +run()
+  +name : String
+}
+struct Config14
+entity Item40
+enum Kunde9
+record Logger40 #lightblue {
+  +setName(name : String)
+}
+Node40+--Käse40 : uses
+Logger40--oCustomer21 : creates
+Logger40--|>Item40
+Config14-->Käse40
+Config14 "1"-[hidden]-"*" Käse40 : besitzt
+Käse40<|..Config14 : creates
+Item40--|>Node40 : has
+@enduml

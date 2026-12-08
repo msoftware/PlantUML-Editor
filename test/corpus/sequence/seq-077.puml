@@ -1,0 +1,21 @@
+@startuml
+!theme cerulean
+'Kommentar ohne Leerzeichen
+queue "Gateway Service" as P74Gat
+entity "Order_Service Gateway" as P8Ord #LightBlue order 36
+boundary "Müller"
+"Ñandú" o-> P74Gat : prüfen
+"Ñandú" -->> "Ñandú" : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P8Ord -/ "Müller" : fail
+Auth <-> "Müller" : prüfen
+loop 3x
+note over Auth, P74Gat
+Zeile 1
+Zeile 2
+end note
+end
+"Müller" --> P74Gat : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+loop ok
+Auth ->> P8Ord : retry (3x)
+end
+@enduml

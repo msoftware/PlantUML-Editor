@@ -1,0 +1,4 @@
+@startuml
+participant "Order Service" as OS
+A -> OS
+@enduml

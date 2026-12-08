@@ -1,0 +1,29 @@
+@startuml
+rectangle model2 {
+  enum Käse15
+}
+class "Repo49 Long" as Repo49 <<Entity>> {
+}
+entity Node1 {
+}
+class Logger5 <<Entity>>
+class Handler5<T>
+struct Order41 {
+  #count : long
+}
+package model7 {
+  exception Käse47
+  annotation Logger40<T> {
+    #count : long
+    + größe : Zahl
+  }
+}
+record Item46 <<Entity>>
+Logger40 "1" -- "*" Logger40
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+Repo49 --* "*" Logger5
+note right of Node1 : ok
+@enduml

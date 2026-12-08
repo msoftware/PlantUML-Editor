@@ -1,0 +1,23 @@
+@startuml
+title a very long label that goes on and on an
+participant Queue
+queue "Müller"
+/' Blockkommentar '/
+Queue -[hidden]> Queue : POST /orders
+"Müller" -[hidden]> Cache : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+loop x > 3
+Queue -\ "Müller" : prüfen
+Queue -->> Cache : with: colon
+end
+Cache <- Queue : get data
+"Müller" -\ "Müller" : x
+Cache ->x "Müller" : 日本語
+Carol -[#red]> Carol : retry (3x)
+ref over Queue, "Müller" : siehe Diagramm
+deactivate "Müller"
+critical x > 3
+Cache ->o Carol : ok
+Carol -[#red]> Carol : prüfen
+end
+Carol -[#red]> Carol : fail
+@enduml

@@ -1,0 +1,7 @@
+@startuml
+!if %true()
+Alice -> Bob
+!else
+Bob -> Alice
+!endif
+@enduml

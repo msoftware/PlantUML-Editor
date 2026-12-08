@@ -1,0 +1,19 @@
+@startuml
+autonumber
+Worker->>Frank:retry (3x)
+Worker-[#blue,dashed]>"客户":get data
+Frank<-"客户" ++:with: colon
+"客户"->o"客户":a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+== Abschnitt 6 ==
+Worker-[#red]>"客户":fail
+Frank->Worker:Anfrage senden
+Frank<-Worker:a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+...
+|||
+activate Worker
+"客户"->>Worker:x
+opt cache hit
+	Frank<--"客户"++:get data
+end
+Frank-[#blue,dashed]>Frank:Anfrage senden
+@enduml

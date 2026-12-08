@@ -1,0 +1,34 @@
+@startuml
+enum "Customer15 Long" as Customer15 <<Entity>>
+exception Item45 <<Entity>> {
+}
+struct Node14 <<Entity>> {
+	+getName() : String
+	+name : String
+	plain
+	' kommentar
+}
+struct Produkt42 {
+}
+together {
+	enum Item13 {
+	}
+	record Logger14
+	interface Produkt6 {
+		-id : int
+		+ größe : Zahl
+		+getName() : String
+	}
+}
+enum Customer15 <<Entity>> #lightblue
+protocol Käse17
+exception Customer37 #lightblue
+abstract class Kunde39<T>
+together {
+	class Config8 #lightblue
+}
+Config8-[hidden]-"*" Node14 : uses
+Produkt6-up->Käse17 : creates
+note right of Item13 : it's fine
+Produkt42 : +extra : int
+@enduml

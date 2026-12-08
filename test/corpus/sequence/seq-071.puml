@@ -1,0 +1,30 @@
+@startuml
+autonumber
+Auth <-- Queue : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Auth <- api2 : x
+"Ñandú" --> Bob -- : with: colon
+Queue ->o "Ñandú" : fail
+note over Queue, "Ñandú"
+  Zeile 1
+  Zeile 2
+end note
+deactivate api2
+ref over Queue, "Ñandú" : siehe Diagramm
+Auth -> Bob : ok
+%call_user_func("x")
+Auth -\ Bob : hello
+...
+|||
+Auth o-> Queue : 日本語
+alt 3x
+  api2 ->x "Ñandú"
+  ref over Queue, "Ñandú" : siehe Diagramm
+else
+  opt cache hit
+    api2 ->x "Ñandú"
+  end
+  api2 -/ Auth : hello
+end
+"Ñandú" -> Bob++
+== Abschnitt 0 ==
+@enduml

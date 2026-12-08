@@ -1,0 +1,13 @@
+@startuml
+autonumber
+control Bob
+Frank -[#blue,dashed]> Bob
+Bob -[#red]> Frank : fail
+note right of Frank : with: colon
+/' Blockkommentar '/
+Frank ->> Frank : get data
+Frank -[#red]> Frank : it's fine
+Bob ->> Frank : it's fine
+activate Frank
+Bob -[#blue,dashed]> Frank
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+skinparam classAttributeIconSize 0
+together {
+	abstract class Customer7 {
+		{static} +INSTANCE : Foo
+		__ Titel __
+	}
+	entity Handler40 #lightblue
+	exception Repo47
+}
+enum Config24 {
+}
+protocol Kunde22<T> <<Entity>>
+record Config4
+together {
+	annotation Customer35 {
+		+name : String
+		+name : String
+		__ Titel __
+	}
+	class Service26 {
+		{abstract} +run()
+		' kommentar
+	}
+}
+record Produkt28
+abstract class Order2
+together {
+	interface "Node0 Long" as Node0
+	annotation Logger16 {
+		plain
+		+ größe : Zahl
+		--
+		== Titel ==
+	}
+}
+Repo47 --* "*" Config24
+Kunde22 --* Repo47
+Config24 --* Service26
+note as N1
+	text
+end note
+@enduml

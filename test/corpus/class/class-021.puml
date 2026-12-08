@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+interface Config43 {
+--
+~pkg : Object
+{abstract} +run()
++ größe : Zahl
+}
+abstract class Kunde24 {
+-id : int
+~pkg : Object
+}
+record Produkt16 {
+plain
+{abstract} +run()
+~pkg : Object
+== Titel ==
+}
+class Käse20 {
+== Titel ==
+-id : int
+~pkg : Object
+}
+together {
+protocol Customer23 {
+== Titel ==
+{static} +INSTANCE : Foo
+~pkg : Object
++ größe : Zahl
+}
+abstract class Customer41
+namespace util7 {
+abstract class Service24 {
++getName() : String
+}
+record Logger38
+}
+}
+interface Logger13
+interface Produkt2 {
+~pkg : Object
+--
++getName() : String
+}
+enum Produkt20 {
+#count : long
++ größe : Zahl
++name : String
+}
+Käse20--*Config43
+Käse20<-->Produkt20 : uses
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+title a very long label that goes on
+hide empty members
+' ein Kommentar
+protocol Service7
+record Order33 {
+    {static} +INSTANCE : Foo
+}
+abstract class Node17 <<Entity>>
+interface Produkt43 {
+    plain
+    {static} +INSTANCE : Foo
+    ..
+}
+struct Produkt49<T> {
+    +name : String
+}
+Service7*--Node17
+Service7o--"*" Produkt49
+Node17--o"*" Order33
+Produkt49..>Produkt43 : has
+/' Blockkommentar '/
+Produkt43--|>Order33 : uses
+note right of Node17 : retry (3x)
+@enduml

@@ -1,0 +1,48 @@
+@startuml
+class Logger42 {
+  --
+  ' kommentar
+  ..
+  __ Titel __
+}
+record Kunde5 {
+  == Titel ==
+  --
+}
+interface Repo4
+annotation Kunde18 {
+  ~pkg : Object
+  --
+}
+namespace model2 {
+ package api4 {
+    class Service6
+    exception Customer14<T> {
+      ' kommentar
+      == Titel ==
+      {static} +INSTANCE : Foo
+    }
+  }
+  annotation Käse44<T> {
+    #count : long
+    {abstract} +run()
+  }
+}
+namespace ui7 {
+  entity "Service46 Long" as Service46
+  class Produkt39 <<Entity>> #lightblue {
+  }
+}
+interface Customer16
+enum Customer3 {
+  #count : long
+}
+annotation Logger14 {
+  +getName() : String
+  #count : long
+}
+Repo4 ..|> Kunde18 : uses
+Kunde18 <--> Repo4 : has
+Kunde18 "1" #-- Customer14
+Repo4 #-- "*" Logger42
+@enduml

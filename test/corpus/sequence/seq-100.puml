@@ -1,0 +1,28 @@
+﻿@startuml
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+queue Cache #FFAA00
+Order_Service -/ Cache : POST /orders
+Order_Service --> "客户" : hello
+Cache ->o Cache : with: colon
+Cache ->o Cache : it's fine
+Cache -> Order_Service : fail
+Order_Service --> Cache : prüfen
+Cache <- Order_Service : get data
+alt
+  "客户" o-> "客户" : prüfen
+  Cache <-> Order_Service : prüfen
+  Order_Service --> Cache : ok
+else fail
+  note right of "客户" : it's fine
+end
+Cache <- Cache : prüfen
+"客户" -> Cache : retry (3x)
+Order_Service ->x "客户" : with: colon
+Order_Service -[hidden]> "客户"
+...
+|||
+activate Order_Service
+@enduml

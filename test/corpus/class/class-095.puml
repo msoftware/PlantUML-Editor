@@ -1,0 +1,32 @@
+@startuml
+class Config21<T> <<Entity>>
+folder ui6 {
+annotation Config3
+annotation Item42
+}
+together {
+struct Customer46
+record Handler27 <<Entity>>
+entity Customer19 <<Entity>> {
+}
+}
+package ui0 {
+protocol Item27 <<Entity>> {
++setName(name : String)
+--
+plain
+}
+interface Handler29 {
+~pkg : Object
++name : String
+}
+}
+Customer46 "1"--|>"*" Customer19
+Customer46<-->Handler29
+Handler27 "1"<|--"*" Config21
+Customer19*--Item27 : besitzt
+Customer46--*Config21 : uses
+/' Blockkommentar '/
+note right of Customer19 : prüfen
+Handler27 : +extra : int
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+class A {
+  +x : int
+}
+class B {
+  +z
+  +y : int
+}
+@enduml

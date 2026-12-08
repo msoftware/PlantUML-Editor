@@ -1,0 +1,37 @@
+@startuml
+!include common.iuml
+interface Repo15<T> {
+  +name : String
+  +setName(name : String)
+  #count : long
+}
+interface Produkt31 #lightblue {
+  ~pkg : Object
+  ..
+}
+together {
+  struct Customer46
+ package api6 {
+   folder domain4 {
+      annotation Produkt37 {
+        == Titel ==
+        ~pkg : Object
+        ' kommentar
+        ' kommentar
+      }
+    }
+    annotation "Logger47 Long" as Logger47 <<Entity>>
+  }
+  interface Customer15
+}
+Produkt31 "1" -[hidden]- Logger47
+Logger47 --* Customer15
+Repo15 --* Produkt37
+'Kommentar ohne Leerzeichen
+Customer15 "1" --o Repo15
+Logger47 -up-> Logger47
+Produkt31 *-- Logger47
+Customer15 -left- Produkt31
+Customer46 --o Logger47 : besitzt
+note right of Repo15 : a very long label that goes on and on an
+@enduml

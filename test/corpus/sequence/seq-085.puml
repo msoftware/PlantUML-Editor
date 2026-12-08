@@ -1,0 +1,34 @@
+@startuml
+title x
+!include <C4/C4_Container>
+collections Carol #FFAA00
+control "Queue Service" as P69Que
+queue DB
+loop
+    Carol ->x Order_Service --
+    Carol -[#red]> P69Que : with: colon
+    P69Que <-> Order_Service : with: colon
+end
+Order_Service -[#red]> DB : x
+...
+|||
+note right of Order_Service : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+Order_Service ->x Carol : fail
+P69Que <-> P69Que : 日本語
+Order_Service --> Order_Service : hello
+DB -->> DB
+ref over Carol, P69Que : siehe Diagramm
+note right of DB : Anfrage senden
+== Abschnitt 8 ==
+opt 3x
+    Carol -\ P69Que -- : with: colon
+    P69Que -[hidden]> Order_Service++ : with: colon
+    DB -[hidden]> Carol : hello
+end
+P69Que -\ Order_Service : prüfen
+activate Carol
+break 3x
+    deactivate P69Que
+end
+DB -[hidden]> Carol : retry (3x)
+@enduml

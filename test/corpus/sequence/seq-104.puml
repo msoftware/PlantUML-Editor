@@ -1,0 +1,11 @@
+@startuml
+database "UI Gateway" as P43UI order 39
+P43UI->xP43UI:x
+ref over Erin, P43UI : siehe Diagramm
+P43UIo->Erin:ok
+note right of P43UI : POST /orders
+Erin->P43UI:Anfrage senden
+P43UI-/P43UI:fail
+P43UI->>P43UI:x
+P43UI-[#red]>Erin:prüfen
+@enduml

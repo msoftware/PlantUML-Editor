@@ -1,0 +1,73 @@
+@startuml
+title 日本語
+package model1 {
+  protocol Item10
+  class Service1
+}
+namespace ui8 {
+ together {
+   folder domain2 {
+      struct Order16 {
+        -id : int
+        +setName(name : String)
+      }
+      entity Node43 {
+        +name : String
+        == Titel ==
+      }
+      entity Käse3<T> <<Entity>> {
+        --
+        == Titel ==
+        ' kommentar
+        __ Titel __
+      }
+    }
+   rectangle model6 {
+      enum Service21 {
+        +name : String
+        plain
+        == Titel ==
+      }
+      record Handler12
+      enum Service11 {
+      }
+    }
+   namespace api4 {
+      record Item32 {
+        +setName(name : String)
+        ~pkg : Object
+        +setName(name : String)
+        {static} +INSTANCE : Foo
+      }
+      interface "Item30 Long" as Item30<T> {
+        +getName() : String
+      }
+    }
+  }
+  protocol Repo48 <<Entity>>
+  annotation "Käse33 Long" as Käse33
+}
+annotation Order1 {
+  plain
+}
+abstract class Produkt13 {
+  --
+}
+class Repo49 <<Entity>>
+entity Customer10 {
+  __ Titel __
+  plain
+  ~pkg : Object
+  plain
+}
+Item10 "1"-left-Order16
+Service1-left-Customer10 : has
+Service1*--Käse33
+Item30--|>"*" Käse33
+Service1-left-Produkt13
+Order1x--Service11 : creates
+Handler12*--Repo48
+note as N1
+  text
+end note
+@enduml

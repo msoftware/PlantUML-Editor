@@ -1,0 +1,13 @@
+@startuml
+Alice -> Bob : 1
+@enduml
+
+@startuml
+class A
+class B
+A --> B
+@enduml
+
+@startuml
+Bob -> Alice
+@enduml

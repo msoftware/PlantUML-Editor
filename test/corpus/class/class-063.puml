@@ -1,0 +1,66 @@
+@startuml
+title with: colon
+hide empty members
+skinparam classAttributeIconSize 0
+!include common.iuml
+rectangle api6 {
+    enum Service11 #lightblue
+}
+record Config24
+record Node5
+interface Kunde48
+class Node21 #lightblue {
+    --
+    {static} +INSTANCE : Foo
+}
+abstract class Logger32 {
+    -id : int
+    == Titel ==
+}
+record Logger5
+abstract class Käse13 <<Entity>> {
+    +getName() : String
+    == Titel ==
+}
+package api8 {
+    abstract class Handler22 {
+        + größe : Zahl
+    }
+   package domain6 {
+        annotation Item6 {
+            __ Titel __
+            +getName() : String
+            +name : String
+        }
+        enum Käse35 {
+        }
+    }
+   package ui7 {
+        protocol Handler9 {
+            -id : int
+            #count : long
+            __ Titel __
+            plain
+        }
+        record Config23 <<Entity>> #lightblue {
+            ' kommentar
+        }
+        abstract class Item44 {
+            +getName() : String
+            + größe : Zahl
+            ~pkg : Object
+        }
+    }
+}
+rectangle model5 {
+    enum Service11 {
+        -id : int
+        __ Titel __
+    }
+}
+Item44 --|> Käse35 : creates
+Logger5 +-- Handler9 : besitzt
+Config24 --|> "*" Item44
+Config24 "1" x-- "*" Service11
+note right of Service11 : hello
+@enduml

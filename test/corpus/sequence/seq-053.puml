@@ -1,0 +1,24 @@
+@startuml
+queue "UI Gateway" as P11UI
+actor "Gateway Service" as P80Gat
+P80Gat -[#red]> P11UI : POST /orders
+P11UI -[#blue,dashed]> P11UI ++ : retry (3x)
+activate P11UI
+alt x > 3
+    note over P11UI, P80Gat
+        Zeile 1
+        Zeile 2
+    end note
+else fail
+    P80Gat <-- P80Gat : x
+    P11UI ->x P80Gat : Anfrage senden
+end
+P80Gat -->> P80Gat : get data
+P80Gat -[hidden]> P80Gat : x
+P11UI ->x P11UI : 日本語
+P11UI -[#red]> P80Gat : retry (3x)
+...
+|||
+P80Gat -->> P11UI : 日本語
+P80Gat -[#blue,dashed]> P80Gat : fail
+@enduml

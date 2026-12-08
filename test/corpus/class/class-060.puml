@@ -1,0 +1,30 @@
+@startuml
+title ok
+skinparam classAttributeIconSize 0
+enum Repo48 {
+}
+rectangle ui8 {
+ namespace ui1 {
+    struct "Produkt5 Long" as Produkt5 <<Entity>> #lightblue {
+      plain
+    }
+    protocol Node43<T>
+  }
+}
+record Repo7 #lightblue {
+}
+protocol Handler22 {
+}
+protocol Logger35 {
+  +setName(name : String)
+  +getName() : String
+  +getName() : String
+  -id : int
+}
+Logger35 x-- "*" Produkt5 : besitzt
+Logger35 -left- Logger35
+Handler22 x-- "*" Produkt5
+Repo48 +-- Node43 : has
+Repo7 -left- Repo48 : besitzt
+Handler22 *-- Handler22
+@enduml

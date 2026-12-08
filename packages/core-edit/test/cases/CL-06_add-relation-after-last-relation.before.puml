@@ -1,0 +1,7 @@
+@startuml
+class A
+class B
+class C
+A --> C
+note right of A : n
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+title a very long label that goes on and on an
+' ein Kommentar
+entity DB
+actor "Frank System" as P18Fra
+P18Fra --> P18Fra : ok
+DB -[#red]> DB : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+P18Fra --> P18Fra --
+DB --> P18Fra : POST /orders
+P18Fra -> DB : 日本語
+loop x > 3
+  DB -[#red]> DB++ : Anfrage senden
+  deactivate P18Fra
+  DB <- P18Fra : prüfen
+end
+DB --> DB
+ref over DB, P18Fra : siehe Diagramm
+P18Fra -[#red]> P18Fra : POST /orders
+P18Fra ->x DB
+P18Fra ->> P18Fra
+P18Fra <- DB++
+P18Fra <-> DB
+alt ok
+  critical cache hit
+    activate DB
+  end
+  DB ->> DB
+  P18Fra -[#red]> DB : retry (3x)
+else fail
+  note over DB, P18Fra
+    Zeile 1
+    Zeile 2
+  end note
+  ' ein Kommentar
+end
+P18Fra -[hidden]> P18Fra : ok
+DB ->> DB : Anfrage senden
+group
+  note over DB, P18Fra
+    Zeile 1
+    Zeile 2
+  end note
+  DB o-> DB : prüfen
+  DB -[hidden]> P18Fra : prüfen
+end
+@enduml

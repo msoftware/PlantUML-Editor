@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome false
+!define DEBUG 1
+entity "Müller Gateway" as P39Mll #FFAA00
+queue Cache
+note left of Cache : retry (3x)
+Auth ->> Auth++ : Anfrage senden
+%call_user_func("x")
+Auth -[#red]> api2 : with: colon
+P39Mll <-- Auth -- : it's fine
+P39Mll --> Cache : hello
+Cache ->> Auth : Anfrage senden
+activate Auth
+P39Mll -> P39Mll : it's fine
+loop 3x
+"Straße" -\ Auth : retry (3x)
+end
+par
+/' Blockkommentar '/
+api2 <-- "Straße" : POST /orders
+Cache ->o Cache : it's fine
+and fail
+api2 -[hidden]> Cache : POST /orders
+' ein Kommentar
+end
+"Straße" o-> Auth : with: colon
+@enduml

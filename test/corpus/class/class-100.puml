@@ -1,0 +1,42 @@
+@startuml
+title get data
+enum Customer27 {
+  __ Titel __
+}
+namespace model6 {
+  class Node26 {
+  }
+ together {
+    protocol Config37
+    annotation Logger5
+    exception Repo24
+  }
+}
+annotation Config27 {
+  --
+  ..
+  {static} +INSTANCE : Foo
+}
+rectangle model6 {
+ folder domain7 {
+    entity Customer44 <<Entity>> {
+      {static} +INSTANCE : Foo
+      {static} +INSTANCE : Foo
+    }
+    protocol Produkt29 #lightblue
+  }
+  annotation Logger17 {
+  }
+  protocol Logger26<T>
+}
+Logger5 ..|> "*" Customer44 : creates
+Customer44 #-- Logger5
+Logger26 <|-- Customer44 : besitzt
+Customer27 #-- Config27
+Customer27 --o "*" Customer27 : has
+Logger17 -- "*" Customer44 : has
+Node26 "1" <|.. "*" Config37 : has
+note as N1
+  text
+end note
+@enduml

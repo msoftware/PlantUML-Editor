@@ -1,0 +1,9 @@
+@startuml
+class A
+class B {
+  +x
+}
+A --> B
+note right of B : n
+class C
+@enduml

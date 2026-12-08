@@ -1,0 +1,12 @@
+{
+  "req": "SY-14",
+  "maxChangedLines": 3,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "AddMember",
+      "classId": "k:B",
+      "text": "+y"
+    }
+  }
+}

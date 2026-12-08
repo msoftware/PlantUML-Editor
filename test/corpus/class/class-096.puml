@@ -1,0 +1,22 @@
+@startuml
+annotation Logger33 {
+  -id : int
+  plain
+}
+protocol Handler35 {
+  ..
+  __ Titel __
+  ..
+}
+abstract class Customer13 #lightblue {
+}
+Customer13*--"*" Handler35
+Logger33-left-Logger33 : has
+Logger33<|--Customer13 : has
+Logger33-up->Handler35
+Logger33 "1"--*Customer13 : besitzt
+Logger33--o"*" Handler35 : has
+Logger33--*Logger33
+Logger33<|--"*" Logger33
+Handler35--oCustomer13
+@enduml

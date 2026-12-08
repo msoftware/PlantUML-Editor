@@ -1,0 +1,6 @@
+@startuml
+par
+  A -> B : 1
+and
+end
+@enduml

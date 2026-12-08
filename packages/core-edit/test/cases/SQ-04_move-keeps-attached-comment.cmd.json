@@ -1,0 +1,17 @@
+{
+  "req": "SQ-16",
+  "maxChangedLines": 2,
+  "command": {
+    "domain": "sequence",
+    "cmd": {
+      "type": "MoveItems",
+      "ids": ["m:1"],
+      "pos": {
+        "container": {
+          "type": "root"
+        },
+        "index": 2
+      }
+    }
+  }
+}

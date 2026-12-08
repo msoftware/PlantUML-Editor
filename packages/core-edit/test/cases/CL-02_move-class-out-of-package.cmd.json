@@ -1,0 +1,12 @@
+{
+  "req": "CL-02",
+  "maxChangedLines": 2,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "MoveClassifier",
+      "id": "k:p.A",
+      "container": "root"
+    }
+  }
+}

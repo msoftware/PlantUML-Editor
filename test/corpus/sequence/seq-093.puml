@@ -1,0 +1,14 @@
+@startuml
+autonumber
+queue "Ñandú" #FFAA00
+Gateway -[#blue,dashed]> Gateway : retry (3x)
+critical cache hit
+  note right of "Ñandú" : x
+end
+note left of Erin : with: colon
+note left of Erin : it's fine
+Erin -[hidden]> Gateway : retry (3x)
+Erin <-> Gateway
+"Ñandú" -[hidden]> Erin++ : prüfen
+Erin <- Erin : get data
+@enduml

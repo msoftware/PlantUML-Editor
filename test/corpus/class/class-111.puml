@@ -1,0 +1,39 @@
+@startuml
+skinparam classAttributeIconSize 0
+folder ui4 {
+    struct Repo46 {
+        ' kommentar
+    }
+    protocol Kunde48
+    class Handler47 {
+        ' kommentar
+        == Titel ==
+        plain
+    }
+}
+annotation Kunde36
+struct Repo2 #lightblue {
+    -id : int
+    -id : int
+    --
+    --
+}
+class Customer24 {
+    + größe : Zahl
+    ' kommentar
+}
+struct Node19
+interface Kunde13 <<Entity>> {
+    +getName() : String
+}
+Kunde13 -- Kunde13 : besitzt
+Kunde13 "1" -up-> Node19 : besitzt
+Kunde48 #-- "*" Kunde36 : has
+/' Blockkommentar '/
+Repo46 --* Kunde13 : besitzt
+Kunde36 x-- Node19
+note right of Customer24 : ok
+note as N1
+    text
+end note
+@enduml

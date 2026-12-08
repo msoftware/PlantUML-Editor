@@ -1,0 +1,12 @@
+@startuml
+title prüfen
+' ein Kommentar
+collections DB <<svc>>
+queue Alice
+entity Order_Service
+boundary "Straße" <<svc>>
+Alice-->>"Straße"
+DB-/"Straße" --:retry (3x)
+DB-[hidden]>Alice:Anfrage senden
+Alice-\Alice:日本語
+@enduml

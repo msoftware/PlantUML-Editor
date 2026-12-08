@@ -1,0 +1,49 @@
+@startuml
+'Kommentar ohne Leerzeichen
+namespace api6 {
+class Käse1 {
++name : String
++getName() : String
++name : String
++name : String
+}
+record Service34 {
+#count : long
+{abstract} +run()
+{abstract} +run()
+}
+protocol Item17
+}
+struct Repo31 <<Entity>>
+class Item24
+record Handler49 #lightblue
+package api7 {
+interface Customer37 <<Entity>> {
+}
+class Service21
+annotation Kunde11
+}
+together {
+namespace model8 {
+struct Order12 {
++getName() : String
++setName(name : String)
+}
+entity Käse37
+abstract class "Logger7 Long" as Logger7 #lightblue
+}
+}
+protocol Service2 <<Entity>>
+struct "Item19 Long" as Item19 {
+== Titel ==
++setName(name : String)
+~pkg : Object
+}
+Item19 --> Handler49
+Service34 -[hidden]- Item17
+Service2 <--> Item19 : has
+Käse1 <|-- Service2
+Käse37 "1" o-- Item19 : besitzt
+Service2 -up-> Käse1 : uses
+note right of Service34 : retry (3x)
+@enduml

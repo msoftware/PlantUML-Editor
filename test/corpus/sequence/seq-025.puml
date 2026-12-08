@@ -1,0 +1,41 @@
+@startuml
+title fail
+note right of Frank : fail
+loop ok
+Frank ->o Frank : fail
+Frank -\ Frank : retry (3x)
+Frank ->o Cache : x
+end
+Cache ->> Cache : it's fine
+note over Frank, Cache
+Zeile 1
+Zeile 2
+end note
+Frank <- Frank : fail
+Frank <- Frank : POST /orders
+ref over Frank, Cache : siehe Diagramm
+%call_user_func("x")
+
+par ok
+alt
+Cache <-> Frank -- : x
+Frank ->> Frank
+' ein Kommentar
+else
+opt 3x
+Frank ->x Cache : hello
+Cache <- Frank : with: colon
+Cache -[hidden]> Cache : x
+end
+Cache -[#blue,dashed]> Cache : x
+end
+and
+deactivate Frank
+end
+Frank <-- Cache : retry (3x)
+Cache ->x Cache -- : ok
+Cache -/ Cache : prüfen
+note left of Frank : fail
+Frank -->> Frank : Anfrage senden
+Frank <-> Frank
+@enduml

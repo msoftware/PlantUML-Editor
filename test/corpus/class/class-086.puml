@@ -1,0 +1,37 @@
+@startuml
+hide empty members
+enum "Repo2 Long" as Repo2 {
+}
+class Produkt10
+package ui5 {
+  protocol Kunde43
+}
+protocol Produkt34 {
+  ' kommentar
+  #count : long
+}
+exception Service7 {
+  __ Titel __
+  {static} +INSTANCE : Foo
+  ~pkg : Object
+  +name : String
+}
+interface Käse11
+entity Logger37 #lightblue
+entity Produkt29
+rectangle util7 {
+  entity Node17 {
+    ' kommentar
+    {static} +INSTANCE : Foo
+    == Titel ==
+  }
+  exception Item7<T> <<Entity>>
+  exception Customer18
+}
+interface Service49
+Customer18 --o Produkt29 : uses
+Customer18 <|.. Produkt10 : uses
+Produkt29 --o Produkt10 : besitzt
+Produkt10 -up-> Repo2
+Produkt29 *-- Käse11
+@enduml

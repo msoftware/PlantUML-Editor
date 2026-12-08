@@ -1,0 +1,7 @@
+@startuml
+!procedure p()
+  X -> Y
+!endprocedure
+A -> B : 1
+!include <C4/C4_Container>
+@enduml

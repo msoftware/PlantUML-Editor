@@ -1,0 +1,56 @@
+@startuml
+struct Node30 <<Entity>> {
+-id : int
+..
++getName() : String
+__ Titel __
+}
+protocol Item42
+package util6 {
+class Node14 {
+..
+}
+}
+package domain6 {
+enum Item27 {
+-id : int
+}
+}
+annotation "Config16 Long" as Config16 {
+plain
++ größe : Zahl
+--
+}
+together {
+rectangle api4 {
+package api5 {
+struct Customer13
+protocol Handler46 #lightblue {
+}
+}
+}
+enum "Handler45 Long" as Handler45 {
+--
+~pkg : Object
+' kommentar
+}
+package api7 {
+struct Config22 {
+--
+__ Titel __
+== Titel ==
+--
+}
+exception Käse16
+}
+}
+folder ui3 {
+record Repo26 <<Entity>>
+annotation Order22 {
+}
+}
+Käse16-up->"*" Handler45
+Node30o--Repo26 : besitzt
+Käse16o--Repo26 : besitzt
+note right of Node14 : it's fine
+@enduml

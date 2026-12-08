@@ -1,0 +1,12 @@
+{
+  "req": "CL-03",
+  "maxChangedLines": 3,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "AddMember",
+      "classId": "k:A",
+      "text": "+y"
+    }
+  }
+}

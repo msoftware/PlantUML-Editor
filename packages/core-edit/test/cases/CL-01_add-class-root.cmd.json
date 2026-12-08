@@ -1,0 +1,10 @@
+{
+  "req": "CL-01",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "AddClassifier"
+    }
+  }
+}

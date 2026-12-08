@@ -1,0 +1,24 @@
+@startuml
+control Auth
+database Dave <<svc>>
+break 3x
+note over "客户", "Ñandú"
+Zeile 1
+Zeile 2
+end note
+end
+
+Dave <- "Ñandú" : x
+Dave <- Auth ++ : hello
+Dave o-> "Ñandú" : x
+note left of Dave : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+"客户" ->o Auth
+...
+|||
+Auth -[#red]> Auth
+Dave <-> Auth : ok
+%call_user_func("x")
+Auth -/ "Ñandú"
+note left of "客户" : fail
+Dave -->> Auth : retry (3x)
+@enduml

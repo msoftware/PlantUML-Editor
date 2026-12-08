@@ -1,0 +1,52 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Produkt31 <<Entity>> {
+	--
+	+getName() : String
+	--
+	..
+}
+enum Order15 {
+	== Titel ==
+}
+annotation "Config5 Long" as Config5 <<Entity>>
+entity Kunde14 {
+}
+interface Service10 #lightblue
+class Kunde33<T> #lightblue {
+	~pkg : Object
+	{abstract} +run()
+	#count : long
+	--
+}
+entity Handler48 {
+}
+abstract class Service49
+namespace ui5 {
+	entity Service48 <<Entity>> {
+		..
+	}
+	annotation Logger46 <<Entity>> {
+		+setName(name : String)
+	}
+}
+record Logger33 {
+	+getName() : String
+	== Titel ==
+	__ Titel __
+	__ Titel __
+}
+Logger46 "1" <|.. Kunde14 : has
+Service49 -left- Produkt31
+Config5 "1" ..|> Logger46 : besitzt
+'Kommentar ohne Leerzeichen
+Kunde33 ..> Handler48
+Service48 <--> "*" Produkt31
+Service49 o-- Logger33 : besitzt
+Logger46 "1" -- Produkt31
+Config5 x-- Config5 : has
+Config5 "1" o-- Service49
+note as N1
+	text
+end note
+@enduml

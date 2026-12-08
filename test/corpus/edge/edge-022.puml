@@ -1,0 +1,4 @@
+@startuml
+alt x
+Alice -> Bob
+@enduml

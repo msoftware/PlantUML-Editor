@@ -1,0 +1,18 @@
+@startuml
+title hello
+skinparam monochrome true
+!define DEBUG 1
+participant "Queue System" as P28Que #red
+collections UI
+actor Worker #FFAA00
+Worker -/ UI++ : retry (3x)
+
+note over Order_Service, P28Que
+  Zeile 1
+  Zeile 2
+end note
+Order_Service -->> Worker ++ : fail
+ref over Order_Service, P28Que : siehe Diagramm
+activate Worker
+note right of Worker : Anfrage senden
+@enduml

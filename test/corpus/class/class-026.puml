@@ -1,0 +1,43 @@
+@startuml
+struct Item40 {
+  +getName() : String
+  --
+  == Titel ==
+}
+folder util5 {
+  exception "Order9 Long" as Order9<T> <<Entity>> {
+  }
+  enum Käse27 {
+    __ Titel __
+  }
+}
+exception Produkt23
+annotation Repo40 {
+  -id : int
+  + größe : Zahl
+  --
+  -id : int
+}
+interface Order21 {
+  {static} +INSTANCE : Foo
+}
+interface Order17
+rectangle ui4 {
+  exception Handler32 {
+    +setName(name : String)
+  }
+  protocol Config40 #lightblue {
+    plain
+    +name : String
+    + größe : Zahl
+    + größe : Zahl
+  }
+  interface Käse5 <<Entity>> {
+  }
+}
+Config40 "1" -left- Order21
+Käse5 --> Order21
+note as N1
+  text
+end note
+@enduml

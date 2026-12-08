@@ -1,0 +1,17 @@
+@startuml
+title hello
+!include <C4/C4_Container>
+/' Blockkommentar '/
+actor "Order_Service System" as P55Ord
+control Erin
+boundary "Dave System" as P98Dav <<svc>>
+activate Erin
+note over P55Ord, Erin
+  Zeile 1
+  Zeile 2
+end note
+P98Dav -\ P55Ord : Anfrage senden
+...
+|||
+"Straße" ->x P55Ord : POST /orders
+@enduml

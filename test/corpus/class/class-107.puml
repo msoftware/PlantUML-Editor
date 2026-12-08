@@ -1,0 +1,37 @@
+@startuml
+skinparam classAttributeIconSize 0
+package util3 {
+  exception Logger15 {
+    == Titel ==
+    plain
+    ~pkg : Object
+  }
+}
+entity Service41
+class Kunde4 {
+  +setName(name : String)
+  +name : String
+  +name : String
+}
+record Config14 {
+  == Titel ==
+  + größe : Zahl
+  + größe : Zahl
+}
+class Item32
+package util4 {
+  annotation Order3
+  struct Config0
+}
+Order3 "1" x-- "*" Config14
+Kunde4 --o Item32
+Logger15 "1" -[hidden]- Config14 : besitzt
+Service41 -up-> Kunde4
+Item32 --> "*" Config0 : has
+Config14 --|> Config0 : creates
+Config0 <|.. "*" Service41
+'Kommentar ohne Leerzeichen
+Order3 --|> Config14
+Config14 <|.. Config0 : has
+note right of Logger15 : POST /orders
+@enduml

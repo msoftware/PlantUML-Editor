@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+control "Erin System" as P85Eri <<svc>>
+collections "客户 Service" as P89
+collections Gateway
+Gateway -\ DB : retry (3x)
+P89 ->> P85Eri : with: colon
+DB ->> P85Eri : with: colon
+note right of P89 : ok
+note left of DB : fail
+"Ñandú" ->x DB : ok
+alt cache hit
+    /'
+ mehrzeiliger
+ Blockkommentar
+'/
+    critical x > 3
+        DB -[hidden]> P85Eri : fail
+        "Ñandú" <-- "Ñandú" : with: colon
+        critical Bedingung
+            %call_user_func("x")
+            Gateway <-> P89 : retry (3x)
+            P85Eri ->o "Ñandú" : x
+        end
+    end
+    P85Eri --> P85Eri : x
+else fail
+    loop
+        break cache hit
+            "Ñandú" -->> Gateway : 日本語
+        end
+        DB ->> Gateway ++ : fail
+        "Ñandú" ->> DB : with: colon
+    end
+end
+DB <- Gateway ++ : retry (3x)
+P89 <-- P85Eri ++ : x
+P85Eri -> "Ñandú" -- : x
+P89 -[#blue,dashed]> P89 : POST /orders
+DB -[#blue,dashed]> Gateway ++
+ref over P85Eri, P89 : siehe Diagramm
+Gateway -\ P85Eri : prüfen
+@enduml

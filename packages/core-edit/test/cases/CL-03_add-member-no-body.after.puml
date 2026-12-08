@@ -1,0 +1,6 @@
+@startuml
+class A {
+  +name : String
+}
+class B
+@enduml

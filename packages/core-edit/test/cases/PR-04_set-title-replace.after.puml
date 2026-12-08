@@ -1,0 +1,4 @@
+@startuml
+title Neu
+A -> B
+@enduml

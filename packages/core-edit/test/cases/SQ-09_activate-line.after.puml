@@ -1,0 +1,5 @@
+@startuml
+A -> B : call
+activate B
+B --> A
+@enduml

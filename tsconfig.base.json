@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "baseUrl": ".",
+    "paths": {
+      "@puml/core-parser": ["packages/core-parser/src/index.ts"],
+      "@puml/core-model": ["packages/core-model/src/index.ts"],
+      "@puml/core-edit": ["packages/core-edit/src/index.ts"],
+      "@puml/mapping": ["packages/mapping/src/index.ts"],
+      "@puml/renderer": ["packages/renderer/src/index.ts"],
+      "@puml/lang-plantuml": ["packages/lang-plantuml/src/index.ts"],
+      "@puml/ui": ["packages/ui/src/index.ts"]
+    }
+  }
+}

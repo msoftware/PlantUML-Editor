@@ -1,0 +1,15 @@
+@startuml
+skinparam monochrome false
+!procedure helper($x)
+	A -> B : $x
+!endprocedure
+actor "Auth Gateway" as P85Aut <<svc>> order 31
+P85Aut -[#blue,dashed]> P85Aut : fail
+P85Aut -> "客户" ++ : with: colon
+note right of "客户" : retry (3x)
+P85Aut ->> P85Aut : ok
+/' Blockkommentar '/
+%call_user_func("x")
+"客户" <- P85Aut : x
+P85Aut ->> "客户" -- : a very long label that goes on and on and on to test long line handling in the parser xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+@enduml

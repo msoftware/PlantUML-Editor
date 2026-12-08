@@ -1,0 +1,36 @@
+@startuml
+!include <C4/C4_Container>
+!define DEBUG 1
+collections "Auth Gateway" as P2Aut
+participant Erin
+entity Alice
+DB -\ Alice : POST /orders
+Erin ->o Alice : x
+Erin -[#blue,dashed]> Erin
+deactivate P2Aut
+/' Blockkommentar '/
+activate Alice
+%call_user_func("x")
+
+opt 3x
+    Erin ->> P2Aut ++ : get data
+    note over P2Aut, Erin
+        Zeile 1
+        Zeile 2
+    end note
+    par 3x
+        loop 3x
+            deactivate P2Aut
+        end
+        P2Aut ->o P2Aut : it's fine
+        Alice ->o Erin : POST /orders
+    and fail
+        Alice -\ P2Aut : it's fine
+        Alice -/ Alice : x
+    end
+end
+Erin -->> DB ++ : it's fine
+DB ->x P2Aut : fail
+/' Blockkommentar '/
+P2Aut -[#red]> Alice : 日本語
+@enduml

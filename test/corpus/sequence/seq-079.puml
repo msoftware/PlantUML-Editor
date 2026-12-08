@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+/'
+ mehrzeiliger
+ Blockkommentar
+'/
+collections "Ñandú"
+participant Worker
+boundary Order_Service #red
+entity Alice
+/' Blockkommentar '/
+Worker --> "客户"++ : 日本語
+Alice -[#red]> Alice : ok
+"Ñandú" ->> Worker : POST /orders
+Alice -->> "Ñandú" : it's fine
+loop x > 3
+    critical Bedingung
+        Order_Service -[hidden]> "客户" : it's fine
+    end
+end
+Alice -> "Ñandú" : Anfrage senden
+Order_Service -/ Order_Service : 日本語
+Worker <-- Worker ++ : fail
+@enduml

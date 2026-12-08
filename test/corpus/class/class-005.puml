@@ -1,0 +1,34 @@
+@startuml
+hide empty members
+exception "Item33 Long" as Item33 {
+  +name : String
+}
+enum "Logger36 Long" as Logger36
+package api8 {
+  abstract class Config2 <<Entity>>
+  protocol Service38 {
+    +name : String
+  }
+}
+rectangle api5 {
+  annotation Repo34
+  annotation Service19
+}
+abstract class Produkt3 {
+  __ Titel __
+  == Titel ==
+}
+record "Node24 Long" as Node24 {
+  +name : String
+  ~pkg : Object
+  +getName() : String
+}
+Node24 -left- "*" Service38 : creates
+Node24 ..> Item33
+Repo34 *-- Repo34
+Produkt3 "1" -left- Config2 : has
+Repo34 ..|> Logger36
+'Kommentar ohne Leerzeichen
+Service38 "1" --> Service38 : uses
+Logger36 *-- Logger36 : creates
+@enduml

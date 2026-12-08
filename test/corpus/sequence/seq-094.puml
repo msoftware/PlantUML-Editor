@@ -1,0 +1,27 @@
+@startuml
+!procedure helper($x)
+    A -> B : $x
+!endprocedure
+actor "Erin Gateway" as P5Eri
+boundary Frank
+activate P5Eri
+activate Auth
+'Kommentar ohne Leerzeichen
+ref over Auth, P5Eri : siehe Diagramm
+P5Eri ->> Frank : ok
+
+Queue ->o Queue : get data
+note right of P5Eri : with: colon
+P5Eri <-- Frank : it's fine
+note over Auth, P5Eri
+    Zeile 1
+    Zeile 2
+end note
+P5Eri -[#red]> P5Eri ++ : with: colon
+note right of P5Eri : hello
+note right of Queue : with: colon
+note over Auth, P5Eri
+    Zeile 1
+    Zeile 2
+end note
+@enduml

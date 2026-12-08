@@ -1,0 +1,42 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+struct Käse34
+struct Käse2
+exception Logger34 {
+    ' kommentar
+    ~pkg : Object
+    __ Titel __
+}
+together {
+    record Produkt35 #lightblue
+    enum Config19 {
+        +getName() : String
+        + größe : Zahl
+        + größe : Zahl
+        +name : String
+    }
+   package domain4 {
+        protocol Order41 <<Entity>> {
+            +setName(name : String)
+            --
+            #count : long
+            +getName() : String
+        }
+    }
+}
+package domain1 {
+    record Service24
+}
+abstract class Config3
+Produkt35 ..> "*" Order41
+Käse34 --|> Config19 : besitzt
+Config19 "1" <|.. Käse2
+Produkt35 "1" --> Käse34 : besitzt
+Order41 <|.. "*" Käse34 : creates
+Config3 -up-> Config3 : creates
+Produkt35 o-- "*" Käse2
+Logger34 <--> Logger34
+Service24 "1" --|> Config3
+note right of Logger34 : 日本語
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+queue api2
+queue Dave <<svc>>
+Dave -\ "Ñandú"++ : ok
+critical
+    Dave -> Dave : it's fine
+    api2 --> Dave : x
+    note right of "Ñandú" : retry (3x)
+end
+Dave -[#red]> Dave : it's fine
+Dave --> "Ñandú" : Anfrage senden
+loop
+    Dave <-- "Ñandú"
+    api2 -\ Dave : POST /orders
+end
+Dave -\ "Ñandú" : Anfrage senden
+Dave -[#blue,dashed]> api2 : hello
+note left of "Ñandú" : get data
+Dave ->> api2 : hello
+Dave -> Dave ++ : ok
+api2 o-> api2 : prüfen
+note right of api2 : ok
+@enduml

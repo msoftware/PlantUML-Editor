@@ -1,0 +1,40 @@
+@startuml
+title fail
+!theme cerulean
+database Queue
+collections Worker
+Queue ->> Queue : hello
+ref over Queue, Worker : siehe Diagramm
+Worker -\ Queue : x
+Worker ->o Queue : it's fine
+
+group x > 3
+  note over Queue, Worker
+    Zeile 1
+    Zeile 2
+  end note
+end
+Queue <-> Queue : get data
+Queue --> Queue : get data
+par
+  /' Blockkommentar '/
+  Worker <-> Worker -- : prüfen
+  Queue -/ Worker : prüfen
+and
+  alt Bedingung
+    activate Queue
+    Queue -> Queue ++ : prüfen
+  else fail
+    Worker --> Worker
+    ...
+    |||
+  end
+end
+Worker -[hidden]> Queue : fail
+Queue -[#red]> Queue : prüfen
+Queue -[hidden]> Queue : x
+deactivate Worker
+Worker -\ Worker -- : it's fine
+Queue -> Queue : POST /orders
+Queue <- Queue
+@enduml

@@ -1,0 +1,13 @@
+{
+  "req": "CL-05",
+  "maxChangedLines": 1,
+  "command": {
+    "domain": "class",
+    "cmd": {
+      "type": "EditMember",
+      "classId": "k:A",
+      "line": 2,
+      "text": "+name : String"
+    }
+  }
+}
